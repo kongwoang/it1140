@@ -1,8 +1,8 @@
-const CACHE_NAME = "it1140-static-v29";
+const CACHE_NAME = "it1140-static-v30";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./assets/css/app.css?v=20",
+  "./assets/css/app.css?v=21",
   "./assets/js/question-content.js?v=2",
   "./assets/js/quiz-app.js?v=11",
   "./assets/js/python-lab.js?v=15",
