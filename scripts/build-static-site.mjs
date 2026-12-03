@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
@@ -46,10 +46,17 @@ async function audit(dir, prefix = "") {
   }
 }
 await audit(out);
-const html = await readFile(resolve(out, "index.html"), "utf8");
+const indexPath = resolve(out, "index.html");
+const html = await readFile(indexPath, "utf8");
 assert.ok(!html.includes("code.pdf"), "The PDF is direct-link only, with no main-page UI entry");
 assert.ok((await readFile(resolve(out, "code.pdf"))).equals(pdf), "Published PDF must remain byte-for-byte unchanged");
 for (const match of html.matchAll(/(?:src|href)="\.\/([^"?]+\.(?:js|css))(?:\?[^"\s]*)?"/g)) {
   await readFile(resolve(out, match[1]));
 }
+
+// Public site token for it1140.hoangpc.io.vn. Install only in the Pages build.
+const analytics = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"84f3f6429bb9436e8659fa9e58d664c0"}'></script>`;
+assert.equal(html.split("</body>").length, 2, "Expected one closing body tag for Web Analytics");
+await writeFile(indexPath, html.replace(/^(\s*)<\/body>/m, (_, indent) => `${indent}  ${analytics}\n${indent}</body>`));
+
 console.log(`Pages artifact verified: ${bank.questions.length} questions, ${python.exercises.length} Python exercises; no backend or private authoring files.`);
