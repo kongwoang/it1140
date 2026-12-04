@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 
 const root = resolve(import.meta.dirname, "..");
 const out = resolve(root, "_site"); // Generated Pages artifact only, never the source tree.
-const rootFiles = ["index.html", "sw.js", "CNAME", ".nojekyll", "code.pdf"];
+const rootFiles = ["index.html", "sw.js", "CNAME", ".nojekyll"];
+const pdfFiles = ["code.pdf", "lab.pdf"];
 const runtimeData = ["manifest.json", "subjects/it1140.json", "python-exercises.json"];
 const allowedExerciseKeys = new Set([
   "id", "title", "level", "library", "description", "task", "hint", "tests",
@@ -19,7 +20,8 @@ for (const exercise of python.exercises) {
   assert.ok(Object.keys(exercise).every(key => allowedExerciseKeys.has(key)), `Unexpected public field: ${exercise.id}`);
   if (exercise.id.startsWith("py-extra-")) assert.ok(exercise.tests.length >= 4, `Missing cases: ${exercise.id}`);
 }
-const pdf = await readFile(resolve(root, "code.pdf"));
+const pdfSource = resolve(root, "code.pdf");
+const pdf = await readFile(pdfSource);
 assert.equal(pdf.subarray(0, 5).toString("ascii"), "%PDF-", "code.pdf must be the supplied PDF document");
 
 // Explicit allowlist: never copy the repository root, commerce, private sources,
@@ -28,6 +30,9 @@ await rm(out, { recursive: true, force: true });
 await mkdir(resolve(out, "data/subjects"), { recursive: true });
 for (const file of rootFiles) {
   await cp(resolve(root, file), resolve(out, file));
+}
+for (const file of pdfFiles) {
+  await cp(pdfSource, resolve(out, file));
 }
 await cp(resolve(root, "assets"), resolve(out, "assets"), { recursive: true });
 for (const file of runtimeData) await cp(resolve(root, "data", file), resolve(out, "data", file));
@@ -40,7 +45,7 @@ async function audit(dir, prefix = "") {
       assert.ok(["assets", "assets/js", "assets/css", "data", "data/subjects"].includes(path), `Unexpected directory: ${path}`);
       await audit(resolve(dir, entry.name), path + "/");
     } else {
-      const expected = [...rootFiles, ...runtimeData.map(file => "data/" + file)];
+      const expected = [...rootFiles, ...pdfFiles, ...runtimeData.map(file => "data/" + file)];
       assert.ok(expected.includes(path) || /^assets\/(?:js\/[^/]+\.js|css\/[^/]+\.css)$/.test(path), `Unexpected public file: ${path}`);
     }
   }
@@ -48,8 +53,10 @@ async function audit(dir, prefix = "") {
 await audit(out);
 const indexPath = resolve(out, "index.html");
 const html = await readFile(indexPath, "utf8");
-assert.ok(!html.includes("code.pdf"), "The PDF is direct-link only, with no main-page UI entry");
-assert.ok((await readFile(resolve(out, "code.pdf"))).equals(pdf), "Published PDF must remain byte-for-byte unchanged");
+for (const file of pdfFiles) {
+  assert.ok(!html.includes(file), `${file} must be accessible by direct link only`);
+  assert.ok((await readFile(resolve(out, file))).equals(pdf), `${file} must match the supplied PDF byte for byte`);
+}
 for (const match of html.matchAll(/(?:src|href)="\.\/([^"?]+\.(?:js|css))(?:\?[^"\s]*)?"/g)) {
   await readFile(resolve(out, match[1]));
 }
