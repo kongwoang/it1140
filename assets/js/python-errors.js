@@ -46,8 +46,14 @@
     return { type, title: message[0], help: message[1], line: Number.isInteger(d.line) && d.line > 0 ? d.line : null,
       column: Number.isInteger(d.column) && d.column > 0 ? d.column : null, source: String(d.source || ''), detail: String(d.message || ''), traceback: String(d.traceback || '') };
   }
-  function outputDifference(actual, expected, exact = false) {
-    const norm = value => {const text = String(value ?? '').replace(/\r\n?/g, '\n');return exact ? text : text.replace(/[ \t]+$/gm, '').trimEnd();};
+  function outputDifference(actual, expected, exact = false, preserveBlankLines = false) {
+    const norm = value => {
+      const text = String(value ?? '').replace(/\r\n?/g, '\n');
+      if (exact) return text;
+      const lines = text.replace(/[ \t]+$/gm, '');
+      // A final newline terminates the last line. Additional newlines represent empty groups.
+      return preserveBlankLines ? lines.replace(/\n$/, '') : lines.trimEnd();
+    };
     const a = norm(actual), e = norm(expected);
     if (a === e) return null;
     const al = a.split('\n'), el = e.split('\n');let index = 0;
@@ -59,7 +65,7 @@
     const norm = value => String(value ?? '').replace(/\r\n?/g, '\n');
     const expectedFiles = test.expectedFiles || {}, files = result.fileResults || {};
     const wrongFile = Object.entries(expectedFiles).find(([name, expected]) => typeof files[name] !== 'string' || norm(files[name]) !== norm(expected));
-    const difference = mode === 'single' || result.error || result.checkError ? null : outputDifference(result.output, test.output || '');
+    const difference = mode === 'single' || result.error || result.checkError ? null : outputDifference(result.output, test.output || '', false, test.preserveBlankLines);
     const fileDifference = mode !== 'single' && wrongFile && !result.error ? {
       name:wrongFile[0],missing:!Object.prototype.hasOwnProperty.call(files,wrongFile[0]),
       unreadable:Object.prototype.hasOwnProperty.call(files,wrongFile[0]) && typeof files[wrongFile[0]] !== 'string',

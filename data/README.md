@@ -84,7 +84,9 @@ Với bài đọc/ghi tệp, thêm `files` để tạo tệp đầu vào và `ex
 
 Mục “Tệp dữ liệu mẫu” hiển thị tên và nội dung `files` của ca đầu tiên, đúng các tệp được nạp khi bấm “Chạy input này”. Không hiển thị nội dung `expectedFiles` như dữ liệu vào.
 
-Hiện có 200 bài, gồm 70 bài theo tài liệu giảng viên và 130 bài luyện tập bổ sung tự biên soạn, chia theo trường `section`. Không khẳng định các bài bổ sung là đề thi HUST. Bộ công khai được đồng bộ theo yêu cầu chủ dự án ngày 20/10/2026; dữ liệu chứa đề, gợi ý và ca kiểm tra, không chứa lời giải tham chiếu. Chạy lệnh sau để kiểm tra schema trước khi đưa lên GitHub:
+Đặt `preserveBlankLines: true` cho từng ca cần chấm cả dòng trống ở cuối kết quả, như bài Ôn thi Thực hành 8. Mỗi dòng trống trong `output` có một ký tự xuống dòng riêng.
+
+Hiện có 208 bài, gồm 70 bài theo tài liệu giảng viên, 130 bài luyện tập tự biên soạn và 8 bài trong phần **Ôn thi Thực hành**. Mỗi câu của bài kiểm tra ngày 15/12/2026 là một bài riêng, đánh số từ 1 đến 8 theo thứ tự kíp 1–4. Dữ liệu chứa đề, gợi ý và ca kiểm tra, không chứa lời giải tham chiếu. Chạy lệnh sau để kiểm tra schema trước khi đưa lên GitHub:
 
 ```bash
 node scripts/validate-data.mjs

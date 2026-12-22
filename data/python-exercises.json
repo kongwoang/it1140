@@ -1,6 +1,6 @@
 {
-  "version": "2026-10-17-private-200",
-  "source": "70 bài tài liệu giảng viên + 130 bài luyện tập bổ sung tự biên soạn",
+  "version": "2026-12-22-208",
+  "source": "70 bài theo tài liệu giảng viên, 130 bài luyện tập tự biên soạn và 8 bài ôn thi từ bài kiểm tra ngày 15/12/2026 (kíp 1–4)",
   "executionModel": "stdin-stdout-files",
   "exercises": [
     {
@@ -7407,6 +7407,347 @@
           "checks": [
             "_expected_names=[\"Z\"]\n_expected_values=[100]\nimport matplotlib.pyplot as _p\nassert _p.get_fignums(), 'Chưa tạo biểu đồ'\n_ax=_p.gcf().axes[0]\nassert _ax.get_title()=='Scores' and _ax.get_xlabel()=='Student' and _ax.get_ylabel()=='Score', 'Sai tiêu đề hoặc nhãn trục'\nassert len(_ax.patches)==len(_expected_values), 'Sai số cột'\nassert [p.get_height() for p in _ax.patches]==_expected_values, 'Sai chiều cao cột'\nassert [t.get_text() for t in _ax.get_xticklabels()]==_expected_names, 'Sai tên ở trục ngang'"
           ]
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-1-1",
+      "title": "Ôn thi Thực hành 1 · Tính giai thừa",
+      "section": "Ôn thi Thực hành",
+      "library": "Vòng lặp",
+      "level": "Cơ bản",
+      "description": "Tính n!, là tích các số nguyên từ 1 đến n. Quy ước 0! = 1.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 1\n\nYêu cầu\nTính n!, là tích các số nguyên từ 1 đến n. Quy ước 0! = 1.\n\nDữ liệu vào\nMột số nguyên n trong đoạn từ 0 đến 20.\n\nKết quả\nIn giá trị n! trên một dòng.\n\nVí dụ\nstdin\n```text\n0\n```\nstdout\n```text\n1\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Khởi tạo tích bằng 1 rồi nhân lần lượt với các số từ 1 đến n. Khi n bằng 0, vòng lặp không chạy và tích vẫn bằng 1.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 1"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ trong đề",
+          "input": "0\n",
+          "output": "1\n"
+        },
+        {
+          "label": "Giai thừa của 1",
+          "input": "1\n",
+          "output": "1\n"
+        },
+        {
+          "label": "Tích từ 1 đến 5",
+          "input": "5\n",
+          "output": "120\n"
+        },
+        {
+          "label": "Giới hạn trên",
+          "input": "20\n",
+          "output": "2432902008176640000\n"
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-1-2",
+      "title": "Ôn thi Thực hành 2 · Đếm số nguyên tố",
+      "section": "Ôn thi Thực hành",
+      "library": "Vòng lặp",
+      "level": "Vận dụng",
+      "description": "Đếm các số nguyên tố nhỏ hơn hoặc bằng n.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 2\n\nYêu cầu\nĐếm các số nguyên tố nhỏ hơn hoặc bằng n.\n\nDữ liệu vào\nMột số nguyên dương n.\n\nKết quả\nIn số lượng số nguyên tố không vượt quá n.\n\nVí dụ\nstdin\n```text\n1\n```\nstdout\n```text\n0\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Bắt đầu đếm từ 2 và xét cả n. Với mỗi số x, chỉ cần thử các ước d từ 2 đến khi d × d > x.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 2"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ trong đề",
+          "input": "1\n",
+          "output": "0\n"
+        },
+        {
+          "label": "Số nguyên tố nhỏ nhất",
+          "input": "2\n",
+          "output": "1\n"
+        },
+        {
+          "label": "Cận trên là số chính phương",
+          "input": "9\n",
+          "output": "4\n"
+        },
+        {
+          "label": "Cận trên là số nguyên tố",
+          "input": "13\n",
+          "output": "6\n"
+        },
+        {
+          "label": "Đến 100",
+          "input": "100\n",
+          "output": "25\n"
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-2-1",
+      "title": "Ôn thi Thực hành 3 · Tính lãi kép",
+      "section": "Ôn thi Thực hành",
+      "library": "Python cơ bản",
+      "level": "Cơ bản",
+      "description": "Gửi số vốn P với lãi suất r% mỗi năm trong n năm. Tính số tiền cuối kỳ theo công thức A = P × (1 + r/100)ⁿ.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 1\n\nYêu cầu\nGửi số vốn P với lãi suất r% mỗi năm trong n năm. Tính số tiền cuối kỳ theo công thức A = P × (1 + r/100)ⁿ.\n\nDữ liệu vào\nMột dòng chứa ba giá trị P, r, n cách nhau bởi dấu cách. Lãi suất r có thể là số thập phân.\n\nKết quả\nIn số tiền cuối kỳ với đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nstdin\n```text\n1000000 10 1\n```\nstdout\n```text\n1100000.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Đổi lãi suất từ phần trăm sang số thập phân. Dùng toán tử `**` để tính lũy thừa và chỉ định dạng `.2f` khi in.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 1"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ 1 trong đề",
+          "input": "1000000 10 1\n",
+          "output": "1100000.00\n"
+        },
+        {
+          "label": "Ví dụ 2 trong đề",
+          "input": "5000000 7.5 2\n",
+          "output": "5778125.00\n"
+        },
+        {
+          "label": "Lãi suất bằng 0",
+          "input": "250000 0 4\n",
+          "output": "250000.00\n"
+        },
+        {
+          "label": "Làm tròn sau nhiều năm",
+          "input": "1000 3.5 3\n",
+          "output": "1108.72\n"
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-2-2",
+      "title": "Ôn thi Thực hành 4 · Đếm số chẵn bằng hàm",
+      "section": "Ôn thi Thực hành",
+      "library": "Hàm Boolean",
+      "level": "Cơ bản",
+      "description": "Viết hàm la_chan(n) trả về True nếu n là số chẵn và False nếu n là số lẻ. Trong chương trình chính, nhập dãy số và dùng hàm này để đếm số phần tử chẵn.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 2\n\nYêu cầu\nViết hàm `la_chan(n)` trả về `True` nếu n là số chẵn và `False` nếu n là số lẻ. Trong chương trình chính, nhập dãy số và dùng hàm này để đếm số phần tử chẵn.\n\nDữ liệu vào\nDòng 1 chứa số nguyên dương m.\nDòng 2 chứa m số nguyên cách nhau bởi dấu cách.\n\nKết quả\nIn số lượng số chẵn trong dãy.\n\nVí dụ\nstdin\n```text\n5\n1 2 3 4 5\n```\nstdout\n```text\n2\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Kiểm tra phần dư khi chia cho 2. Số 0 và các số âm chia hết cho 2 cũng là số chẵn.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 2"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ trong đề",
+          "input": "5\n1 2 3 4 5\n",
+          "output": "2\n",
+          "checks": [
+            "assert callable(globals().get('la_chan')), 'Cần định nghĩa hàm la_chan(n).'",
+            "assert la_chan(-4) is True and la_chan(0) is True and la_chan(3) is False, 'la_chan(n) cần trả về True nếu n chẵn và False nếu n lẻ.'"
+          ]
+        },
+        {
+          "label": "Số âm, số 0 và phần tử lặp",
+          "input": "6\n-4 -3 0 2 2 9\n",
+          "output": "4\n"
+        },
+        {
+          "label": "Toàn số lẻ",
+          "input": "3\n-3 1 5\n",
+          "output": "0\n"
+        },
+        {
+          "label": "Một phần tử chẵn",
+          "input": "1\n8\n",
+          "output": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-3-1",
+      "title": "Ôn thi Thực hành 5 · Tính và phân loại BMI",
+      "section": "Ôn thi Thực hành",
+      "library": "Rẽ nhánh",
+      "level": "Cơ bản",
+      "description": "Tính BMI = m / h² với m là cân nặng (kg) và h là chiều cao (m). Phân loại theo giá trị BMI trước khi làm tròn.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 1\n\nYêu cầu\nTính BMI = m / h² với m là cân nặng (kg) và h là chiều cao (m). Phân loại theo giá trị BMI trước khi làm tròn.\n• BMI < 18.5 → `THIEU_CAN`\n• 18.5 ≤ BMI < 25 → `BINH_THUONG`\n• 25 ≤ BMI < 30 → `THUA_CAN`\n• BMI ≥ 30 → `BEO_PHI`\n\nDữ liệu vào\nMột dòng chứa hai số thực dương m và h cách nhau bởi dấu cách.\n\nKết quả\nDòng 1 in BMI với đúng 2 chữ số sau dấu thập phân.\nDòng 2 in mã phân loại tương ứng.\n\nVí dụ\nstdin\n```text\n50 1.7\n```\nstdout\n```text\n17.30\nTHIEU_CAN\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Dùng `if`, `elif` và `else` để xét lần lượt các ngưỡng 18.5, 25 và 30. Chỉ định dạng BMI khi in.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 1"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ trong đề",
+          "input": "50 1.7\n",
+          "output": "17.30\nTHIEU_CAN\n"
+        },
+        {
+          "label": "Ngưỡng 18.5",
+          "input": "74 2\n",
+          "output": "18.50\nBINH_THUONG\n"
+        },
+        {
+          "label": "Ngưỡng 25",
+          "input": "100 2\n",
+          "output": "25.00\nTHUA_CAN\n"
+        },
+        {
+          "label": "Ngưỡng 30",
+          "input": "120 2\n",
+          "output": "30.00\nBEO_PHI\n"
+        },
+        {
+          "label": "Phân loại trước khi làm tròn",
+          "input": "99.99 2\n",
+          "output": "25.00\nBINH_THUONG\n"
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-3-2",
+      "title": "Ôn thi Thực hành 6 · Giải phương trình bậc hai",
+      "section": "Ôn thi Thực hành",
+      "library": "Rẽ nhánh",
+      "level": "Vận dụng",
+      "description": "Tìm nghiệm thực của phương trình ax² + bx + c = 0. Tính Δ = b² − 4ac rồi xét ba trường hợp.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 2\n\nYêu cầu\nTìm nghiệm thực của phương trình ax² + bx + c = 0. Tính Δ = b² − 4ac rồi xét ba trường hợp.\n• Δ < 0 thì phương trình vô nghiệm thực.\n• Δ = 0 thì phương trình có nghiệm kép x = −b / (2a).\n• Δ > 0 thì hai nghiệm là x₁ = (−b − √Δ) / (2a) và x₂ = (−b + √Δ) / (2a).\n\nDữ liệu vào\nMột dòng chứa ba số nguyên a, b, c cách nhau bởi dấu cách, với a ≠ 0.\n\nKết quả\nIn `VO_NGHIEM` nếu không có nghiệm thực. Nếu có nghiệm kép, in nghiệm đó một lần. Nếu có hai nghiệm phân biệt, in theo thứ tự tăng dần trên một dòng, cách nhau bởi một dấu cách. Mỗi nghiệm có đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nstdin\n```text\n1 -3 2\n```\nstdout\n```text\n1.00 2.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Dùng `math.sqrt()` để tính căn bậc hai. Khi a âm, x₁ có thể lớn hơn x₂. Hãy so sánh hai nghiệm trước khi in.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 2"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ trong đề",
+          "input": "1 -3 2\n",
+          "output": "1.00 2.00\n"
+        },
+        {
+          "label": "Vô nghiệm thực",
+          "input": "1 2 3\n",
+          "output": "VO_NGHIEM\n"
+        },
+        {
+          "label": "Nghiệm kép",
+          "input": "1 -4 4\n",
+          "output": "2.00\n"
+        },
+        {
+          "label": "Hai nghiệm phân biệt",
+          "input": "1 -5 6\n",
+          "output": "2.00 3.00\n"
+        },
+        {
+          "label": "Hệ số a âm",
+          "input": "-1 5 -6\n",
+          "output": "2.00 3.00\n"
+        },
+        {
+          "label": "Nghiệm vô tỉ",
+          "input": "1 0 -2\n",
+          "output": "-1.41 1.41\n"
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-4-1",
+      "title": "Ôn thi Thực hành 7 · Chu vi và diện tích hình chữ nhật",
+      "section": "Ôn thi Thực hành",
+      "library": "Hàm",
+      "level": "Cơ bản",
+      "description": "Tính chu vi và diện tích hình chữ nhật có hai cạnh a và b. Định nghĩa và sử dụng hai hàm sau.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 1\n\nYêu cầu\nTính chu vi và diện tích hình chữ nhật có hai cạnh a và b. Định nghĩa và sử dụng hai hàm sau.\n• `chu_vi(a, b)` trả về chu vi P = 2 × (a + b).\n• `dien_tich(a, b)` trả về diện tích S = a × b.\nHai hàm chỉ tính và trả về kết quả. Đặt các lệnh `input()` và `print()` trong chương trình chính.\n\nDữ liệu vào\nMột dòng chứa hai số thực dương a và b cách nhau bởi dấu cách.\n\nKết quả\nDòng 1 in chu vi.\nDòng 2 in diện tích.\nCả hai giá trị đều có đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nstdin\n```text\n3 4\n```\nstdout\n```text\n14.00\n12.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Dùng `return` trong mỗi hàm. Trong chương trình chính, đọc hai cạnh bằng `float`, gọi từng hàm rồi định dạng kết quả với `.2f`.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 1"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ trong đề",
+          "input": "3 4\n",
+          "output": "14.00\n12.00\n",
+          "checks": [
+            "assert callable(globals().get('chu_vi')) and callable(globals().get('dien_tich')), 'Cần định nghĩa cả hai hàm chu_vi(a, b) và dien_tich(a, b).'",
+            "assert chu_vi(2.5, 6) == 17, 'Hàm chu_vi phải trả về chu vi của hình chữ nhật.'",
+            "assert dien_tich(2.5, 6) == 15, 'Hàm dien_tich phải trả về diện tích của hình chữ nhật.'"
+          ]
+        },
+        {
+          "label": "Hai cạnh nguyên",
+          "input": "3 5\n",
+          "output": "16.00\n15.00\n"
+        },
+        {
+          "label": "Hai cạnh thập phân",
+          "input": "2.5 4.2\n",
+          "output": "13.40\n10.50\n"
+        },
+        {
+          "label": "Hình vuông",
+          "input": "3.5 3.5\n",
+          "output": "14.00\n12.25\n"
+        }
+      ]
+    },
+    {
+      "id": "py-review-20261215-4-2",
+      "title": "Ôn thi Thực hành 8 · Tách số dương và số âm",
+      "section": "Ôn thi Thực hành",
+      "library": "List",
+      "level": "Cơ bản",
+      "description": "Chia dãy n số nguyên thành hai nhóm số dương và số âm. Bỏ qua số 0. Trong mỗi nhóm, giữ nguyên thứ tự xuất hiện và giữ cả các phần tử trùng lặp.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 2\n\nYêu cầu\nChia dãy n số nguyên thành hai nhóm số dương và số âm. Bỏ qua số 0. Trong mỗi nhóm, giữ nguyên thứ tự xuất hiện và giữ cả các phần tử trùng lặp.\n\nDữ liệu vào\nDòng 1 chứa số nguyên dương n.\nDòng 2 chứa n số nguyên cách nhau bởi dấu cách.\n\nKết quả\nLuôn in đúng hai dòng.\nDòng 1 in các số nguyên dương.\nDòng 2 in các số nguyên âm.\nCác số trên cùng một dòng cách nhau bởi một dấu cách. Nếu một nhóm rỗng, in một dòng trống cho nhóm đó. Nếu dãy chỉ có số 0, in hai dòng trống.\n\nVí dụ\nstdin\n```text\n5\n1 -2 3 -4 0\n```\nstdout\n```text\n1 3\n-2 -4\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "hint": "Duyệt dãy một lần và dùng `append()` để đưa mỗi số khác 0 vào danh sách phù hợp. Lệnh `print(*danh_sach)` in một dòng trống khi danh sách rỗng.",
+      "browserRunnable": true,
+      "provenance": {
+        "type": "quiz",
+        "note": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 2"
+      },
+      "tests": [
+        {
+          "label": "Ví dụ trong đề",
+          "input": "5\n1 -2 3 -4 0\n",
+          "output": "1 3\n-2 -4\n",
+          "preserveBlankLines": true
+        },
+        {
+          "label": "Giữ thứ tự ban đầu",
+          "input": "8\n3 -2 0 5 -7 1 0 -4\n",
+          "output": "3 5 1\n-2 -7 -4\n",
+          "preserveBlankLines": true
+        },
+        {
+          "label": "Phần tử trùng lặp",
+          "input": "6\n2 -1 2 -1 1 -3\n",
+          "output": "2 2 1\n-1 -1 -3\n",
+          "preserveBlankLines": true
+        },
+        {
+          "label": "Không có số dương",
+          "input": "3\n-5 0 -2\n",
+          "output": "\n-5 -2\n",
+          "preserveBlankLines": true
+        },
+        {
+          "label": "Không có số âm",
+          "input": "3\n4 0 2\n",
+          "output": "4 2\n\n",
+          "preserveBlankLines": true
+        },
+        {
+          "label": "Chỉ có số 0",
+          "input": "2\n0 0\n",
+          "output": "\n\n",
+          "preserveBlankLines": true
         }
       ]
     }

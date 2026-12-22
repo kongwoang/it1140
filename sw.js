@@ -1,4 +1,4 @@
-const CACHE_NAME = "it1140-static-v31";
+const CACHE_NAME = "it1140-static-v32";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,7 +8,7 @@ const APP_SHELL = [
   "./assets/js/python-lab.js?v=15",
   "./assets/js/python-practice.js?v=1",
   "./assets/js/python-worker.js?v=7",
-  "./assets/js/python-errors.js?v=1",
+  "./assets/js/python-errors.js?v=2",
   "./assets/js/python-errors.js",
   "./assets/js/python-editor.js?v=1",
   "./data/manifest.json",

@@ -10,7 +10,7 @@ Clone Git hiện lấy được cả 200 đề, gợi ý và ca kiểm tra, như
 
 Mỗi bài bổ sung có đầu vào, đầu ra, giới hạn, quy tắc hòa/trường hợp rỗng khi phù hợp, ví dụ định dạng monospace và ít nhất 4 ca kiểm tra. 520 kết quả kỳ vọng được chỉ định riêng rồi chạy đối chiếu lời giải tham chiếu bằng Python cục bộ. Bài biểu đồ chấm dữ liệu và nhãn trên Figure, không đòi tên biến cụ thể. Đây là kiểm tra chất lượng bài, không phải bảo đảm mọi lời giải sai đều bị phát hiện; test được đưa xuống trình duyệt, không phải hidden judge chống gian lận.
 
-Học thử của bản thương mại là allowlist cố định `content/preview-access.json`: 210/2096 câu và 20/200 bài; bản trong Git cũng dùng allowlist 20/200. Không tự bốc 10% mới mỗi lần truy cập. Cần chuyển manifest cùng bộ dữ liệu. GitHub Pages vẫn là bản tĩnh công khai toàn bộ nội dung, không có cơ chế khóa 90% nội dung.
+Học thử của bản thương mại là allowlist cố định `content/preview-access.json`: 210/2096 câu và 20/200 bài; bản trong Git giữ nguyên 20 bài học thử trên tổng số 208 bài sau khi thêm 8 bài Ôn thi Thực hành vào bộ công khai. Không tự bốc 10% mới mỗi lần truy cập. Cần chuyển manifest cùng bộ dữ liệu. GitHub Pages vẫn là bản tĩnh công khai toàn bộ nội dung, không có cơ chế khóa 90% nội dung.
 
 ## Tham khảo và xuất xứ
 

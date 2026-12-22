@@ -14,11 +14,11 @@ const allowedExerciseKeys = new Set([
 const bank = JSON.parse(await readFile(resolve(root, "data/subjects/it1140.json"), "utf8"));
 const python = JSON.parse(await readFile(resolve(root, "data/python-exercises.json"), "utf8"));
 assert.equal(bank.questions.length, 2096);
-assert.equal(python.exercises.length, 200);
-assert.equal(new Set(python.exercises.map(e => e.id)).size, 200);
+assert.equal(python.exercises.length, 208);
+assert.equal(new Set(python.exercises.map(e => e.id)).size, python.exercises.length);
 for (const exercise of python.exercises) {
   assert.ok(Object.keys(exercise).every(key => allowedExerciseKeys.has(key)), `Unexpected public field: ${exercise.id}`);
-  if (exercise.id.startsWith("py-extra-")) assert.ok(exercise.tests.length >= 4, `Missing cases: ${exercise.id}`);
+  if (/^py-(extra|review)-/.test(exercise.id)) assert.ok(exercise.tests.length >= 4, `Missing cases: ${exercise.id}`);
 }
 const pdfSource = resolve(root, "code.pdf");
 const pdf = await readFile(pdfSource);

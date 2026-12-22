@@ -88,6 +88,20 @@ test('case grading distinguishes stdout, missing/unreadable files, runtime error
   assert.equal(D.compareCase({...result,checkError:'Wrong chart'},{output:'ok'}).passed,false);
 });
 
+test('sign grouping requires both output lines even when one or both groups are empty', async () => {
+  const data = JSON.parse(await readFile(new URL('data/python-exercises.json', root), 'utf8'));
+  const exercise = data.exercises.find(e => e.id === 'py-review-20261215-4-2');
+  for (const fixture of exercise.tests) {
+    const matches = output => D.compareCase({output}, fixture).passed;
+    assert.equal(matches(fixture.output.replaceAll('\n', '\r\n')), true);
+    assert.equal(matches(fixture.output + '\n'), false);
+    assert.equal(matches(fixture.output.split('\n')[0] + '\n'), false);
+  }
+  const zeros = exercise.tests.find(t => t.output === '\n\n');
+  assert.equal(D.compareCase({output:''}, zeros).passed, false);
+  assert.equal(D.compareCase({output:'ok\n\n'}, {output:'ok\n'}).passed, true);
+});
+
 // Run the actual Python execution template with trusted regression fixtures only.
 // This is an offline test process, never an endpoint executing learner programs.
 const workerSource = await readFile(new URL('assets/js/python-worker.js', root), 'utf8');

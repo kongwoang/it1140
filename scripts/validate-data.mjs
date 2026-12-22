@@ -140,7 +140,8 @@ for (const exercise of pythonData.exercises) {
   requireValue(Array.isArray(exercise.tests), `${exercise.id}.tests phải là mảng.`);
   requireValue(browserRunnable ? exercise.tests.length > 0 : exercise.tests.length === 0, `${exercise.id} có trạng thái chạy/chấm không khớp với tests.`);
   exercise.tests.forEach((test, index) => {
-    requireExactKeys(test, ["label", "input", "output", "files", "expectedFiles", "checks"], `${exercise.id}.tests[${index}]`);
+    requireExactKeys(test, ["label", "input", "output", "files", "expectedFiles", "checks", "preserveBlankLines"], `${exercise.id}.tests[${index}]`);
+    requireValue(test.preserveBlankLines === undefined || typeof test.preserveBlankLines === "boolean", `${exercise.id}.tests[${index}].preserveBlankLines phải là boolean.`);
     requireText(test.label, `${exercise.id}.tests[${index}].label`);
     requireValue(typeof test.input === "string", `${exercise.id}.tests[${index}].input phải là chuỗi.`);
     requireValue(typeof test.output === "string", `${exercise.id}.tests[${index}].output phải là chuỗi.`);

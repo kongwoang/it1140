@@ -31,7 +31,7 @@ Python 3.10+ cần thiết cho các ví dụ `match/case` (CI dùng 3.12). Bộ 
 
 ## Lưu trữ dữ liệu
 
-Bản tĩnh được đồng bộ ngày **20/10/2026**: dùng bộ **2.096 câu đã biên tập lại** và **200 bài Python** (70 bài theo tài liệu giảng viên, 130 bài luyện bổ sung). Giữ nguyên ID câu hỏi và 70 bài cũ để không làm mất liên kết tiến độ. Dữ liệu này được chủ dự án yêu cầu phát hành công khai trên GitHub Pages; không phải ngân hàng độc quyền sau paywall. Không phát hành lời giải tham chiếu Python, tệp biên tập nội bộ, backup hay secrets.
+Bản tĩnh có **2.096 câu đã biên tập lại** và **208 bài Python** gồm 70 bài theo tài liệu giảng viên, 130 bài luyện bổ sung và 8 bài **Ôn thi Thực hành**. Các bài ôn thi được đánh số 1–8 theo thứ tự kíp và câu của bài kiểm tra ngày 15/12/2026. ID của 200 bài cũ được giữ nguyên để bảo toàn tiến độ. Dữ liệu này được chủ dự án yêu cầu phát hành công khai trên GitHub Pages; không phải ngân hàng độc quyền sau paywall. Không phát hành lời giải tham chiếu Python, tệp biên tập nội bộ, backup hay secrets.
 
 - Câu trả lời, tiến độ, câu đã ghim và thứ tự trộn được lưu bằng `localStorage` trên trình duyệt.
 - Mã Python đang viết và bài đã hoàn thành cũng được lưu bằng `localStorage`.

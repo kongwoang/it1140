@@ -8,7 +8,9 @@ import { keyed } from '../store.mjs';
 import { fixture } from './helpers.mjs';
 
 test('fixed preview covers all chapters at about 10% and validates its editable allowlist',()=>{
-  assert.equal(preview.questionIds.size,210);assert.equal(preview.pythonIds.size,Math.round(python.exercises.length/10));
+  assert.equal(preview.questionIds.size,210);
+  assert.equal(preview.pythonIds.size,20);
+  assert.ok(Math.abs(preview.pythonIds.size-python.exercises.length/10)<=1);
   const chapters=new Map(bank.topics.map(t=>[t.id,t.chapter]));
   for(const c of bank.chapters){const all=bank.questions.filter(q=>chapters.get(q.topic)===c.id),free=all.filter(q=>preview.questionIds.has(q.id));assert.ok(free.length>0);assert.ok(Math.abs(free.length-all.length/10)<=1);}
   assert.throws(()=>previewPolicy({questionIds:bank.questions.map(q=>q.id),pythonIds:[...preview.pythonIds]}),/distinct subset/);
