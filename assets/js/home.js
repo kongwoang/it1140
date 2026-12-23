@@ -49,8 +49,9 @@
       exam && !exam.submittedAt ? "Bạn đang làm dở một đề" : last ? `Lần gần nhất: ${Q.formatNumber(last.score)} điểm` : "Chưa thi lần nào";
 
     const python = $("pythonNote");
-    const passed = App.pythonProgress();
-    python.textContent = passed ? `Đã đạt ${passed}/${python.dataset.total} bài` : `${python.dataset.total} bài`;
+    App.pythonProgress()
+      .catch(() => 0)
+      .then((passed) => (python.textContent = passed ? `Đã đạt ${passed}/${python.dataset.total} bài` : `${python.dataset.total} bài`));
   }
 
   App.register("home", { show, sync: () => App.view === "home" && show() });

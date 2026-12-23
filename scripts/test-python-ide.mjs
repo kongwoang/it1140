@@ -158,8 +158,8 @@ test('runner handles sys.exit and caps accidental infinite print output', async 
 });
 
 test('file merge tests verify missing sources, final newlines and empty files in the actual runner',async()=>{
-  const data=JSON.parse(await readFile(new URL('data/python-exercises.json',root),'utf8'));
-  const exercise=data.exercises.find(e=>e.id==='py-pdf-4-7');
+  // The site no longer lists file exercises, but the grader still supports them.
+  const exercise=JSON.parse(await readFile(new URL('scripts/fixtures/python-file-exercise.json',root),'utf8'));
   const reference=String.raw`try:
     with open('a.txt',encoding='utf-8') as f: a=f.readlines()
     with open('b.txt',encoding='utf-8') as f: b=f.readlines()

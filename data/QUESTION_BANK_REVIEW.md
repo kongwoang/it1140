@@ -9,7 +9,7 @@
 - Sau lượt phân loại lại ngày 23/12/2026: **1.271 câu Dễ, 762 câu Vừa, 63 câu Khó** (trước đó là 1.388/703/5); không ép mỗi chương phải có câu Khó để đủ nhãn. Thống kê 604/1.223/269 của đợt mở rộng trước đó không còn là phân bố hiện tại.
 - Phân lại nhãn của 699 câu cũ; sửa phương án nhiễu của 87 câu; xử lý các câu thiếu tiền đề hoặc diễn đạt lệch kiểu hỏi. Số đếm sửa phương án nhiễu không gồm các câu sửa riêng cả đề và lựa chọn.
 - Mỗi chương có 8 câu nhiều đáp án: 2–3 lựa chọn đúng trong 4 lựa chọn. Câu hỏi không tiết lộ số đáp án đúng. Chọn đủ, không chọn thừa mới được chấm đúng.
-- Bản công khai hiện có 208 bài thực hành: 70 bài theo tài liệu giảng viên, 130 bài bổ sung và 8 bài Ôn thi Thực hành. Việc thêm 956 câu ôn tập không có nghĩa là thêm 956 bài lập trình phải nộp.
+- Bản công khai hiện có 153 bài thực hành: 45 bài theo tài liệu giảng viên, 100 bài bổ sung và 8 bài Ôn thi Thực hành. Việc thêm 956 câu ôn tập không có nghĩa là thêm 956 bài lập trình phải nộp.
 
 ## Ma trận nội dung và số lượng hiện tại
 

@@ -21,6 +21,7 @@ await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const home = `http://127.0.0.1:${server.address().port}/`;
 
 const bank = JSON.parse(await readFile(resolve(root, "data/subjects/it1140.json"), "utf8"));
+const exercises = JSON.parse(await readFile(resolve(root, "data/python-exercises.json"), "utf8")).exercises;
 const byId = new Map(bank.questions.map((question) => [question.id, question]));
 
 const browser = await chromium.launch({ channel: "chrome" });
@@ -116,7 +117,7 @@ try {
   await page.waitForSelector("#choiceList > *");
   await shows("#questionCount", "Câu 1/248");
   await page.click('[data-tab="python"]');
-  await page.waitForFunction(() => document.querySelectorAll(".exercise-item").length === 208);
+  await page.waitForFunction((count) => document.querySelectorAll(".exercise-item").length === count, exercises.length);
   assert.deepEqual(await page.locator("#exerciseTask h3").allInnerTexts(), ["Yêu cầu", "Dữ liệu vào", "Kết quả", "Ví dụ"]);
   await page.click("#exerciseToggle");
   await page.fill("#exerciseSearch", "chan le");
@@ -126,6 +127,17 @@ try {
   await page.click("#nextExerciseBtn");
   await shows("#exerciseTitle", "1.2.2");
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, "No sideways scrolling on a phone");
+
+  /* A save can hold exercises that were later removed: keep the save, count only what is listed. */
+  await page.goto("about:blank");
+  await page.goto(home);
+  await page.evaluate((id) => localStorage.setItem("it1140-python-lab:v4", JSON.stringify({ code: { "py-removed": "x = 1" }, completed: { [id]: true, "py-removed": true }, currentId: "py-removed" })), exercises[2].id);
+  await page.reload();
+  await shows("#pythonNote", `Đã đạt 1/${exercises.length} bài`);
+  await page.click('[data-tab="python"]');
+  await shows("#exerciseProgress", `1/${exercises.length} đã đạt`);
+  await shows("#exerciseTitle", exercises[0].title);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("it1140-python-lab:v4")).code["py-removed"]), "x = 1");
 
   assert.deepEqual(failures, []);
   console.log("OK: home, chapter practice by keyboard, review list, mock exam, saved progress, offline use and Python exercises.");

@@ -7,7 +7,7 @@ Website ôn tập miễn phí cho môn Tin học đại cương (IT1140): [it114
 | Trang chủ | Chọn cách học, xem tiến độ 12 chương, học tiếp câu đang dở |
 | Luyện câu hỏi | 2.096 câu, xem giải thích ngay; lọc theo chương, độ khó, trạng thái; ôn lại câu sai |
 | Thi thử | Đề trộn theo tỷ lệ các chương, có đồng hồ, chấm điểm và xem lại từng câu |
-| Python | 208 bài, viết và chấm mã ngay trên trình duyệt |
+| Python | 153 bài, viết và chấm mã ngay trên trình duyệt |
 
 ## Cấu trúc
 
@@ -65,7 +65,7 @@ Ngân hàng có **2.096 câu**, trong đó **96 câu chọn nhiều đáp án**.
 - [QUESTION_BANK_REVIEW.md](./data/QUESTION_BANK_REVIEW.md) ghi ma trận và đợt rà soát hiện tại. Các tệp `data/CHUONG_*_REVIEW.md` giữ lịch sử đối chiếu của bộ 1.140 câu trước khi mở rộng.
 - Đừng chạy lại `scripts/question-bank-authoring/revise-existing.mjs`: tệp này gán lại nhãn độ khó cũ.
 
-Phần Python có **208 bài**: 70 bài theo tài liệu giảng viên, 130 bài luyện bổ sung và 8 bài **Ôn thi Thực hành** từ bài kiểm tra ngày 15/12/2026. Ba mức là Cơ bản, Vận dụng, Nâng cao. Mã chạy trong Web Worker bằng Pyodide nên vòng lặp vô hạn không làm treo trang. Lần đầu cần mạng để tải khoảng 10 MB, sau đó dùng được khi mất mạng.
+Phần Python có **153 bài**: 45 bài theo tài liệu giảng viên, 100 bài luyện bổ sung và 8 bài **Ôn thi Thực hành** từ bài kiểm tra ngày 15/12/2026. Ngày 23/12/2026 đã bỏ 55 bài về mô-đun, thư viện, tệp và vẽ đồ họa vì không thi; muốn lấy lại thì xem lịch sử của `data/python-exercises.json`. Ba mức là Cơ bản, Vận dụng, Nâng cao. Mã chạy trong Web Worker bằng Pyodide nên vòng lặp vô hạn không làm treo trang. Lần đầu cần mạng để tải khoảng 10 MB, sau đó dùng được khi mất mạng.
 
 Đổi số câu hoặc số bài thì sửa cả con số ghi sẵn trong `index.html`; bước dựng sẽ báo lỗi nếu hai bên lệch nhau. Giữ nguyên `id` của câu và bài cũ, vì tiến độ của người học gắn với `id`.
 

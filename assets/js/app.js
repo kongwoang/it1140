@@ -210,15 +210,21 @@
 
   /* ---------- Moving progress to another device ---------- */
 
-  App.pythonProgress = function () {
+  // Counts only exercises that are still on the site: saves may hold ones that were removed.
+  App.pythonProgress = async function () {
     const saved = readStorage(PYTHON_KEY);
     const completed = saved?.completed || {};
     const records = saved?.practice?.records || {};
     const ids = new Set([...Object.keys(completed), ...Object.keys(records)]);
-    return [...ids].filter((id) => {
+    const passed = [...ids].filter((id) => {
       const last = Array.isArray(records[id]) ? records[id].at(-1) : null;
       return last ? last.total > 0 && last.passed === last.total : completed[id] === true;
-    }).length;
+    });
+    if (!passed.length) return 0;
+    const response = await fetch($("exerciseData").getAttribute("href"));
+    if (!response.ok) throw new Error(`${response.status}`);
+    const listed = new Set((await response.json()).exercises.map((exercise) => exercise.id));
+    return passed.filter((id) => listed.has(id)).length;
   };
 
   function exportProgress() {

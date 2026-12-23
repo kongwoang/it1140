@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tin học đại cương – IT1140</title>
-    <meta name="description" content="Ôn Tin học đại cương IT1140 miễn phí: 2.096 câu trắc nghiệm theo 12 chương có giải thích, thi thử tính giờ và 208 bài Python chạy ngay trên trình duyệt." />
+    <meta name="description" content="Ôn Tin học đại cương IT1140 miễn phí: 2.096 câu trắc nghiệm theo 12 chương có giải thích, thi thử tính giờ và 153 bài Python chạy ngay trên trình duyệt." />
     <meta name="theme-color" content="#0f766e" />
     <link rel="canonical" href="https://it1140.hoangpc.io.vn/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://it1140.hoangpc.io.vn/" />
     <meta property="og:title" content="Tin học đại cương – IT1140" />
-    <meta property="og:description" content="2.096 câu trắc nghiệm có giải thích, thi thử tính giờ và 208 bài Python chạy ngay trên trình duyệt. Miễn phí, không cần đăng nhập." />
+    <meta property="og:description" content="2.096 câu trắc nghiệm có giải thích, thi thử tính giờ và 153 bài Python chạy ngay trên trình duyệt. Miễn phí, không cần đăng nhập." />
     <meta property="og:image" content="https://it1140.hoangpc.io.vn/assets/img/share.png" />
     <meta property="og:locale" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -31,6 +31,7 @@
     </script>
     <link rel="stylesheet" href="./assets/css/app.css" />
     <link rel="preload" id="bankData" href="./data/subjects/it1140.json" as="fetch" crossorigin="anonymous" />
+    <link rel="prefetch" id="exerciseData" href="./data/python-exercises.json" as="fetch" crossorigin="anonymous" />
   </head>
   <body>
     <a class="skip-link" id="skipLink" href="#homeView">Đến nội dung</a>
@@ -61,7 +62,7 @@
     <main class="view home" id="homeView" data-panel="home" tabindex="-1">
       <section class="intro">
         <h1>Hôm nay bạn muốn học gì?</h1>
-        <p>2.096 câu trắc nghiệm có giải thích và 208 bài Python chạy ngay trên trình duyệt. Miễn phí, không cần đăng nhập, tiến độ tự lưu trên máy này.</p>
+        <p>2.096 câu trắc nghiệm có giải thích và 153 bài Python chạy ngay trên trình duyệt. Miễn phí, không cần đăng nhập, tiến độ tự lưu trên máy này.</p>
       </section>
 
       <section class="resume" id="resume" hidden>
@@ -91,7 +92,7 @@
         <a class="start" href="#python">
           <strong>Thực hành Python</strong>
           <span>Viết mã ngay trên trang, máy chấm từng ca kiểm tra.</span>
-          <small id="pythonNote" data-total="208">208 bài</small>
+          <small id="pythonNote" data-total="153">153 bài</small>
         </a>
       </nav>
 
@@ -409,12 +410,12 @@
       <aside class="card lab-sidebar" aria-label="Danh sách bài">
         <div class="rail-head">
           <h2>Bài thực hành</h2>
-          <strong id="exerciseProgress">0/208 đã đạt</strong>
+          <strong id="exerciseProgress">0/153 đã đạt</strong>
         </div>
         <button type="button" class="btn exercise-toggle" id="exerciseToggle" aria-expanded="false" aria-controls="exercisePicker">Chọn bài khác</button>
         <div class="exercise-picker" id="exercisePicker">
           <label class="sr-only" for="exerciseSearch">Tìm bài Python</label>
-          <input type="search" id="exerciseSearch" placeholder="Tìm tên bài hoặc thư viện" maxlength="100" />
+          <input type="search" id="exerciseSearch" placeholder="Tìm tên bài hoặc chủ đề" maxlength="100" />
           <label class="sr-only" for="exerciseSection">Phần thực hành</label>
           <select id="exerciseSection"><option value="">Tất cả phần</option></select>
           <label class="sr-only" for="exerciseState">Tiến độ bài tập</label>

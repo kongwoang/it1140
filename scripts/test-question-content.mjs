@@ -76,7 +76,8 @@ assert.match(plain(lab.exercises.find(x => x.id === "py-pdf-1-9").task), /chia h
 const labSource = await readFile("assets/js/python-lab.js", "utf8");
 context.els = { files: new Element("details"), fileContents: new Element("div") };
 vm.runInContext(labSource.slice(labSource.indexOf("  function renderSampleFiles("), labSource.indexOf("  function setStatus(")), context);
-for (const exercise of lab.exercises) {
+const fileExercise = JSON.parse(await readFile("scripts/fixtures/python-file-exercise.json", "utf8"));
+for (const exercise of [...lab.exercises, fileExercise]) {
   context.renderSampleFiles(exercise);
   const files = Object.entries(exercise.tests?.[0]?.files || {});
   assert.equal(context.els.files.hidden, files.length === 0);

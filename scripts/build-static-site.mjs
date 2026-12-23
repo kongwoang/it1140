@@ -30,7 +30,6 @@ function replaceOnce(text, from, to) {
 const bank = JSON.parse(await source("data/subjects/it1140.json"));
 const python = JSON.parse(await source("data/python-exercises.json"));
 assert.equal(bank.questions.length, 2096);
-assert.equal(python.exercises.length, 208);
 assert.equal(new Set(python.exercises.map((exercise) => exercise.id)).size, python.exercises.length);
 for (const exercise of python.exercises) {
   assert.ok(Object.keys(exercise).every((key) => allowedExerciseKeys.has(key)), `Unexpected public field: ${exercise.id}`);
@@ -49,6 +48,7 @@ for (const chapter of bank.chapters) {
 }
 assert.ok(page.includes(`${bank.questions.length.toLocaleString("vi-VN")} câu trắc nghiệm`), "index.html: wrong question total");
 assert.ok(page.includes(`data-total="${python.exercises.length}"`), "index.html: wrong Python total");
+for (const [text, count] of page.matchAll(/(\d+) bài(?: Python|<)/g)) assert.equal(Number(count), python.exercises.length, `index.html: wrong total in "${text}"`);
 
 /* ---------- Copy ---------- */
 
