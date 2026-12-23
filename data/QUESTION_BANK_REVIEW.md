@@ -91,6 +91,8 @@ python scripts/test-question-calculations.py
 - Chạy 776 fixture Python/NumPy đúng mã đang hiển thị; đối chiếu 171 bài số học/thuật toán bằng chương trình riêng. Không tự chạy mã tải từ đề Internet.
 - Kiểm tra chấm đủ/thiếu/thừa và không phụ thuộc thứ tự chọn trên **mọi câu nhiều đáp án thực tế**, không chỉ ví dụ giả lập. Kiểm tra lưu/đọc lại và lọc chương.
 - Thử mẹo chọn lựa chọn dài nhất trên câu một đáp án: chương 3 từ 69/182 xuống 64/195; chương 12 từ 32/64 xuống 32/95 (chỉ tính câu có một lựa chọn dài nhất duy nhất). Đây là tín hiệu biên tập, không phải điểm sinh viên hay chứng minh phương án nhiễu đã hoàn hảo.
+- Đợt soát tháng 12/2026: viết lại phương án nhiễu của 158 câu mà cả ba phương án sai đều dùng từ tuyệt đối (“chỉ”, “luôn”, “mọi”…) còn đáp án thì không. Đáp án và vị trí đáp án giữ nguyên. Theo mẹo chọn lựa chọn dài nhất, chương 3 từ 66/220 xuống 52/220 và chương 12 từ 41/108 xuống 31/108.
+- Cùng đợt: 674 câu từng dùng chung lời giải thích với câu khác nay có thêm phần tính hoặc lần theo mã của chính câu đó. C8–113, 114, 116 đổi dữ liệu vì gần trùng C8–037, 038, 026; fixture đã sửa theo.
 - Vẫn cần dữ liệu sinh viên thật để hiệu chỉnh tỷ lệ đúng và mức phân biệt. Các biến thể của cùng mẫu được giới hạn tối đa ba bộ dữ liệu để luyện điều kiện biên/nhánh; không coi chúng là ba kiến thức mới.
 
 Nguồn, nhóm kiến thức và ghi chú này chỉ phục vụ biên tập; UI chính vẫn chỉ phân loại theo chương. Website hoàn toàn tĩnh và lưu tiến độ trên trình duyệt.

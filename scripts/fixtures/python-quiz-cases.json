@@ -2827,7 +2827,7 @@
   },
   {
     "id": "it1140-c8-phuong-thuc-116",
-    "code": "text = \"aaaa\"\nprint(text.count(\"aa\"))",
+    "code": "text = \"aaaaa\"\nprint(text.count(\"aa\"))",
     "expected": "2",
     "numeric": true
   },
@@ -3097,8 +3097,8 @@
   },
   {
     "id": "it1140-c8-phuong-thuc-113",
-    "code": "text = \"hELLO wORLD\"\nprint(text.title())",
-    "expected": "Hello World"
+    "code": "text = \"tIN hOC\"\nprint(text.title())",
+    "expected": "Tin Hoc"
   },
   {
     "id": "it1140-c8-phuong-thuc-077",
@@ -3112,8 +3112,8 @@
   },
   {
     "id": "it1140-c8-phuong-thuc-114",
-    "code": "text = \"hELLO wORLD\"\nprint(text.capitalize())",
-    "expected": "Hello world"
+    "code": "text = \"tIN hOC cO bAN\"\nprint(text.capitalize())",
+    "expected": "Tin hoc co ban"
   },
   {
     "id": "it1140-c8-phuong-thuc-106",
