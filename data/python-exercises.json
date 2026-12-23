@@ -1948,7 +1948,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Tính khoảng cách Euclid giữa A(x1,y1) và B(x2,y2).",
-      "task": "Yêu cầu\nTính khoảng cách Euclid giữa A(x1,y1) và B(x2,y2).\n\nDữ liệu vào\nMột dòng gồm bốn số thực x1 y1 x2 y2, trị tuyệt đối không quá 10000.\n\nKết quả\nIn khoảng cách với đúng 2 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n0 0 3 4\n\n```\nstdout:\n```text\n5.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính khoảng cách Euclid giữa A(x1,y1) và B(x2,y2).\n\nDữ liệu vào\nMột dòng gồm bốn số thực x1 y1 x2 y2, trị tuyệt đối không quá 10000.\n\nKết quả\nIn khoảng cách với đúng 2 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n0 0 3 4\n```\nIn ra\n```text\n5.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng math.hypot hoặc căn bậc hai của tổng hai bình phương.",
       "browserRunnable": true,
       "provenance": {
@@ -1988,7 +1988,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Tính góc nhỏ hơn hoặc bằng 180 độ giữa kim giờ và kim phút. Kim giờ chuyển động liên tục.",
-      "task": "Yêu cầu\nTính góc nhỏ hơn hoặc bằng 180 độ giữa kim giờ và kim phút. Kim giờ chuyển động liên tục.\n\nDữ liệu vào\nHai số nguyên h m trên một dòng; 0 ≤ h ≤ 23, 0 ≤ m ≤ 59.\n\nKết quả\nIn góc tính bằng độ với 1 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n3 0\n```\nstdout:\n```text\n90.0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính góc nhỏ hơn hoặc bằng 180 độ giữa kim giờ và kim phút. Kim giờ chuyển động liên tục.\n\nDữ liệu vào\nHai số nguyên h m trên một dòng; 0 ≤ h ≤ 23, 0 ≤ m ≤ 59.\n\nKết quả\nIn góc tính bằng độ với 1 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n3 0\n```\nIn ra\n```text\n90.0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Góc kim giờ là (h % 12)*30 + m/2; kim phút là m*6.",
       "browserRunnable": true,
       "provenance": {
@@ -2028,7 +2028,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Gói hàng có khối lượng dương. Đến 500 g tính 15000 đồng; mỗi 500 g tiếp theo hoặc phần lẻ tính thêm 5000 đồng.",
-      "task": "Yêu cầu\nGói hàng có khối lượng dương. Đến 500 g tính 15000 đồng; mỗi 500 g tiếp theo hoặc phần lẻ tính thêm 5000 đồng.\n\nDữ liệu vào\nMột số nguyên w, 1 ≤ w ≤ 100000, đơn vị gam.\n\nKết quả\nIn tổng phí nguyên đồng.\n\nVí dụ\nstdin:\n```text\n1\n```\nstdout:\n```text\n15000\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nGói hàng có khối lượng dương. Đến 500 g tính 15000 đồng; mỗi 500 g tiếp theo hoặc phần lẻ tính thêm 5000 đồng.\n\nDữ liệu vào\nMột số nguyên w, 1 ≤ w ≤ 100000, đơn vị gam.\n\nKết quả\nIn tổng phí nguyên đồng.\n\nVí dụ\nNhập vào\n```text\n1\n```\nIn ra\n```text\n15000\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tính số nấc 500 g bằng phép chia làm tròn lên.",
       "browserRunnable": true,
       "provenance": {
@@ -2068,7 +2068,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Đỗ xe 0 phút không mất phí. Nếu có đỗ, giờ đầu 5000 đồng, mỗi giờ tiếp theo hoặc phần lẻ 3000 đồng.",
-      "task": "Yêu cầu\nĐỗ xe 0 phút không mất phí. Nếu có đỗ, giờ đầu 5000 đồng, mỗi giờ tiếp theo hoặc phần lẻ 3000 đồng.\n\nDữ liệu vào\nMột số nguyên m, 0 ≤ m ≤ 10000, là số phút.\n\nKết quả\nIn số tiền nguyên đồng.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐỗ xe 0 phút không mất phí. Nếu có đỗ, giờ đầu 5000 đồng, mỗi giờ tiếp theo hoặc phần lẻ 3000 đồng.\n\nDữ liệu vào\nMột số nguyên m, 0 ≤ m ≤ 10000, là số phút.\n\nKết quả\nIn số tiền nguyên đồng.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đổi phút sang số giờ có tính phần lẻ.",
       "browserRunnable": true,
       "provenance": {
@@ -2108,7 +2108,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Đổi n nghìn đồng bằng các tờ 10, 5 và 1 nghìn sao cho tổng số tờ ít nhất.",
-      "task": "Yêu cầu\nĐổi n nghìn đồng bằng các tờ 10, 5 và 1 nghìn sao cho tổng số tờ ít nhất.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 1000000.\n\nKết quả\nIn số tờ mệnh giá 10, 5 và 1, theo thứ tự, cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0 0 0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐổi n nghìn đồng bằng các tờ 10, 5 và 1 nghìn sao cho tổng số tờ ít nhất.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 1000000.\n\nKết quả\nIn số tờ mệnh giá 10, 5 và 1, theo thứ tự, cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0 0 0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Lấy nhiều tờ 10 nhất rồi xử lý phần còn lại.",
       "browserRunnable": true,
       "provenance": {
@@ -2148,7 +2148,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Cho hai điểm (x0,y0), (x1,y1), x0 khác x1. Tính tung độ y tại x trên đường thẳng qua hai điểm.",
-      "task": "Yêu cầu\nCho hai điểm (x0,y0), (x1,y1), x0 khác x1. Tính tung độ y tại x trên đường thẳng qua hai điểm.\n\nDữ liệu vào\nMột dòng gồm năm số thực x0 y0 x1 y1 x; trị tuyệt đối không quá 1000.\n\nKết quả\nIn y với 2 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n0 0 10 20 5\n```\nstdout:\n```text\n10.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCho hai điểm (x0,y0), (x1,y1), x0 khác x1. Tính tung độ y tại x trên đường thẳng qua hai điểm.\n\nDữ liệu vào\nMột dòng gồm năm số thực x0 y0 x1 y1 x; trị tuyệt đối không quá 1000.\n\nKết quả\nIn y với 2 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n0 0 10 20 5\n```\nIn ra\n```text\n10.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng y=y0+(y1-y0)*(x-x0)/(x1-x0).",
       "browserRunnable": true,
       "provenance": {
@@ -2188,7 +2188,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Kiểm tra ba độ dài có tạo thành tam giác hay không. Nếu có, phân loại đều, cân hoặc thường; không phân loại theo góc.",
-      "task": "Yêu cầu\nKiểm tra ba độ dài có tạo thành tam giác hay không. Nếu có, phân loại đều, cân hoặc thường; không phân loại theo góc.\n\nDữ liệu vào\nBa số nguyên a b c trên một dòng; 1 ≤ a,b,c ≤ 10000.\n\nKết quả\nIn KHONG nếu không tạo thành tam giác; nếu có, in DEU, CAN hoặc THUONG.\n\nVí dụ\nstdin:\n```text\n1 2 3\n```\nstdout:\n```text\nKHONG\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nKiểm tra ba độ dài có tạo thành tam giác hay không. Nếu có, phân loại đều, cân hoặc thường; không phân loại theo góc.\n\nDữ liệu vào\nBa số nguyên a b c trên một dòng; 1 ≤ a,b,c ≤ 10000.\n\nKết quả\nIn KHONG nếu không tạo thành tam giác; nếu có, in DEU, CAN hoặc THUONG.\n\nVí dụ\nNhập vào\n```text\n1 2 3\n```\nIn ra\n```text\nKHONG\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Sắp xếp cạnh để kiểm tra tổng hai cạnh nhỏ lớn hơn cạnh còn lại.",
       "browserRunnable": true,
       "provenance": {
@@ -2228,7 +2228,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Mỗi hình chữ nhật có cạnh song song các trục tọa độ. Tính diện tích phần chung; chạm cạnh hoặc đỉnh có diện tích 0.",
-      "task": "Yêu cầu\nMỗi hình chữ nhật có cạnh song song các trục tọa độ. Tính diện tích phần chung; chạm cạnh hoặc đỉnh có diện tích 0.\n\nDữ liệu vào\nHai dòng, mỗi dòng gồm x trái, y dưới, x phải, y trên là số nguyên từ -1000 đến 1000; tọa độ trái < phải và dưới < trên.\n\nKết quả\nIn diện tích nguyên.\n\nVí dụ\nstdin:\n```text\n0 0 3 3\n1 1 4 4\n```\nstdout:\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi hình chữ nhật có cạnh song song các trục tọa độ. Tính diện tích phần chung; chạm cạnh hoặc đỉnh có diện tích 0.\n\nDữ liệu vào\nHai dòng, mỗi dòng gồm x trái, y dưới, x phải, y trên là số nguyên từ -1000 đến 1000; tọa độ trái < phải và dưới < trên.\n\nKết quả\nIn diện tích nguyên.\n\nVí dụ\nNhập vào\n```text\n0 0 3 3\n1 1 4 4\n```\nIn ra\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chiều rộng giao là max(0,min(x phải)-max(x trái)); chiều cao tương tự.",
       "browserRunnable": true,
       "provenance": {
@@ -2268,7 +2268,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Hóa đơn n đồng được giảm p phần trăm nhưng số tiền giảm không vượt k đồng. Nếu tiền giảm có phần lẻ đồng thì bỏ phần lẻ.",
-      "task": "Yêu cầu\nHóa đơn n đồng được giảm p phần trăm nhưng số tiền giảm không vượt k đồng. Nếu tiền giảm có phần lẻ đồng thì bỏ phần lẻ.\n\nDữ liệu vào\nBa số nguyên n p k; 0 ≤ n,k ≤ 1000000000; 0 ≤ p ≤ 100.\n\nKết quả\nIn số tiền phải trả.\n\nVí dụ\nstdin:\n```text\n100000 20 50000\n```\nstdout:\n```text\n80000\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nHóa đơn n đồng được giảm p phần trăm nhưng số tiền giảm không vượt k đồng. Nếu tiền giảm có phần lẻ đồng thì bỏ phần lẻ.\n\nDữ liệu vào\nBa số nguyên n p k; 0 ≤ n,k ≤ 1000000000; 0 ≤ p ≤ 100.\n\nKết quả\nIn số tiền phải trả.\n\nVí dụ\nNhập vào\n```text\n100000 20 50000\n```\nIn ra\n```text\n80000\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tính tiền giảm nguyên bằng n*p//100 rồi lấy min với k.",
       "browserRunnable": true,
       "provenance": {
@@ -2308,7 +2308,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Xác định tháng m thuộc quý nào trong năm và tháng cuối cùng của quý đó.",
-      "task": "Yêu cầu\nXác định tháng m thuộc quý nào trong năm và tháng cuối cùng của quý đó.\n\nDữ liệu vào\nMột số nguyên m, 1 ≤ m ≤ 12.\n\nKết quả\nIn số quý và số tháng cuối quý, cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n1\n```\nstdout:\n```text\n1 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nXác định tháng m thuộc quý nào trong năm và tháng cuối cùng của quý đó.\n\nDữ liệu vào\nMột số nguyên m, 1 ≤ m ≤ 12.\n\nKết quả\nIn số quý và số tháng cuối quý, cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n1\n```\nIn ra\n```text\n1 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Mỗi quý có 3 tháng, quý đầu gồm tháng 1 đến 3.",
       "browserRunnable": true,
       "provenance": {
@@ -2348,7 +2348,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Cần chứa n vật giống nhau, mỗi gói chứa tối đa k vật. Tính số gói ít nhất; không có vật thì không cần gói.",
-      "task": "Yêu cầu\nCần chứa n vật giống nhau, mỗi gói chứa tối đa k vật. Tính số gói ít nhất; không có vật thì không cần gói.\n\nDữ liệu vào\nHai số nguyên n k; 0 ≤ n ≤ 10^9, 1 ≤ k ≤ 10^9.\n\nKết quả\nIn số gói.\n\nVí dụ\nstdin:\n```text\n0 3\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCần chứa n vật giống nhau, mỗi gói chứa tối đa k vật. Tính số gói ít nhất; không có vật thì không cần gói.\n\nDữ liệu vào\nHai số nguyên n k; 0 ≤ n ≤ 10^9, 1 ≤ k ≤ 10^9.\n\nKết quả\nIn số gói.\n\nVí dụ\nNhập vào\n```text\n0 3\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng phép chia nguyên làm tròn lên.",
       "browserRunnable": true,
       "provenance": {
@@ -2388,7 +2388,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Điểm quá trình a chiếm 30%, cuối kỳ b chiếm 70%. Tính điểm tổng kết, không làm tròn riêng từng thành phần.",
-      "task": "Yêu cầu\nĐiểm quá trình a chiếm 30%, cuối kỳ b chiếm 70%. Tính điểm tổng kết, không làm tròn riêng từng thành phần.\n\nDữ liệu vào\nHai số thực a b trên một dòng; 0 ≤ a,b ≤ 10.\n\nKết quả\nIn điểm tổng kết với 2 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n10 0\n```\nstdout:\n```text\n3.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐiểm quá trình a chiếm 30%, cuối kỳ b chiếm 70%. Tính điểm tổng kết, không làm tròn riêng từng thành phần.\n\nDữ liệu vào\nHai số thực a b trên một dòng; 0 ≤ a,b ≤ 10.\n\nKết quả\nIn điểm tổng kết với 2 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n10 0\n```\nIn ra\n```text\n3.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Nhân từng điểm với trọng số rồi cộng.",
       "browserRunnable": true,
       "provenance": {
@@ -2428,7 +2428,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Các vị trí đánh số 0 đến n−1 theo vòng tròn. Bắt đầu tại p, đi k bước; k âm nghĩa là đi ngược chiều tăng số.",
-      "task": "Yêu cầu\nCác vị trí đánh số 0 đến n−1 theo vòng tròn. Bắt đầu tại p, đi k bước; k âm nghĩa là đi ngược chiều tăng số.\n\nDữ liệu vào\nBa số nguyên n p k; 1 ≤ n ≤ 10^6, 0 ≤ p < n, |k| ≤ 10^9.\n\nKết quả\nIn vị trí kết thúc.\n\nVí dụ\nstdin:\n```text\n5 4 2\n```\nstdout:\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCác vị trí đánh số 0 đến n−1 theo vòng tròn. Bắt đầu tại p, đi k bước; k âm nghĩa là đi ngược chiều tăng số.\n\nDữ liệu vào\nBa số nguyên n p k; 1 ≤ n ≤ 10^6, 0 ≤ p < n, |k| ≤ 10^9.\n\nKết quả\nIn vị trí kết thúc.\n\nVí dụ\nNhập vào\n```text\n5 4 2\n```\nIn ra\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Phần dư của phép chia cho n đưa kết quả về 0..n−1.",
       "browserRunnable": true,
       "provenance": {
@@ -2468,7 +2468,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Cho nhiệt độ nhỏ nhất a và lớn nhất b theo độ C. Tính độ chênh lệch theo độ F; đây không phải đổi một nhiệt độ riêng lẻ.",
-      "task": "Yêu cầu\nCho nhiệt độ nhỏ nhất a và lớn nhất b theo độ C. Tính độ chênh lệch theo độ F; đây không phải đổi một nhiệt độ riêng lẻ.\n\nDữ liệu vào\nHai số thực a b; -100 ≤ a ≤ b ≤ 100.\n\nKết quả\nIn độ chênh lệch với 2 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n0 10\n```\nstdout:\n```text\n18.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCho nhiệt độ nhỏ nhất a và lớn nhất b theo độ C. Tính độ chênh lệch theo độ F; đây không phải đổi một nhiệt độ riêng lẻ.\n\nDữ liệu vào\nHai số thực a b; -100 ≤ a ≤ b ≤ 100.\n\nKết quả\nIn độ chênh lệch với 2 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n0 10\n```\nIn ra\n```text\n18.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Độ chênh lệch theo F bằng (b−a)*9/5, không cộng 32.",
       "browserRunnable": true,
       "provenance": {
@@ -2508,7 +2508,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Từ thời điểm h:m, tính số phút còn lại đến 00:00 của ngày kế tiếp. Tại 00:00, kết quả là 1440.",
-      "task": "Yêu cầu\nTừ thời điểm h:m, tính số phút còn lại đến 00:00 của ngày kế tiếp. Tại 00:00, kết quả là 1440.\n\nDữ liệu vào\nHai số nguyên h m; 0 ≤ h ≤ 23, 0 ≤ m ≤ 59.\n\nKết quả\nIn số phút.\n\nVí dụ\nstdin:\n```text\n0 0\n```\nstdout:\n```text\n1440\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTừ thời điểm h:m, tính số phút còn lại đến 00:00 của ngày kế tiếp. Tại 00:00, kết quả là 1440.\n\nDữ liệu vào\nHai số nguyên h m; 0 ≤ h ≤ 23, 0 ≤ m ≤ 59.\n\nKết quả\nIn số phút.\n\nVí dụ\nNhập vào\n```text\n0 0\n```\nIn ra\n```text\n1440\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Một ngày có 24*60 phút.",
       "browserRunnable": true,
       "provenance": {
@@ -2548,7 +2548,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Tính ba chữ số cuối trong biểu diễn thập phân của a*b, có thêm số 0 ở đầu cho đủ 3 chữ số.",
-      "task": "Yêu cầu\nTính ba chữ số cuối trong biểu diễn thập phân của a*b, có thêm số 0 ở đầu cho đủ 3 chữ số.\n\nDữ liệu vào\nHai số nguyên không âm a b, không quá 10^12.\n\nKết quả\nIn đúng 3 chữ số.\n\nVí dụ\nstdin:\n```text\n2 3\n```\nstdout:\n```text\n006\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính ba chữ số cuối trong biểu diễn thập phân của a*b, có thêm số 0 ở đầu cho đủ 3 chữ số.\n\nDữ liệu vào\nHai số nguyên không âm a b, không quá 10^12.\n\nKết quả\nIn đúng 3 chữ số.\n\nVí dụ\nNhập vào\n```text\n2 3\n```\nIn ra\n```text\n006\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Lấy phần dư cho 1000 rồi định dạng độ rộng 3.",
       "browserRunnable": true,
       "provenance": {
@@ -2588,7 +2588,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Sắp xếp ba số nguyên theo trị tuyệt đối tăng dần. Nếu cùng trị tuyệt đối, số nhỏ hơn đứng trước.",
-      "task": "Yêu cầu\nSắp xếp ba số nguyên theo trị tuyệt đối tăng dần. Nếu cùng trị tuyệt đối, số nhỏ hơn đứng trước.\n\nDữ liệu vào\nBa số nguyên, trị tuyệt đối không quá 10000.\n\nKết quả\nIn ba số sau sắp xếp, cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n-3 2 1\n```\nstdout:\n```text\n1 2 -3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nSắp xếp ba số nguyên theo trị tuyệt đối tăng dần. Nếu cùng trị tuyệt đối, số nhỏ hơn đứng trước.\n\nDữ liệu vào\nBa số nguyên, trị tuyệt đối không quá 10000.\n\nKết quả\nIn ba số sau sắp xếp, cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n-3 2 1\n```\nIn ra\n```text\n1 2 -3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Khóa sắp xếp có hai thành phần: abs(x), x.",
       "browserRunnable": true,
       "provenance": {
@@ -2628,7 +2628,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Có n phần quà giống nhau chia cho k người đánh số 1..k. Mỗi người nhận n//k phần; phần dư lần lượt phát thêm cho người có số nhỏ nhất. Tính số phần của người p.",
-      "task": "Yêu cầu\nCó n phần quà giống nhau chia cho k người đánh số 1..k. Mỗi người nhận n//k phần; phần dư lần lượt phát thêm cho người có số nhỏ nhất. Tính số phần của người p.\n\nDữ liệu vào\nBa số nguyên n k p; 0 ≤ n ≤ 10^9, 1 ≤ k ≤ 10^6, 1 ≤ p ≤ k.\n\nKết quả\nIn số phần người p nhận.\n\nVí dụ\nstdin:\n```text\n8 3 1\n```\nstdout:\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCó n phần quà giống nhau chia cho k người đánh số 1..k. Mỗi người nhận n//k phần; phần dư lần lượt phát thêm cho người có số nhỏ nhất. Tính số phần của người p.\n\nDữ liệu vào\nBa số nguyên n k p; 0 ≤ n ≤ 10^9, 1 ≤ k ≤ 10^6, 1 ≤ p ≤ k.\n\nKết quả\nIn số phần người p nhận.\n\nVí dụ\nNhập vào\n```text\n8 3 1\n```\nIn ra\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Người p được thêm một phần nếu p ≤ n%k.",
       "browserRunnable": true,
       "provenance": {
@@ -2668,7 +2668,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Các chữ số của n được đánh vị trí từ phải sang trái, bắt đầu từ 0. Nếu vị trí vượt số chữ số, coi chữ số đó là 0.",
-      "task": "Yêu cầu\nCác chữ số của n được đánh vị trí từ phải sang trái, bắt đầu từ 0. Nếu vị trí vượt số chữ số, coi chữ số đó là 0.\n\nDữ liệu vào\nHai số nguyên n k; 0 ≤ n ≤ 10^18, 0 ≤ k ≤ 20.\n\nKết quả\nIn chữ số ở vị trí k.\n\nVí dụ\nstdin:\n```text\n12345 0\n```\nstdout:\n```text\n5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCác chữ số của n được đánh vị trí từ phải sang trái, bắt đầu từ 0. Nếu vị trí vượt số chữ số, coi chữ số đó là 0.\n\nDữ liệu vào\nHai số nguyên n k; 0 ≤ n ≤ 10^18, 0 ≤ k ≤ 20.\n\nKết quả\nIn chữ số ở vị trí k.\n\nVí dụ\nNhập vào\n```text\n12345 0\n```\nIn ra\n```text\n5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chia nguyên cho 10**k rồi lấy phần dư 10.",
       "browserRunnable": true,
       "provenance": {
@@ -2708,7 +2708,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Xác định số nghiệm thực phân biệt của a*x^2+b*x+c=0. Bài bảo đảm a khác 0. Không cần tính giá trị các nghiệm.",
-      "task": "Yêu cầu\nXác định số nghiệm thực phân biệt của a*x^2+b*x+c=0. Bài bảo đảm a khác 0. Không cần tính giá trị các nghiệm.\n\nDữ liệu vào\nBa số nguyên a b c, trị tuyệt đối ≤ 10000; a khác 0.\n\nKết quả\nIn 0, 1 hoặc 2 là số nghiệm thực phân biệt.\n\nVí dụ\nstdin:\n```text\n1 0 1\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nXác định số nghiệm thực phân biệt của a*x^2+b*x+c=0. Bài bảo đảm a khác 0. Không cần tính giá trị các nghiệm.\n\nDữ liệu vào\nBa số nguyên a b c, trị tuyệt đối ≤ 10000; a khác 0.\n\nKết quả\nIn 0, 1 hoặc 2 là số nghiệm thực phân biệt.\n\nVí dụ\nNhập vào\n```text\n1 0 1\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Xét dấu biệt thức b*b−4*a*c bằng phép toán số nguyên.",
       "browserRunnable": true,
       "provenance": {
@@ -2748,7 +2748,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Đếm số ước dương của n.",
-      "task": "Yêu cầu\nĐếm số ước dương của n.\n\nDữ liệu vào\nMột số nguyên n, 1 ≤ n ≤ 10^6.\n\nKết quả\nIn số lượng ước.\n\nVí dụ\nstdin:\n```text\n1\n```\nstdout:\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐếm số ước dương của n.\n\nDữ liệu vào\nMột số nguyên n, 1 ≤ n ≤ 10^6.\n\nKết quả\nIn số lượng ước.\n\nVí dụ\nNhập vào\n```text\n1\n```\nIn ra\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Duyệt đến căn bậc hai, mỗi cặp ước chỉ đếm một lần.",
       "browserRunnable": true,
       "provenance": {
@@ -2788,7 +2788,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Tính tổng các ước dương của n nhưng không tính chính n.",
-      "task": "Yêu cầu\nTính tổng các ước dương của n nhưng không tính chính n.\n\nDữ liệu vào\nMột số nguyên n, 1 ≤ n ≤ 100000.\n\nKết quả\nIn tổng, với n=1 in 0.\n\nVí dụ\nstdin:\n```text\n1\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính tổng các ước dương của n nhưng không tính chính n.\n\nDữ liệu vào\nMột số nguyên n, 1 ≤ n ≤ 100000.\n\nKết quả\nIn tổng, với n=1 in 0.\n\nVí dụ\nNhập vào\n```text\n1\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chỉ cộng các ước d nhỏ hơn n.",
       "browserRunnable": true,
       "provenance": {
@@ -2828,7 +2828,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Một số hoàn hảo bằng tổng các ước dương nhỏ hơn chính nó. Liệt kê các số hoàn hảo trong đoạn đóng [a,b].",
-      "task": "Yêu cầu\nMột số hoàn hảo bằng tổng các ước dương nhỏ hơn chính nó. Liệt kê các số hoàn hảo trong đoạn đóng [a,b].\n\nDữ liệu vào\nHai số nguyên a b; 1 ≤ a ≤ b ≤ 10000.\n\nKết quả\nIn các số tăng dần, cách nhau một dấu cách; không có thì in KHONG.\n\nVí dụ\nstdin:\n```text\n1 30\n```\nstdout:\n```text\n6 28\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMột số hoàn hảo bằng tổng các ước dương nhỏ hơn chính nó. Liệt kê các số hoàn hảo trong đoạn đóng [a,b].\n\nDữ liệu vào\nHai số nguyên a b; 1 ≤ a ≤ b ≤ 10000.\n\nKết quả\nIn các số tăng dần, cách nhau một dấu cách; không có thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n1 30\n```\nIn ra\n```text\n6 28\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tính tổng ước bằng cặp ước để không cần hai vòng lặp đến n.",
       "browserRunnable": true,
       "provenance": {
@@ -2868,7 +2868,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Phân tích n thành tích các thừa số nguyên tố. Mỗi thừa số khác nhau được in kèm số mũ.",
-      "task": "Yêu cầu\nPhân tích n thành tích các thừa số nguyên tố. Mỗi thừa số khác nhau được in kèm số mũ.\n\nDữ liệu vào\nMột số nguyên n, 2 ≤ n ≤ 10^7.\n\nKết quả\nMỗi dòng in p e, p là thừa số nguyên tố, e là số mũ; các p tăng dần.\n\nVí dụ\nstdin:\n```text\n12\n```\nstdout:\n```text\n2 2\n3 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nPhân tích n thành tích các thừa số nguyên tố. Mỗi thừa số khác nhau được in kèm số mũ.\n\nDữ liệu vào\nMột số nguyên n, 2 ≤ n ≤ 10^7.\n\nKết quả\nMỗi dòng in p e, p là thừa số nguyên tố, e là số mũ; các p tăng dần.\n\nVí dụ\nNhập vào\n```text\n12\n```\nIn ra\n```text\n2 2\n3 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chia liên tiếp cho cùng một ước để đếm số mũ.",
       "browserRunnable": true,
       "provenance": {
@@ -2908,7 +2908,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Tìm số nguyên tố nhỏ nhất lớn hơn hoặc bằng n.",
-      "task": "Yêu cầu\nTìm số nguyên tố nhỏ nhất lớn hơn hoặc bằng n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 1000000.\n\nKết quả\nIn số nguyên tố tìm được.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm số nguyên tố nhỏ nhất lớn hơn hoặc bằng n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 1000000.\n\nKết quả\nIn số nguyên tố tìm được.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Thử các số từ max(2,n), kiểm tra ước đến căn bậc hai.",
       "browserRunnable": true,
       "provenance": {
@@ -2948,7 +2948,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Liệt kê các cặp (p,p+2) mà cả hai là số nguyên tố và không vượt n.",
-      "task": "Yêu cầu\nLiệt kê các cặp (p,p+2) mà cả hai là số nguyên tố và không vượt n.\n\nDữ liệu vào\nMột số nguyên n, 2 ≤ n ≤ 10000.\n\nKết quả\nMỗi dòng in hai số của một cặp, theo p tăng dần; không có cặp thì in KHONG.\n\nVí dụ\nstdin:\n```text\n2\n```\nstdout:\n```text\nKHONG\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nLiệt kê các cặp (p,p+2) mà cả hai là số nguyên tố và không vượt n.\n\nDữ liệu vào\nMột số nguyên n, 2 ≤ n ≤ 10000.\n\nKết quả\nMỗi dòng in hai số của một cặp, theo p tăng dần; không có cặp thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n2\n```\nIn ra\n```text\nKHONG\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Kiểm tra cả hai số của mỗi cặp.",
       "browserRunnable": true,
       "provenance": {
@@ -2988,7 +2988,7 @@
       "library": "Python cơ bản",
       "level": "Nâng cao",
       "description": "Đếm số chữ số 0 liên tiếp ở cuối biểu diễn thập phân của n!. Quy ước 0!=1.",
-      "task": "Yêu cầu\nĐếm số chữ số 0 liên tiếp ở cuối biểu diễn thập phân của n!. Quy ước 0!=1.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^12.\n\nKết quả\nIn số chữ số 0 cuối. Không cần tính toàn bộ n!.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐếm số chữ số 0 liên tiếp ở cuối biểu diễn thập phân của n!. Quy ước 0!=1.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^12.\n\nKết quả\nIn số chữ số 0 cuối. Không cần tính toàn bộ n!.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Mỗi thừa số 5 tạo ra một số 0; các bội 25,125 cần đếm thêm.",
       "browserRunnable": true,
       "provenance": {
@@ -3029,7 +3029,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Tính số cách chọn k phần tử từ n phần tử phân biệt, không xét thứ tự.",
-      "task": "Yêu cầu\nTính số cách chọn k phần tử từ n phần tử phân biệt, không xét thứ tự.\n\nDữ liệu vào\nHai số nguyên n k; 0 ≤ k ≤ n ≤ 100.\n\nKết quả\nIn số nguyên C(n,k).\n\nVí dụ\nstdin:\n```text\n0 0\n```\nstdout:\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính số cách chọn k phần tử từ n phần tử phân biệt, không xét thứ tự.\n\nDữ liệu vào\nHai số nguyên n k; 0 ≤ k ≤ n ≤ 100.\n\nKết quả\nIn số nguyên C(n,k).\n\nVí dụ\nNhập vào\n```text\n0 0\n```\nIn ra\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Có thể dùng math.comb hoặc nhân chia các số nguyên.",
       "browserRunnable": true,
       "provenance": {
@@ -3069,7 +3069,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Tính phần dư của a mũ b khi chia cho m. Quy ước a^0=1 kể cả a=0.",
-      "task": "Yêu cầu\nTính phần dư của a mũ b khi chia cho m. Quy ước a^0=1 kể cả a=0.\n\nDữ liệu vào\nBa số nguyên a b m; 0 ≤ a ≤ 10^9, 0 ≤ b ≤ 10^9, 1 ≤ m ≤ 10^9.\n\nKết quả\nIn phần dư, không tạo số nguyên a**b quá lớn.\n\nVí dụ\nstdin:\n```text\n2 10 1000\n```\nstdout:\n```text\n24\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính phần dư của a mũ b khi chia cho m. Quy ước a^0=1 kể cả a=0.\n\nDữ liệu vào\nBa số nguyên a b m; 0 ≤ a ≤ 10^9, 0 ≤ b ≤ 10^9, 1 ≤ m ≤ 10^9.\n\nKết quả\nIn phần dư, không tạo số nguyên a**b quá lớn.\n\nVí dụ\nNhập vào\n```text\n2 10 1000\n```\nIn ra\n```text\n24\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng pow(a,b,m) hoặc bình phương nhanh.",
       "browserRunnable": true,
       "provenance": {
@@ -3109,7 +3109,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Đổi số nguyên không âm n sang hệ cơ số b, dùng 0..9 rồi A..F, không có tiền tố hệ cơ số và không thêm số 0 ở đầu.",
-      "task": "Yêu cầu\nĐổi số nguyên không âm n sang hệ cơ số b, dùng 0..9 rồi A..F, không có tiền tố hệ cơ số và không thêm số 0 ở đầu.\n\nDữ liệu vào\nHai số nguyên n b; 0 ≤ n ≤ 10^18, 2 ≤ b ≤ 16.\n\nKết quả\nIn biểu diễn cơ số b; n=0 in 0.\n\nVí dụ\nstdin:\n```text\n0 16\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐổi số nguyên không âm n sang hệ cơ số b, dùng 0..9 rồi A..F, không có tiền tố hệ cơ số và không thêm số 0 ở đầu.\n\nDữ liệu vào\nHai số nguyên n b; 0 ≤ n ≤ 10^18, 2 ≤ b ≤ 16.\n\nKết quả\nIn biểu diễn cơ số b; n=0 in 0.\n\nVí dụ\nNhập vào\n```text\n0 16\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Lấy các phần dư của phép chia liên tiếp rồi đảo thứ tự.",
       "browserRunnable": true,
       "provenance": {
@@ -3149,7 +3149,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Tính tích các chữ số thập phân của số nguyên không âm n. Với n=0, tích là 0.",
-      "task": "Yêu cầu\nTính tích các chữ số thập phân của số nguyên không âm n. Với n=0, tích là 0.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn tích.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính tích các chữ số thập phân của số nguyên không âm n. Với n=0, tích là 0.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn tích.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Có thể duyệt từng ký tự trong str(n).",
       "browserRunnable": true,
       "provenance": {
@@ -3189,7 +3189,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Một mã vé có số chữ số chẵn, có thể bắt đầu bằng 0. Vé cân bằng nếu tổng chữ số ở nửa đầu bằng tổng chữ số ở nửa sau.",
-      "task": "Yêu cầu\nMột mã vé có số chữ số chẵn, có thể bắt đầu bằng 0. Vé cân bằng nếu tổng chữ số ở nửa đầu bằng tổng chữ số ở nửa sau.\n\nDữ liệu vào\nMột dòng gồm 2..1000 chữ số, độ dài chẵn.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nstdin:\n```text\n123321\n```\nstdout:\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMột mã vé có số chữ số chẵn, có thể bắt đầu bằng 0. Vé cân bằng nếu tổng chữ số ở nửa đầu bằng tổng chữ số ở nửa sau.\n\nDữ liệu vào\nMột dòng gồm 2..1000 chữ số, độ dài chẵn.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nNhập vào\n```text\n123321\n```\nIn ra\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Giữ dạng chuỗi để không mất số 0 đầu; tách tại len(s)//2.",
       "browserRunnable": true,
       "provenance": {
@@ -3229,7 +3229,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Bắt đầu từ n: nếu chẵn thì chia 2, nếu lẻ thì nhân 3 cộng 1. Đếm số bước để lần đầu đạt 1. Dữ liệu của bài bảo đảm dãy đạt 1.",
-      "task": "Yêu cầu\nBắt đầu từ n: nếu chẵn thì chia 2, nếu lẻ thì nhân 3 cộng 1. Đếm số bước để lần đầu đạt 1. Dữ liệu của bài bảo đảm dãy đạt 1.\n\nDữ liệu vào\nMột số nguyên n, 1 ≤ n ≤ 100000.\n\nKết quả\nIn số bước; n=1 cần 0 bước.\n\nVí dụ\nstdin:\n```text\n1\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nBắt đầu từ n: nếu chẵn thì chia 2, nếu lẻ thì nhân 3 cộng 1. Đếm số bước để lần đầu đạt 1. Dữ liệu của bài bảo đảm dãy đạt 1.\n\nDữ liệu vào\nMột số nguyên n, 1 ≤ n ≤ 100000.\n\nKết quả\nIn số bước; n=1 cần 0 bước.\n\nVí dụ\nNhập vào\n```text\n1\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng while n!=1 và tăng bộ đếm mỗi lần cập nhật.",
       "browserRunnable": true,
       "provenance": {
@@ -3269,7 +3269,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Dãy Fibonacci có F0=0, F1=1. Tìm chỉ số nhỏ nhất k sao cho Fk ≥ n.",
-      "task": "Yêu cầu\nDãy Fibonacci có F0=0, F1=1. Tìm chỉ số nhỏ nhất k sao cho Fk ≥ n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn k. Nếu n=1, đáp án là 1, không phải 2.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDãy Fibonacci có F0=0, F1=1. Tìm chỉ số nhỏ nhất k sao cho Fk ≥ n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn k. Nếu n=1, đáp án là 1, không phải 2.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Duy trì hai số Fibonacci liên tiếp và chỉ số.",
       "browserRunnable": true,
       "provenance": {
@@ -3309,7 +3309,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Tính Hn=1+1/2+...+1/n. Với n=0, tổng bằng 0.",
-      "task": "Yêu cầu\nTính Hn=1+1/2+...+1/n. Với n=0, tổng bằng 0.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10000.\n\nKết quả\nIn tổng với 6 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0.000000\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính Hn=1+1/2+...+1/n. Với n=0, tổng bằng 0.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10000.\n\nKết quả\nIn tổng với 6 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0.000000\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng tổng các số thực, không dùng phép chia nguyên.",
       "browserRunnable": true,
       "provenance": {
@@ -3349,7 +3349,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Tính S=1−2+3−4+... với n số hạng đầu. n=0 thì S=0.",
-      "task": "Yêu cầu\nTính S=1−2+3−4+... với n số hạng đầu. n=0 thì S=0.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^9.\n\nKết quả\nIn S.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính S=1−2+3−4+... với n số hạng đầu. n=0 thì S=0.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^9.\n\nKết quả\nIn S.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Ghép cặp (1−2), (3−4), ... để tìm công thức.",
       "browserRunnable": true,
       "provenance": {
@@ -3389,7 +3389,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Đếm các số nguyên trong đoạn đóng [a,b] chia hết cho k.",
-      "task": "Yêu cầu\nĐếm các số nguyên trong đoạn đóng [a,b] chia hết cho k.\n\nDữ liệu vào\nBa số nguyên a b k; 0 ≤ a ≤ b ≤ 10^12, 1 ≤ k ≤ 10^6. Số 0 cũng là bội của k.\n\nKết quả\nIn số lượng.\n\nVí dụ\nstdin:\n```text\n0 0 3\n```\nstdout:\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐếm các số nguyên trong đoạn đóng [a,b] chia hết cho k.\n\nDữ liệu vào\nBa số nguyên a b k; 0 ≤ a ≤ b ≤ 10^12, 1 ≤ k ≤ 10^6. Số 0 cũng là bội của k.\n\nKết quả\nIn số lượng.\n\nVí dụ\nNhập vào\n```text\n0 0 3\n```\nIn ra\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đếm bằng phép chia nguyên, cẩn thận khi a=0.",
       "browserRunnable": true,
       "provenance": {
@@ -3429,7 +3429,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Tính UCLN của n số nguyên không âm. Quy ước UCLN của dãy toàn 0 là 0.",
-      "task": "Yêu cầu\nTính UCLN của n số nguyên không âm. Quy ước UCLN của dãy toàn 0 là 0.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 1000. Dòng 2 có n số nguyên từ 0 đến 10^9.\n\nKết quả\nIn UCLN.\n\nVí dụ\nstdin:\n```text\n3\n12 18 24\n```\nstdout:\n```text\n6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính UCLN của n số nguyên không âm. Quy ước UCLN của dãy toàn 0 là 0.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 1000. Dòng 2 có n số nguyên từ 0 đến 10^9.\n\nKết quả\nIn UCLN.\n\nVí dụ\nNhập vào\n```text\n3\n12 18 24\n```\nIn ra\n```text\n6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Cập nhật kết quả bằng math.gcd qua từng số.",
       "browserRunnable": true,
       "provenance": {
@@ -3469,7 +3469,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Tính BCNN của n số nguyên dương.",
-      "task": "Yêu cầu\nTính BCNN của n số nguyên dương.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 30. Dòng 2 gồm n số nguyên từ 1 đến 100.\n\nKết quả\nIn BCNN nguyên.\n\nVí dụ\nstdin:\n```text\n3\n2 3 4\n```\nstdout:\n```text\n12\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính BCNN của n số nguyên dương.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 30. Dòng 2 gồm n số nguyên từ 1 đến 100.\n\nKết quả\nIn BCNN nguyên.\n\nVí dụ\nNhập vào\n```text\n3\n2 3 4\n```\nIn ra\n```text\n12\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Cập nhật lcm(a,b)=a//gcd(a,b)*b.",
       "browserRunnable": true,
       "provenance": {
@@ -3509,7 +3509,7 @@
       "library": "Python cơ bản",
       "level": "Vận dụng",
       "description": "Tính tổng tất cả số nguyên tố nhỏ hơn hoặc bằng n.",
-      "task": "Yêu cầu\nTính tổng tất cả số nguyên tố nhỏ hơn hoặc bằng n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10000.\n\nKết quả\nIn tổng nguyên.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính tổng tất cả số nguyên tố nhỏ hơn hoặc bằng n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10000.\n\nKết quả\nIn tổng nguyên.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Số 0 và 1 không phải số nguyên tố.",
       "browserRunnable": true,
       "provenance": {
@@ -3549,7 +3549,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Đảo thứ tự chữ số thập phân của n, bỏ các số 0 đứng đầu kết quả đảo, rồi cộng với n.",
-      "task": "Yêu cầu\nĐảo thứ tự chữ số thập phân của n, bỏ các số 0 đứng đầu kết quả đảo, rồi cộng với n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn tổng.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐảo thứ tự chữ số thập phân của n, bỏ các số 0 đứng đầu kết quả đảo, rồi cộng với n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn tổng.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đổi chuỗi đảo về int để bỏ số 0 đầu.",
       "browserRunnable": true,
       "provenance": {
@@ -3589,7 +3589,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Đếm số chữ số 1 trong biểu diễn nhị phân của số nguyên không âm n.",
-      "task": "Yêu cầu\nĐếm số chữ số 1 trong biểu diễn nhị phân của số nguyên không âm n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn số bit 1.\n\nVí dụ\nstdin:\n```text\n0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐếm số chữ số 1 trong biểu diễn nhị phân của số nguyên không âm n.\n\nDữ liệu vào\nMột số nguyên n, 0 ≤ n ≤ 10^18.\n\nKết quả\nIn số bit 1.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Có thể chia liên tiếp cho 2 và cộng phần dư.",
       "browserRunnable": true,
       "provenance": {
@@ -3629,7 +3629,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Ban đầu có 0 đồng. Mỗi cuối tháng gửi thêm a đồng, không tính lãi. Tìm số tháng ít nhất để số dư đạt ít nhất t đồng.",
-      "task": "Yêu cầu\nBan đầu có 0 đồng. Mỗi cuối tháng gửi thêm a đồng, không tính lãi. Tìm số tháng ít nhất để số dư đạt ít nhất t đồng.\n\nDữ liệu vào\nHai số nguyên a t; 1 ≤ a ≤ 10^9, 0 ≤ t ≤ 10^12.\n\nKết quả\nIn số tháng; mục tiêu 0 cần 0 tháng.\n\nVí dụ\nstdin:\n```text\n100 0\n```\nstdout:\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nBan đầu có 0 đồng. Mỗi cuối tháng gửi thêm a đồng, không tính lãi. Tìm số tháng ít nhất để số dư đạt ít nhất t đồng.\n\nDữ liệu vào\nHai số nguyên a t; 1 ≤ a ≤ 10^9, 0 ≤ t ≤ 10^12.\n\nKết quả\nIn số tháng; mục tiêu 0 cần 0 tháng.\n\nVí dụ\nNhập vào\n```text\n100 0\n```\nIn ra\n```text\n0\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Có thể dùng chia làm tròn lên thay vì mô phỏng quá nhiều tháng.",
       "browserRunnable": true,
       "provenance": {
@@ -3669,7 +3669,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Liệt kê các số chính phương trong đoạn đóng [a,b]. Tính cả 0 nếu có.",
-      "task": "Yêu cầu\nLiệt kê các số chính phương trong đoạn đóng [a,b]. Tính cả 0 nếu có.\n\nDữ liệu vào\nHai số nguyên a b; 0 ≤ a ≤ b ≤ 10^6.\n\nKết quả\nIn tăng dần cách nhau một dấu cách; không có thì in KHONG.\n\nVí dụ\nstdin:\n```text\n0 4\n```\nstdout:\n```text\n0 1 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nLiệt kê các số chính phương trong đoạn đóng [a,b]. Tính cả 0 nếu có.\n\nDữ liệu vào\nHai số nguyên a b; 0 ≤ a ≤ b ≤ 10^6.\n\nKết quả\nIn tăng dần cách nhau một dấu cách; không có thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n0 4\n```\nIn ra\n```text\n0 1 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Duyệt căn nguyên và bình phương, tránh làm tròn căn không chính xác.",
       "browserRunnable": true,
       "provenance": {
@@ -3709,7 +3709,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Một số nguyên không âm là đối xứng nếu biểu diễn thập phân không có số 0 đầu đọc xuôi và ngược giống nhau. Đếm trong [a,b].",
-      "task": "Yêu cầu\nMột số nguyên không âm là đối xứng nếu biểu diễn thập phân không có số 0 đầu đọc xuôi và ngược giống nhau. Đếm trong [a,b].\n\nDữ liệu vào\nHai số nguyên a b; 0 ≤ a ≤ b ≤ 100000.\n\nKết quả\nIn số lượng.\n\nVí dụ\nstdin:\n```text\n0 0\n```\nstdout:\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMột số nguyên không âm là đối xứng nếu biểu diễn thập phân không có số 0 đầu đọc xuôi và ngược giống nhau. Đếm trong [a,b].\n\nDữ liệu vào\nHai số nguyên a b; 0 ≤ a ≤ b ≤ 100000.\n\nKết quả\nIn số lượng.\n\nVí dụ\nNhập vào\n```text\n0 0\n```\nIn ra\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "So sánh str(n) với chuỗi đảo.",
       "browserRunnable": true,
       "provenance": {
@@ -3749,7 +3749,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Đếm số vị trí bắt đầu của mẫu p trong chuỗi s. Các lần xuất hiện được phép chồng lấn; phân biệt chữ hoa thường.",
-      "task": "Yêu cầu\nĐếm số vị trí bắt đầu của mẫu p trong chuỗi s. Các lần xuất hiện được phép chồng lấn; phân biệt chữ hoa thường.\n\nDữ liệu vào\nDòng 1 là s (có thể rỗng); dòng 2 là p không rỗng. Mỗi dòng dài tối đa 1000 ký tự.\n\nKết quả\nIn số lần xuất hiện.\n\nVí dụ\nstdin:\n```text\naaaa\naa\n```\nstdout:\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐếm số vị trí bắt đầu của mẫu p trong chuỗi s. Các lần xuất hiện được phép chồng lấn; phân biệt chữ hoa thường.\n\nDữ liệu vào\nDòng 1 là s (có thể rỗng); dòng 2 là p không rỗng. Mỗi dòng dài tối đa 1000 ký tự.\n\nKết quả\nIn số lần xuất hiện.\n\nVí dụ\nNhập vào\n```text\naaaa\naa\n```\nIn ra\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Thử từng vị trí thay vì str.count vì count không tính chồng lấn.",
       "browserRunnable": true,
       "provenance": {
@@ -3789,7 +3789,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Với chuỗi chỉ gồm chữ cái thường a-z, gom các ký tự giống nhau đứng liên tiếp. Mỗi nhóm biểu diễn bằng ký tự rồi số lần lặp, kể cả nhóm có một ký tự.",
-      "task": "Yêu cầu\nVới chuỗi chỉ gồm chữ cái thường a-z, gom các ký tự giống nhau đứng liên tiếp. Mỗi nhóm biểu diễn bằng ký tự rồi số lần lặp, kể cả nhóm có một ký tự.\n\nDữ liệu vào\nMột dòng s dài từ 0 đến 1000 ký tự.\n\nKết quả\nIn chuỗi nén, hoặc dòng rỗng nếu s rỗng.\n\nVí dụ\nstdin:\n```text\naaabbc\n```\nstdout:\n```text\na3b2c1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nVới chuỗi chỉ gồm chữ cái thường a-z, gom các ký tự giống nhau đứng liên tiếp. Mỗi nhóm biểu diễn bằng ký tự rồi số lần lặp, kể cả nhóm có một ký tự.\n\nDữ liệu vào\nMột dòng s dài từ 0 đến 1000 ký tự.\n\nKết quả\nIn chuỗi nén, hoặc dòng rỗng nếu s rỗng.\n\nVí dụ\nNhập vào\n```text\naaabbc\n```\nIn ra\n```text\na3b2c1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Theo dõi ký tự hiện tại và số lượng trong nhóm.",
       "browserRunnable": true,
       "provenance": {
@@ -3829,7 +3829,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Nâng cao",
       "description": "Chuỗi chỉ chứa các dấu ()[]{}. Kiểm tra mọi dấu đều được đóng đúng loại và đúng thứ tự lồng nhau. Chuỗi rỗng hợp lệ.",
-      "task": "Yêu cầu\nChuỗi chỉ chứa các dấu ()[]{}. Kiểm tra mọi dấu đều được đóng đúng loại và đúng thứ tự lồng nhau. Chuỗi rỗng hợp lệ.\n\nDữ liệu vào\nMột dòng s dài tối đa 10000 ký tự.\n\nKết quả\nIn DUNG hoặc SAI.\n\nVí dụ\nstdin:\n```text\n([]){}\n```\nstdout:\n```text\nDUNG\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChuỗi chỉ chứa các dấu ()[]{}. Kiểm tra mọi dấu đều được đóng đúng loại và đúng thứ tự lồng nhau. Chuỗi rỗng hợp lệ.\n\nDữ liệu vào\nMột dòng s dài tối đa 10000 ký tự.\n\nKết quả\nIn DUNG hoặc SAI.\n\nVí dụ\nNhập vào\n```text\n([]){}\n```\nIn ra\n```text\nDUNG\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng list như ngăn xếp; dấu đóng phải khớp dấu mở gần nhất.",
       "browserRunnable": true,
       "provenance": {
@@ -3869,7 +3869,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Dịch mỗi chữ cái thường a-z tiến k vị trí trong bảng chữ cái theo vòng tròn. Giữ nguyên dấu cách, chữ số và dấu câu.",
-      "task": "Yêu cầu\nDịch mỗi chữ cái thường a-z tiến k vị trí trong bảng chữ cái theo vòng tròn. Giữ nguyên dấu cách, chữ số và dấu câu.\n\nDữ liệu vào\nDòng 1 là số nguyên k, 0 ≤ k ≤ 1000. Dòng 2 là chuỗi ASCII dài tối đa 1000, không có chữ hoa.\n\nKết quả\nIn chuỗi sau dịch.\n\nVí dụ\nstdin:\n```text\n1\nxyz 123\n```\nstdout:\n```text\nyza 123\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDịch mỗi chữ cái thường a-z tiến k vị trí trong bảng chữ cái theo vòng tròn. Giữ nguyên dấu cách, chữ số và dấu câu.\n\nDữ liệu vào\nDòng 1 là số nguyên k, 0 ≤ k ≤ 1000. Dòng 2 là chuỗi ASCII dài tối đa 1000, không có chữ hoa.\n\nKết quả\nIn chuỗi sau dịch.\n\nVí dụ\nNhập vào\n```text\n1\nxyz 123\n```\nIn ra\n```text\nyza 123\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đưa ký tự về 0..25 rồi lấy phần dư 26.",
       "browserRunnable": true,
       "provenance": {
@@ -3909,7 +3909,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Chuỗi gồm các từ chữ thường a-z, giữa hai từ có đúng một dấu gạch dưới; không có gạch dưới đầu hoặc cuối. Chuyển sang lowerCamelCase.",
-      "task": "Yêu cầu\nChuỗi gồm các từ chữ thường a-z, giữa hai từ có đúng một dấu gạch dưới; không có gạch dưới đầu hoặc cuối. Chuyển sang lowerCamelCase.\n\nDữ liệu vào\nMột dòng không rỗng dài tối đa 1000 ký tự.\n\nKết quả\nIn chuỗi kết quả; từ đầu viết thường, các từ sau viết hoa chữ đầu.\n\nVí dụ\nstdin:\n```text\nhello_world\n```\nstdout:\n```text\nhelloWorld\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChuỗi gồm các từ chữ thường a-z, giữa hai từ có đúng một dấu gạch dưới; không có gạch dưới đầu hoặc cuối. Chuyển sang lowerCamelCase.\n\nDữ liệu vào\nMột dòng không rỗng dài tối đa 1000 ký tự.\n\nKết quả\nIn chuỗi kết quả; từ đầu viết thường, các từ sau viết hoa chữ đầu.\n\nVí dụ\nNhập vào\n```text\nhello_world\n```\nIn ra\n```text\nhelloWorld\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tách bằng _ và dùng capitalize cho các từ sau.",
       "browserRunnable": true,
       "provenance": {
@@ -3949,7 +3949,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Kiểm tra chuỗi có đúng định dạng HH:MM với hai chữ số mỗi phần, giờ 00..23 và phút 00..59. Không chấp nhận khoảng trắng thừa.",
-      "task": "Yêu cầu\nKiểm tra chuỗi có đúng định dạng HH:MM với hai chữ số mỗi phần, giờ 00..23 và phút 00..59. Không chấp nhận khoảng trắng thừa.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 100 ký tự.\n\nKết quả\nIn HOP_LE hoặc KHONG_HOP_LE.\n\nVí dụ\nstdin:\n```text\n23:59\n```\nstdout:\n```text\nHOP_LE\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nKiểm tra chuỗi có đúng định dạng HH:MM với hai chữ số mỗi phần, giờ 00..23 và phút 00..59. Không chấp nhận khoảng trắng thừa.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 100 ký tự.\n\nKết quả\nIn HOP_LE hoặc KHONG_HOP_LE.\n\nVí dụ\nNhập vào\n```text\n23:59\n```\nIn ra\n```text\nHOP_LE\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Kiểm tra định dạng trước khi đổi phần giờ/phút thành số.",
       "browserRunnable": true,
       "provenance": {
@@ -3989,7 +3989,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Tìm ký tự đầu tiên trong chuỗi xuất hiện đúng một lần trên toàn chuỗi; phân biệt hoa thường, dấu cách cũng là ký tự.",
-      "task": "Yêu cầu\nTìm ký tự đầu tiên trong chuỗi xuất hiện đúng một lần trên toàn chuỗi; phân biệt hoa thường, dấu cách cũng là ký tự.\n\nDữ liệu vào\nMột dòng s dài tối đa 10000 ký tự.\n\nKết quả\nIn vị trí đánh từ 0 của ký tự tìm được; không có thì in -1.\n\nVí dụ\nstdin:\n```text\nswiss\n```\nstdout:\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm ký tự đầu tiên trong chuỗi xuất hiện đúng một lần trên toàn chuỗi; phân biệt hoa thường, dấu cách cũng là ký tự.\n\nDữ liệu vào\nMột dòng s dài tối đa 10000 ký tự.\n\nKết quả\nIn vị trí đánh từ 0 của ký tự tìm được; không có thì in -1.\n\nVí dụ\nNhập vào\n```text\nswiss\n```\nIn ra\n```text\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đếm tần suất trước rồi duyệt lại theo thứ tự ban đầu.",
       "browserRunnable": true,
       "provenance": {
@@ -4029,7 +4029,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Hai chuỗi chỉ chứa chữ cái tiếng Anh và dấu cách. Bỏ dấu cách, không phân biệt hoa thường; kiểm tra hai chuỗi có cùng số lần xuất hiện của từng chữ hay không.",
-      "task": "Yêu cầu\nHai chuỗi chỉ chứa chữ cái tiếng Anh và dấu cách. Bỏ dấu cách, không phân biệt hoa thường; kiểm tra hai chuỗi có cùng số lần xuất hiện của từng chữ hay không.\n\nDữ liệu vào\nHai dòng, mỗi dòng dài tối đa 1000 ký tự.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nstdin:\n```text\nListen\nSilent\n```\nstdout:\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nHai chuỗi chỉ chứa chữ cái tiếng Anh và dấu cách. Bỏ dấu cách, không phân biệt hoa thường; kiểm tra hai chuỗi có cùng số lần xuất hiện của từng chữ hay không.\n\nDữ liệu vào\nHai dòng, mỗi dòng dài tối đa 1000 ký tự.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nNhập vào\n```text\nListen\nSilent\n```\nIn ra\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chuẩn hóa lower và loại dấu cách rồi so sánh bảng đếm.",
       "browserRunnable": true,
       "provenance": {
@@ -4069,7 +4069,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Tìm số ký tự của đoạn liên tiếp dài nhất gồm cùng một ký tự. Phân biệt hoa thường.",
-      "task": "Yêu cầu\nTìm số ký tự của đoạn liên tiếp dài nhất gồm cùng một ký tự. Phân biệt hoa thường.\n\nDữ liệu vào\nMột dòng s dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn độ dài lớn nhất, chuỗi rỗng in 0.\n\nVí dụ\nstdin:\n```text\nATTCGGGG\n```\nstdout:\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm số ký tự của đoạn liên tiếp dài nhất gồm cùng một ký tự. Phân biệt hoa thường.\n\nDữ liệu vào\nMột dòng s dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn độ dài lớn nhất, chuỗi rỗng in 0.\n\nVí dụ\nNhập vào\n```text\nATTCGGGG\n```\nIn ra\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Duy trì độ dài đoạn hiện tại và giá trị tốt nhất.",
       "browserRunnable": true,
       "provenance": {
@@ -4110,7 +4110,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Tìm chuỗi dài nhất là phần đầu của tất cả n chuỗi. Phân biệt hoa thường.",
-      "task": "Yêu cầu\nTìm chuỗi dài nhất là phần đầu của tất cả n chuỗi. Phân biệt hoa thường.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 100. n dòng sau là các chuỗi dài tối đa 1000, có thể rỗng.\n\nKết quả\nIn tiền tố chung hoặc dòng rỗng nếu không có.\n\nVí dụ\nstdin:\n```text\n3\nflower\nflow\nflight\n```\nstdout:\n```text\nfl\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm chuỗi dài nhất là phần đầu của tất cả n chuỗi. Phân biệt hoa thường.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 100. n dòng sau là các chuỗi dài tối đa 1000, có thể rỗng.\n\nKết quả\nIn tiền tố chung hoặc dòng rỗng nếu không có.\n\nVí dụ\nNhập vào\n```text\n3\nflower\nflow\nflight\n```\nIn ra\n```text\nfl\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Rút ngắn tiền tố hiện có khi gặp một chuỗi không bắt đầu bằng nó.",
       "browserRunnable": true,
       "provenance": {
@@ -4150,7 +4150,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Văn bản chỉ có chữ cái tiếng Anh và các khoảng trắng. Đếm số lần mỗi từ, không phân biệt hoa thường.",
-      "task": "Yêu cầu\nVăn bản chỉ có chữ cái tiếng Anh và các khoảng trắng. Đếm số lần mỗi từ, không phân biệt hoa thường.\n\nDữ liệu vào\nMột dòng dài tối đa 10000.\n\nKết quả\nMỗi dòng in từ và số lần, các từ sắp xếp từ điển; không có từ thì in KHONG.\n\nVí dụ\nstdin:\n```text\nOne two one\n```\nstdout:\n```text\none 2\ntwo 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nVăn bản chỉ có chữ cái tiếng Anh và các khoảng trắng. Đếm số lần mỗi từ, không phân biệt hoa thường.\n\nDữ liệu vào\nMột dòng dài tối đa 10000.\n\nKết quả\nMỗi dòng in từ và số lần, các từ sắp xếp từ điển; không có từ thì in KHONG.\n\nVí dụ\nNhập vào\n```text\nOne two one\n```\nIn ra\n```text\none 2\ntwo 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng split(), lower() và dictionary.",
       "browserRunnable": true,
       "provenance": {
@@ -4190,7 +4190,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Giữ lại đúng một ký tự trong mỗi nhóm ký tự giống nhau liên tiếp. Phân biệt hoa thường, giữ nguyên dấu cách nếu không thuộc cùng nhóm.",
-      "task": "Yêu cầu\nGiữ lại đúng một ký tự trong mỗi nhóm ký tự giống nhau liên tiếp. Phân biệt hoa thường, giữ nguyên dấu cách nếu không thuộc cùng nhóm.\n\nDữ liệu vào\nMột dòng dài tối đa 10000.\n\nKết quả\nIn chuỗi kết quả.\n\nVí dụ\nstdin:\n```text\naaabccaa\n```\nstdout:\n```text\nabca\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nGiữ lại đúng một ký tự trong mỗi nhóm ký tự giống nhau liên tiếp. Phân biệt hoa thường, giữ nguyên dấu cách nếu không thuộc cùng nhóm.\n\nDữ liệu vào\nMột dòng dài tối đa 10000.\n\nKết quả\nIn chuỗi kết quả.\n\nVí dụ\nNhập vào\n```text\naaabccaa\n```\nIn ra\n```text\nabca\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "So sánh với ký tự vừa được giữ lại.",
       "browserRunnable": true,
       "provenance": {
@@ -4230,7 +4230,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Xoay chuỗi sang trái k vị trí theo vòng tròn; k có thể lớn hơn độ dài chuỗi. Chuỗi rỗng vẫn là chuỗi rỗng.",
-      "task": "Yêu cầu\nXoay chuỗi sang trái k vị trí theo vòng tròn; k có thể lớn hơn độ dài chuỗi. Chuỗi rỗng vẫn là chuỗi rỗng.\n\nDữ liệu vào\nDòng 1 là k, 0 ≤ k ≤ 10^9. Dòng 2 là chuỗi dài tối đa 10000.\n\nKết quả\nIn chuỗi đã xoay.\n\nVí dụ\nstdin:\n```text\n2\nabcdef\n```\nstdout:\n```text\ncdefab\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nXoay chuỗi sang trái k vị trí theo vòng tròn; k có thể lớn hơn độ dài chuỗi. Chuỗi rỗng vẫn là chuỗi rỗng.\n\nDữ liệu vào\nDòng 1 là k, 0 ≤ k ≤ 10^9. Dòng 2 là chuỗi dài tối đa 10000.\n\nKết quả\nIn chuỗi đã xoay.\n\nVí dụ\nNhập vào\n```text\n2\nabcdef\n```\nIn ra\n```text\ncdefab\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Lấy k theo phần dư độ dài trước khi cắt ghép.",
       "browserRunnable": true,
       "provenance": {
@@ -4270,7 +4270,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Chỉ giữ các chữ cái tiếng Anh a-z/A-Z và chuyển thành chữ thường, rồi kiểm tra chuỗi đối xứng. Chuỗi sau lọc rỗng được coi là đối xứng.",
-      "task": "Yêu cầu\nChỉ giữ các chữ cái tiếng Anh a-z/A-Z và chuyển thành chữ thường, rồi kiểm tra chuỗi đối xứng. Chuỗi sau lọc rỗng được coi là đối xứng.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 10000.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nstdin:\n```text\nA man, a plan, a canal: Panama!\n```\nstdout:\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChỉ giữ các chữ cái tiếng Anh a-z/A-Z và chuyển thành chữ thường, rồi kiểm tra chuỗi đối xứng. Chuỗi sau lọc rỗng được coi là đối xứng.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 10000.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nNhập vào\n```text\nA man, a plan, a canal: Panama!\n```\nIn ra\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Lọc theo miền chữ cái, không giữ chữ số.",
       "browserRunnable": true,
       "provenance": {
@@ -4310,7 +4310,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Mỗi nhóm chữ số 0-9 liên tiếp trong một chuỗi được coi là một số nguyên không âm. Dấu trừ không thuộc nhóm số. Tính tổng các số đó.",
-      "task": "Yêu cầu\nMỗi nhóm chữ số 0-9 liên tiếp trong một chuỗi được coi là một số nguyên không âm. Dấu trừ không thuộc nhóm số. Tính tổng các số đó.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 10000, mỗi nhóm có tối đa 100 chữ số.\n\nKết quả\nIn tổng, không có nhóm chữ số thì in 0.\n\nVí dụ\nstdin:\n```text\na12b003c\n```\nstdout:\n```text\n15\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi nhóm chữ số 0-9 liên tiếp trong một chuỗi được coi là một số nguyên không âm. Dấu trừ không thuộc nhóm số. Tính tổng các số đó.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 10000, mỗi nhóm có tối đa 100 chữ số.\n\nKết quả\nIn tổng, không có nhóm chữ số thì in 0.\n\nVí dụ\nNhập vào\n```text\na12b003c\n```\nIn ra\n```text\n15\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng re.findall với mẫu [0-9]+.",
       "browserRunnable": true,
       "provenance": {
@@ -4350,7 +4350,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Chuỗi hợp lệ nếu gồm một dấu + hoặc - tùy chọn ở đầu, sau đó có ít nhất một chữ số ASCII 0..9. Không chấp nhận dấu cách, dấu chấm, ký hiệu mũ hoặc chữ số Unicode khác. Cho phép số 0 ở đầu.",
-      "task": "Yêu cầu\nChuỗi hợp lệ nếu gồm một dấu + hoặc - tùy chọn ở đầu, sau đó có ít nhất một chữ số ASCII 0..9. Không chấp nhận dấu cách, dấu chấm, ký hiệu mũ hoặc chữ số Unicode khác. Cho phép số 0 ở đầu.\n\nDữ liệu vào\nMột dòng dài tối đa 1000 ký tự, có thể rỗng.\n\nKết quả\nIn HOP_LE hoặc KHONG_HOP_LE.\n\nVí dụ\nstdin:\n```text\n-0012\n```\nstdout:\n```text\nHOP_LE\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChuỗi hợp lệ nếu gồm một dấu + hoặc - tùy chọn ở đầu, sau đó có ít nhất một chữ số ASCII 0..9. Không chấp nhận dấu cách, dấu chấm, ký hiệu mũ hoặc chữ số Unicode khác. Cho phép số 0 ở đầu.\n\nDữ liệu vào\nMột dòng dài tối đa 1000 ký tự, có thể rỗng.\n\nKết quả\nIn HOP_LE hoặc KHONG_HOP_LE.\n\nVí dụ\nNhập vào\n```text\n-0012\n```\nIn ra\n```text\nHOP_LE\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Kiểm tra toàn chuỗi bằng re.fullmatch, không chỉ kiểm tra một đoạn đầu.",
       "browserRunnable": true,
       "provenance": {
@@ -4390,7 +4390,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Chuỗi hợp lệ trong bài có đúng một @, phần trước và sau đều không rỗng và không có khoảng trắng. Không kiểm tra cú pháp email theo tiêu chuẩn thực tế. Với chuỗi hợp lệ, giữ nguyên phần trước @ và đổi phần sau thành chữ thường.",
-      "task": "Yêu cầu\nChuỗi hợp lệ trong bài có đúng một @, phần trước và sau đều không rỗng và không có khoảng trắng. Không kiểm tra cú pháp email theo tiêu chuẩn thực tế. Với chuỗi hợp lệ, giữ nguyên phần trước @ và đổi phần sau thành chữ thường.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 200.\n\nKết quả\nNếu hợp lệ, in hai phần trên hai dòng; nếu không, in KHONG_HOP_LE.\n\nVí dụ\nstdin:\n```text\nAn@HUST.EDU.VN\n```\nstdout:\n```text\nAn\nhust.edu.vn\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChuỗi hợp lệ trong bài có đúng một @, phần trước và sau đều không rỗng và không có khoảng trắng. Không kiểm tra cú pháp email theo tiêu chuẩn thực tế. Với chuỗi hợp lệ, giữ nguyên phần trước @ và đổi phần sau thành chữ thường.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 200.\n\nKết quả\nNếu hợp lệ, in hai phần trên hai dòng; nếu không, in KHONG_HOP_LE.\n\nVí dụ\nNhập vào\n```text\nAn@HUST.EDU.VN\n```\nIn ra\n```text\nAn\nhust.edu.vn\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Kiểm tra số dấu @ rồi mới split.",
       "browserRunnable": true,
       "provenance": {
@@ -4430,7 +4430,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Các từ được phân cách bằng một hoặc nhiều dấu cách. Thay mọi từ bằng p bằng q, có phân biệt hoa thường. Các từ khác giữ nguyên; chuẩn hóa kết quả còn một dấu cách giữa các từ.",
-      "task": "Yêu cầu\nCác từ được phân cách bằng một hoặc nhiều dấu cách. Thay mọi từ bằng p bằng q, có phân biệt hoa thường. Các từ khác giữ nguyên; chuẩn hóa kết quả còn một dấu cách giữa các từ.\n\nDữ liệu vào\nBa dòng lần lượt là văn bản, từ p và từ q. p và q không rỗng, không chứa khoảng trắng. Văn bản dài tối đa 10000.\n\nKết quả\nIn văn bản sau thay.\n\nVí dụ\nstdin:\n```text\ncat scatter cat\ncat\ndog\n```\nstdout:\n```text\ndog scatter dog\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCác từ được phân cách bằng một hoặc nhiều dấu cách. Thay mọi từ bằng p bằng q, có phân biệt hoa thường. Các từ khác giữ nguyên; chuẩn hóa kết quả còn một dấu cách giữa các từ.\n\nDữ liệu vào\nBa dòng lần lượt là văn bản, từ p và từ q. p và q không rỗng, không chứa khoảng trắng. Văn bản dài tối đa 10000.\n\nKết quả\nIn văn bản sau thay.\n\nVí dụ\nNhập vào\n```text\ncat scatter cat\ncat\ndog\n```\nIn ra\n```text\ndog scatter dog\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tách thành từ; không dùng replace trực tiếp vì có thể sửa một phần từ.",
       "browserRunnable": true,
       "provenance": {
@@ -4470,7 +4470,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Tách các từ bằng khoảng trắng rồi đếm có bao nhiêu từ ở mỗi độ dài. Dấu câu nếu có được tính là ký tự của từ.",
-      "task": "Yêu cầu\nTách các từ bằng khoảng trắng rồi đếm có bao nhiêu từ ở mỗi độ dài. Dấu câu nếu có được tính là ký tự của từ.\n\nDữ liệu vào\nMột dòng dài tối đa 10000.\n\nKết quả\nMỗi dòng in độ dài và số từ, tăng theo độ dài; không có từ thì in KHONG.\n\nVí dụ\nstdin:\n```text\na bb ccc dd\n```\nstdout:\n```text\n1 1\n2 2\n3 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTách các từ bằng khoảng trắng rồi đếm có bao nhiêu từ ở mỗi độ dài. Dấu câu nếu có được tính là ký tự của từ.\n\nDữ liệu vào\nMột dòng dài tối đa 10000.\n\nKết quả\nMỗi dòng in độ dài và số từ, tăng theo độ dài; không có từ thì in KHONG.\n\nVí dụ\nNhập vào\n```text\na bb ccc dd\n```\nIn ra\n```text\n1 1\n2 2\n3 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đếm len(word) thay vì chính word.",
       "browserRunnable": true,
       "provenance": {
@@ -4510,7 +4510,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Với chuỗi chỉ có chữ thường a-z, đếm mỗi chuỗi con độ dài 2; các cặp được phép chồng lấn.",
-      "task": "Yêu cầu\nVới chuỗi chỉ có chữ thường a-z, đếm mỗi chuỗi con độ dài 2; các cặp được phép chồng lấn.\n\nDữ liệu vào\nMột dòng dài tối đa 10000, có thể rỗng.\n\nKết quả\nMỗi dòng in cặp và số lần, sắp xếp từ điển; chuỗi ngắn hơn 2 ký tự in KHONG.\n\nVí dụ\nstdin:\n```text\nababa\n```\nstdout:\n```text\nab 2\nba 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nVới chuỗi chỉ có chữ thường a-z, đếm mỗi chuỗi con độ dài 2; các cặp được phép chồng lấn.\n\nDữ liệu vào\nMột dòng dài tối đa 10000, có thể rỗng.\n\nKết quả\nMỗi dòng in cặp và số lần, sắp xếp từ điển; chuỗi ngắn hơn 2 ký tự in KHONG.\n\nVí dụ\nNhập vào\n```text\nababa\n```\nIn ra\n```text\nab 2\nba 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Duyệt các lát cắt s[i:i+2].",
       "browserRunnable": true,
       "provenance": {
@@ -4550,7 +4550,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Chuỗi số điện thoại chỉ gồm chữ số. Giữ nguyên bốn chữ số cuối và thay mỗi chữ số trước đó bằng *. Nếu dài không quá 4 thì giữ nguyên.",
-      "task": "Yêu cầu\nChuỗi số điện thoại chỉ gồm chữ số. Giữ nguyên bốn chữ số cuối và thay mỗi chữ số trước đó bằng *. Nếu dài không quá 4 thì giữ nguyên.\n\nDữ liệu vào\nMột dòng gồm 1 đến 20 chữ số; có thể bắt đầu bằng 0.\n\nKết quả\nIn chuỗi đã che, không đổi độ dài.\n\nVí dụ\nstdin:\n```text\n0123456789\n```\nstdout:\n```text\n******6789\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChuỗi số điện thoại chỉ gồm chữ số. Giữ nguyên bốn chữ số cuối và thay mỗi chữ số trước đó bằng *. Nếu dài không quá 4 thì giữ nguyên.\n\nDữ liệu vào\nMột dòng gồm 1 đến 20 chữ số; có thể bắt đầu bằng 0.\n\nKết quả\nIn chuỗi đã che, không đổi độ dài.\n\nVí dụ\nNhập vào\n```text\n0123456789\n```\nIn ra\n```text\n******6789\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Xử lý dạng chuỗi để không mất số 0 ở đầu.",
       "browserRunnable": true,
       "provenance": {
@@ -4590,7 +4590,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Mỗi phiên bản gồm các số nguyên không âm cách nhau bởi dấu chấm. So sánh lần lượt từng thành phần dưới dạng số; nếu thiếu thành phần cuối thì coi là 0.",
-      "task": "Yêu cầu\nMỗi phiên bản gồm các số nguyên không âm cách nhau bởi dấu chấm. So sánh lần lượt từng thành phần dưới dạng số; nếu thiếu thành phần cuối thì coi là 0.\n\nDữ liệu vào\nHai dòng phiên bản; mỗi dòng có 1..20 thành phần, mỗi thành phần ≤ 1000000.\n\nKết quả\nIn -1 nếu dòng đầu nhỏ hơn, 0 nếu tương đương, 1 nếu lớn hơn.\n\nVí dụ\nstdin:\n```text\n1.2\n1.10\n```\nstdout:\n```text\n-1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi phiên bản gồm các số nguyên không âm cách nhau bởi dấu chấm. So sánh lần lượt từng thành phần dưới dạng số; nếu thiếu thành phần cuối thì coi là 0.\n\nDữ liệu vào\nHai dòng phiên bản; mỗi dòng có 1..20 thành phần, mỗi thành phần ≤ 1000000.\n\nKết quả\nIn -1 nếu dòng đầu nhỏ hơn, 0 nếu tương đương, 1 nếu lớn hơn.\n\nVí dụ\nNhập vào\n```text\n1.2\n1.10\n```\nIn ra\n```text\n-1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Bổ sung 0 để hai dãy có cùng số thành phần.",
       "browserRunnable": true,
       "provenance": {
@@ -4630,7 +4630,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Vận dụng",
       "description": "Tìm chuỗi dài nhất xuất hiện ở cuối cả hai chuỗi. Phân biệt hoa thường.",
-      "task": "Yêu cầu\nTìm chuỗi dài nhất xuất hiện ở cuối cả hai chuỗi. Phân biệt hoa thường.\n\nDữ liệu vào\nHai dòng, mỗi dòng dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn hậu tố chung hoặc dòng rỗng.\n\nVí dụ\nstdin:\n```text\nrunning\nwalking\n```\nstdout:\n```text\ning\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm chuỗi dài nhất xuất hiện ở cuối cả hai chuỗi. Phân biệt hoa thường.\n\nDữ liệu vào\nHai dòng, mỗi dòng dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn hậu tố chung hoặc dòng rỗng.\n\nVí dụ\nNhập vào\n```text\nrunning\nwalking\n```\nIn ra\n```text\ning\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "So sánh từ cuối chuỗi, dừng khi khác nhau.",
       "browserRunnable": true,
       "provenance": {
@@ -4670,7 +4670,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Sắp xếp toàn bộ ký tự trong chuỗi ASCII theo thứ tự mã tăng dần, kể cả dấu cách và chữ số.",
-      "task": "Yêu cầu\nSắp xếp toàn bộ ký tự trong chuỗi ASCII theo thứ tự mã tăng dần, kể cả dấu cách và chữ số.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn chuỗi sau sắp xếp.\n\nVí dụ\nstdin:\n```text\nbA2a\n```\nstdout:\n```text\n2Aab\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nSắp xếp toàn bộ ký tự trong chuỗi ASCII theo thứ tự mã tăng dần, kể cả dấu cách và chữ số.\n\nDữ liệu vào\nMột dòng ASCII dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn chuỗi sau sắp xếp.\n\nVí dụ\nNhập vào\n```text\nbA2a\n```\nIn ra\n```text\n2Aab\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "sorted(string) trả về danh sách ký tự.",
       "browserRunnable": true,
       "provenance": {
@@ -4710,7 +4710,7 @@
       "library": "Chuỗi · collections · re",
       "level": "Cơ bản",
       "description": "Văn bản gồm các từ chữ cái tiếng Anh phân cách bằng khoảng trắng. Lấy chữ đầu mỗi từ, đổi thành chữ hoa rồi ghép lại.",
-      "task": "Yêu cầu\nVăn bản gồm các từ chữ cái tiếng Anh phân cách bằng khoảng trắng. Lấy chữ đầu mỗi từ, đổi thành chữ hoa rồi ghép lại.\n\nDữ liệu vào\nMột dòng dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn chuỗi chữ viết tắt.\n\nVí dụ\nstdin:\n```text\nha noi university\n```\nstdout:\n```text\nHNU\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nVăn bản gồm các từ chữ cái tiếng Anh phân cách bằng khoảng trắng. Lấy chữ đầu mỗi từ, đổi thành chữ hoa rồi ghép lại.\n\nDữ liệu vào\nMột dòng dài tối đa 10000, có thể rỗng.\n\nKết quả\nIn chuỗi chữ viết tắt.\n\nVí dụ\nNhập vào\n```text\nha noi university\n```\nIn ra\n```text\nHNU\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng split để bỏ các khoảng trắng thừa.",
       "browserRunnable": true,
       "provenance": {
@@ -4750,7 +4750,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Tìm giá trị lớn thứ hai trong các giá trị phân biệt của dãy. Các phần tử bằng nhau không tạo thêm thứ hạng.",
-      "task": "Yêu cầu\nTìm giá trị lớn thứ hai trong các giá trị phân biệt của dãy. Các phần tử bằng nhau không tạo thêm thứ hạng.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên, |x| ≤ 10^9; dòng rỗng nếu n=0.\n\nKết quả\nIn giá trị tìm được; ít hơn hai giá trị phân biệt thì in KHONG.\n\nVí dụ\nstdin:\n```text\n5\n3 5 5 2 1\n```\nstdout:\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm giá trị lớn thứ hai trong các giá trị phân biệt của dãy. Các phần tử bằng nhau không tạo thêm thứ hạng.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên, |x| ≤ 10^9; dòng rỗng nếu n=0.\n\nKết quả\nIn giá trị tìm được; ít hơn hai giá trị phân biệt thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n5\n3 5 5 2 1\n```\nIn ra\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Loại trùng rồi sắp xếp hoặc theo dõi hai giá trị lớn nhất.",
       "browserRunnable": true,
       "provenance": {
@@ -4790,7 +4790,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Lấy k phần tử lớn nhất của dãy, giữ cả các giá trị trùng, in theo thứ tự giảm dần.",
-      "task": "Yêu cầu\nLấy k phần tử lớn nhất của dãy, giữ cả các giá trị trùng, in theo thứ tự giảm dần.\n\nDữ liệu vào\nDòng 1: n k, 0 ≤ k ≤ n ≤ 10000. Dòng 2: n số nguyên có trị tuyệt đối ≤ 10^9.\n\nKết quả\nIn k số cách nhau một dấu cách; k=0 in dòng rỗng.\n\nVí dụ\nstdin:\n```text\n5 3\n1 8 8 2 4\n```\nstdout:\n```text\n8 8 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nLấy k phần tử lớn nhất của dãy, giữ cả các giá trị trùng, in theo thứ tự giảm dần.\n\nDữ liệu vào\nDòng 1: n k, 0 ≤ k ≤ n ≤ 10000. Dòng 2: n số nguyên có trị tuyệt đối ≤ 10^9.\n\nKết quả\nIn k số cách nhau một dấu cách; k=0 in dòng rỗng.\n\nVí dụ\nNhập vào\n```text\n5 3\n1 8 8 2 4\n```\nIn ra\n```text\n8 8 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Sắp xếp giảm dần rồi lấy lát cắt đầu.",
       "browserRunnable": true,
       "provenance": {
@@ -4830,7 +4830,7 @@
       "library": "List · set · dictionary",
       "level": "Nâng cao",
       "description": "Đếm số cặp chỉ số i<j mà a[i]+a[j]=t. Những phần tử cùng giá trị nhưng khác vị trí vẫn tạo các cặp khác nhau.",
-      "task": "Yêu cầu\nĐếm số cặp chỉ số i<j mà a[i]+a[j]=t. Những phần tử cùng giá trị nhưng khác vị trí vẫn tạo các cặp khác nhau.\n\nDữ liệu vào\nDòng 1: n t, 0 ≤ n ≤ 10000, |t| ≤ 10^9. Dòng 2: n số nguyên, |a[i]| ≤ 10^9.\n\nKết quả\nIn số cặp.\n\nVí dụ\nstdin:\n```text\n4 4\n1 3 2 2\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐếm số cặp chỉ số i<j mà a[i]+a[j]=t. Những phần tử cùng giá trị nhưng khác vị trí vẫn tạo các cặp khác nhau.\n\nDữ liệu vào\nDòng 1: n t, 0 ≤ n ≤ 10000, |t| ≤ 10^9. Dòng 2: n số nguyên, |a[i]| ≤ 10^9.\n\nKết quả\nIn số cặp.\n\nVí dụ\nNhập vào\n```text\n4 4\n1 3 2 2\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Duyệt từ trái sang phải, dùng bảng đếm phần bù đã gặp.",
       "browserRunnable": true,
       "provenance": {
@@ -4870,7 +4870,7 @@
       "library": "List · set · dictionary",
       "level": "Nâng cao",
       "description": "Tìm tổng lớn nhất của một đoạn con liên tiếp không rỗng trong dãy.",
-      "task": "Yêu cầu\nTìm tổng lớn nhất của một đoạn con liên tiếp không rỗng trong dãy.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 100000. Dòng 2 gồm n số nguyên, |a[i]| ≤ 10^9.\n\nKết quả\nIn tổng lớn nhất; dãy toàn âm vẫn phải chọn ít nhất một phần tử.\n\nVí dụ\nstdin:\n```text\n5\n-2 3 -1 4 -5\n```\nstdout:\n```text\n6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm tổng lớn nhất của một đoạn con liên tiếp không rỗng trong dãy.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 100000. Dòng 2 gồm n số nguyên, |a[i]| ≤ 10^9.\n\nKết quả\nIn tổng lớn nhất; dãy toàn âm vẫn phải chọn ít nhất một phần tử.\n\nVí dụ\nNhập vào\n```text\n5\n-2 3 -1 4 -5\n```\nIn ra\n```text\n6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "So sánh việc nối vào đoạn trước và bắt đầu đoạn mới.",
       "browserRunnable": true,
       "provenance": {
@@ -4910,7 +4910,7 @@
       "library": "List · set · dictionary",
       "level": "Nâng cao",
       "description": "Tính tổng từng đoạn gồm đúng k phần tử liên tiếp, theo thứ tự điểm bắt đầu tăng dần.",
-      "task": "Yêu cầu\nTính tổng từng đoạn gồm đúng k phần tử liên tiếp, theo thứ tự điểm bắt đầu tăng dần.\n\nDữ liệu vào\nDòng 1: n k, 1 ≤ k ≤ n ≤ 100000. Dòng 2: n số nguyên, |x| ≤ 10^6.\n\nKết quả\nIn n−k+1 tổng trên một dòng, cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n5 3\n1 2 3 4 5\n```\nstdout:\n```text\n6 9 12\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính tổng từng đoạn gồm đúng k phần tử liên tiếp, theo thứ tự điểm bắt đầu tăng dần.\n\nDữ liệu vào\nDòng 1: n k, 1 ≤ k ≤ n ≤ 100000. Dòng 2: n số nguyên, |x| ≤ 10^6.\n\nKết quả\nIn n−k+1 tổng trên một dòng, cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n5 3\n1 2 3 4 5\n```\nIn ra\n```text\n6 9 12\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Cửa sổ sau bỏ phần tử đầu và thêm phần tử mới.",
       "browserRunnable": true,
       "provenance": {
@@ -4950,7 +4950,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Trong các số từ 1 đến n, đúng một số bị thiếu. Các số còn lại xuất hiện đúng một lần, thứ tự tùy ý.",
-      "task": "Yêu cầu\nTrong các số từ 1 đến n, đúng một số bị thiếu. Các số còn lại xuất hiện đúng một lần, thứ tự tùy ý.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 100000. Dòng 2 gồm n−1 số; n=1 thì dòng này rỗng.\n\nKết quả\nIn số bị thiếu.\n\nVí dụ\nstdin:\n```text\n5\n2 3 1 5\n```\nstdout:\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTrong các số từ 1 đến n, đúng một số bị thiếu. Các số còn lại xuất hiện đúng một lần, thứ tự tùy ý.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 100000. Dòng 2 gồm n−1 số; n=1 thì dòng này rỗng.\n\nKết quả\nIn số bị thiếu.\n\nVí dụ\nNhập vào\n```text\n5\n2 3 1 5\n```\nIn ra\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "So sánh tổng từ 1 đến n với tổng đã đọc.",
       "browserRunnable": true,
       "provenance": {
@@ -4991,7 +4991,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Mỗi thao tác tăng một phần tử thêm 1. Tìm số thao tác ít nhất để dãy không giảm, tức a[i] ≤ a[i+1]. Không được giảm hay đổi thứ tự phần tử.",
-      "task": "Yêu cầu\nMỗi thao tác tăng một phần tử thêm 1. Tìm số thao tác ít nhất để dãy không giảm, tức a[i] ≤ a[i+1]. Không được giảm hay đổi thứ tự phần tử.\n\nDữ liệu vào\nDòng 1 là n, 0 ≤ n ≤ 100000. Dòng 2: n số nguyên, |x| ≤ 10^9.\n\nKết quả\nIn số thao tác; dãy rỗng cần 0.\n\nVí dụ\nstdin:\n```text\n5\n3 2 5 1 7\n```\nstdout:\n```text\n5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi thao tác tăng một phần tử thêm 1. Tìm số thao tác ít nhất để dãy không giảm, tức a[i] ≤ a[i+1]. Không được giảm hay đổi thứ tự phần tử.\n\nDữ liệu vào\nDòng 1 là n, 0 ≤ n ≤ 100000. Dòng 2: n số nguyên, |x| ≤ 10^9.\n\nKết quả\nIn số thao tác; dãy rỗng cần 0.\n\nVí dụ\nNhập vào\n```text\n5\n3 2 5 1 7\n```\nIn ra\n```text\n5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Giữ mức lớn nhất đã gặp; phần tử thấp hơn phải tăng tới mức đó.",
       "browserRunnable": true,
       "provenance": {
@@ -5032,7 +5032,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Xoay dãy số sang phải k vị trí theo vòng tròn. Dãy rỗng vẫn rỗng.",
-      "task": "Yêu cầu\nXoay dãy số sang phải k vị trí theo vòng tròn. Dãy rỗng vẫn rỗng.\n\nDữ liệu vào\nDòng 1: n k, 0 ≤ n ≤ 10000, 0 ≤ k ≤ 10^9. Dòng 2: n số nguyên.\n\nKết quả\nIn dãy kết quả cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n4 1\n1 2 3 4\n```\nstdout:\n```text\n4 1 2 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nXoay dãy số sang phải k vị trí theo vòng tròn. Dãy rỗng vẫn rỗng.\n\nDữ liệu vào\nDòng 1: n k, 0 ≤ n ≤ 10000, 0 ≤ k ≤ 10^9. Dòng 2: n số nguyên.\n\nKết quả\nIn dãy kết quả cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n4 1\n1 2 3 4\n```\nIn ra\n```text\n4 1 2 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Lấy phần dư k%n nếu n khác 0.",
       "browserRunnable": true,
       "provenance": {
@@ -5072,7 +5072,7 @@
       "library": "List · set · dictionary",
       "level": "Nâng cao",
       "description": "Cho các đoạn đóng [l,r]. Gộp những đoạn có phần giao, kể cả chạm đầu mút. Hai đoạn [1,2] và [3,4] không được gộp.",
-      "task": "Yêu cầu\nCho các đoạn đóng [l,r]. Gộp những đoạn có phần giao, kể cả chạm đầu mút. Hai đoạn [1,2] và [3,4] không được gộp.\n\nDữ liệu vào\nDòng 1 là n, 0 ≤ n ≤ 10000. n dòng sau gồm hai số nguyên l r, -10^9 ≤ l ≤ r ≤ 10^9.\n\nKết quả\nMỗi dòng in l r của một đoạn sau gộp, theo l tăng; n=0 in KHONG.\n\nVí dụ\nstdin:\n```text\n3\n1 3\n2 5\n8 9\n```\nstdout:\n```text\n1 5\n8 9\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCho các đoạn đóng [l,r]. Gộp những đoạn có phần giao, kể cả chạm đầu mút. Hai đoạn [1,2] và [3,4] không được gộp.\n\nDữ liệu vào\nDòng 1 là n, 0 ≤ n ≤ 10000. n dòng sau gồm hai số nguyên l r, -10^9 ≤ l ≤ r ≤ 10^9.\n\nKết quả\nMỗi dòng in l r của một đoạn sau gộp, theo l tăng; n=0 in KHONG.\n\nVí dụ\nNhập vào\n```text\n3\n1 3\n2 5\n8 9\n```\nIn ra\n```text\n1 5\n8 9\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Sắp xếp theo đầu trái rồi so với đầu phải của đoạn vừa gộp.",
       "browserRunnable": true,
       "provenance": {
@@ -5112,7 +5112,7 @@
       "library": "List · set · dictionary",
       "level": "Nâng cao",
       "description": "Chọn các giá trị phân biệt từ dãy để tạo một chuỗi số nguyên liên tiếp, không cần giữ thứ tự xuất hiện trong dãy. Tìm số giá trị lớn nhất trong một chuỗi như vậy.",
-      "task": "Yêu cầu\nChọn các giá trị phân biệt từ dãy để tạo một chuỗi số nguyên liên tiếp, không cần giữ thứ tự xuất hiện trong dãy. Tìm số giá trị lớn nhất trong một chuỗi như vậy.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên, trị tuyệt đối ≤ 10^9.\n\nKết quả\nIn độ dài lớn nhất; dãy rỗng in 0. Các giá trị trùng chỉ tính một lần.\n\nVí dụ\nstdin:\n```text\n6\n100 4 2 3 1 2\n```\nstdout:\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChọn các giá trị phân biệt từ dãy để tạo một chuỗi số nguyên liên tiếp, không cần giữ thứ tự xuất hiện trong dãy. Tìm số giá trị lớn nhất trong một chuỗi như vậy.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên, trị tuyệt đối ≤ 10^9.\n\nKết quả\nIn độ dài lớn nhất; dãy rỗng in 0. Các giá trị trùng chỉ tính một lần.\n\nVí dụ\nNhập vào\n```text\n6\n100 4 2 3 1 2\n```\nIn ra\n```text\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Sắp xếp set các giá trị rồi đếm đoạn mà hai số cạnh nhau hơn kém 1.",
       "browserRunnable": true,
       "provenance": {
@@ -5152,7 +5152,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Tìm các giá trị có trong cả hai dãy; mỗi giá trị chỉ in một lần.",
-      "task": "Yêu cầu\nTìm các giá trị có trong cả hai dãy; mỗi giá trị chỉ in một lần.\n\nDữ liệu vào\nDòng 1 là n m, 0 ≤ n,m ≤ 10000. Dòng 2 gồm n số nguyên, dòng 3 gồm m số nguyên; dãy rỗng có dòng rỗng.\n\nKết quả\nIn giao tăng dần, không có thì in KHONG.\n\nVí dụ\nstdin:\n```text\n4 3\n1 2 2 3\n2 3 4\n```\nstdout:\n```text\n2 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm các giá trị có trong cả hai dãy; mỗi giá trị chỉ in một lần.\n\nDữ liệu vào\nDòng 1 là n m, 0 ≤ n,m ≤ 10000. Dòng 2 gồm n số nguyên, dòng 3 gồm m số nguyên; dãy rỗng có dòng rỗng.\n\nKết quả\nIn giao tăng dần, không có thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n4 3\n1 2 2 3\n2 3 4\n```\nIn ra\n```text\n2 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chuyển hai dãy thành set và lấy giao.",
       "browserRunnable": true,
       "provenance": {
@@ -5192,7 +5192,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Liệt kê các giá trị có trong đúng một trong hai dãy. Bỏ số lần lặp trong cùng dãy.",
-      "task": "Yêu cầu\nLiệt kê các giá trị có trong đúng một trong hai dãy. Bỏ số lần lặp trong cùng dãy.\n\nDữ liệu vào\nDòng 1: n m, 0 ≤ n,m ≤ 10000. Dòng 2 và 3 chứa lần lượt n và m số nguyên.\n\nKết quả\nIn tăng dần, không có thì in KHONG.\n\nVí dụ\nstdin:\n```text\n3 3\n1 2 2\n2 3 4\n```\nstdout:\n```text\n1 3 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nLiệt kê các giá trị có trong đúng một trong hai dãy. Bỏ số lần lặp trong cùng dãy.\n\nDữ liệu vào\nDòng 1: n m, 0 ≤ n,m ≤ 10000. Dòng 2 và 3 chứa lần lượt n và m số nguyên.\n\nKết quả\nIn tăng dần, không có thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n3 3\n1 2 2\n2 3 4\n```\nIn ra\n```text\n1 3 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng hiệu đối xứng của hai set.",
       "browserRunnable": true,
       "provenance": {
@@ -5232,7 +5232,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Tìm giá trị có tần suất lớn nhất. Nếu nhiều giá trị cùng tần suất, chọn giá trị nhỏ nhất.",
-      "task": "Yêu cầu\nTìm giá trị có tần suất lớn nhất. Nếu nhiều giá trị cùng tần suất, chọn giá trị nhỏ nhất.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 10000. Dòng 2 có n số nguyên.\n\nKết quả\nIn giá trị được chọn và tần suất, cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n5\n2 1 2 1 3\n```\nstdout:\n```text\n1 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm giá trị có tần suất lớn nhất. Nếu nhiều giá trị cùng tần suất, chọn giá trị nhỏ nhất.\n\nDữ liệu vào\nDòng 1 là n, 1 ≤ n ≤ 10000. Dòng 2 có n số nguyên.\n\nKết quả\nIn giá trị được chọn và tần suất, cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n5\n2 1 2 1 3\n```\nIn ra\n```text\n1 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đếm tần suất rồi sắp xếp theo (-tần suất,giá trị).",
       "browserRunnable": true,
       "provenance": {
@@ -5272,7 +5272,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Cho dãy a và các giá trị truy vấn. Với mỗi truy vấn, đếm số lần giá trị đó xuất hiện trong a.",
-      "task": "Yêu cầu\nCho dãy a và các giá trị truy vấn. Với mỗi truy vấn, đếm số lần giá trị đó xuất hiện trong a.\n\nDữ liệu vào\nDòng 1: n q, 0 ≤ n,q ≤ 10000. Dòng 2 gồm n số nguyên; dòng 3 gồm q số nguyên truy vấn.\n\nKết quả\nMỗi truy vấn in một số lượng trên một dòng; q=0 không in gì.\n\nVí dụ\nstdin:\n```text\n4 3\n1 2 2 3\n2 4 1\n```\nstdout:\n```text\n2\n0\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCho dãy a và các giá trị truy vấn. Với mỗi truy vấn, đếm số lần giá trị đó xuất hiện trong a.\n\nDữ liệu vào\nDòng 1: n q, 0 ≤ n,q ≤ 10000. Dòng 2 gồm n số nguyên; dòng 3 gồm q số nguyên truy vấn.\n\nKết quả\nMỗi truy vấn in một số lượng trên một dòng; q=0 không in gì.\n\nVí dụ\nNhập vào\n```text\n4 3\n1 2 2 3\n2 4 1\n```\nIn ra\n```text\n2\n0\n1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tạo Counter một lần rồi trả lời truy vấn.",
       "browserRunnable": true,
       "provenance": {
@@ -5312,7 +5312,7 @@
       "library": "List · set · dictionary",
       "level": "Nâng cao",
       "description": "Với mỗi cặp l,r, tính tổng các phần tử từ vị trí l đến r, tính cả hai đầu. Vị trí đánh từ 1.",
-      "task": "Yêu cầu\nVới mỗi cặp l,r, tính tổng các phần tử từ vị trí l đến r, tính cả hai đầu. Vị trí đánh từ 1.\n\nDữ liệu vào\nDòng 1: n q, 1 ≤ n ≤ 100000, 0 ≤ q ≤ 10000. Dòng 2: n số nguyên. q dòng sau: l r, 1 ≤ l ≤ r ≤ n.\n\nKết quả\nMỗi dòng in tổng của một truy vấn.\n\nVí dụ\nstdin:\n```text\n4 2\n1 2 3 4\n1 4\n2 3\n```\nstdout:\n```text\n10\n5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nVới mỗi cặp l,r, tính tổng các phần tử từ vị trí l đến r, tính cả hai đầu. Vị trí đánh từ 1.\n\nDữ liệu vào\nDòng 1: n q, 1 ≤ n ≤ 100000, 0 ≤ q ≤ 10000. Dòng 2: n số nguyên. q dòng sau: l r, 1 ≤ l ≤ r ≤ n.\n\nKết quả\nMỗi dòng in tổng của một truy vấn.\n\nVí dụ\nNhập vào\n```text\n4 2\n1 2 3 4\n1 4\n2 3\n```\nIn ra\n```text\n10\n5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng tổng tiền tố để mỗi truy vấn chỉ cần một phép trừ.",
       "browserRunnable": true,
       "provenance": {
@@ -5352,7 +5352,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Đổi hàng thành cột để tạo ma trận chuyển vị.",
-      "task": "Yêu cầu\nĐổi hàng thành cột để tạo ma trận chuyển vị.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau, mỗi dòng c số nguyên.\n\nKết quả\nIn c dòng, mỗi dòng r số nguyên, cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n2 3\n1 2 3\n4 5 6\n```\nstdout:\n```text\n1 4\n2 5\n3 6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐổi hàng thành cột để tạo ma trận chuyển vị.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau, mỗi dòng c số nguyên.\n\nKết quả\nIn c dòng, mỗi dòng r số nguyên, cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n2 3\n1 2 3\n4 5 6\n```\nIn ra\n```text\n1 4\n2 5\n3 6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Phần tử (i,j) của ma trận cũ nằm ở (j,i) của ma trận mới.",
       "browserRunnable": true,
       "provenance": {
@@ -5392,7 +5392,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Tìm giá trị lớn nhất của từng hàng trong ma trận.",
-      "task": "Yêu cầu\nTìm giá trị lớn nhất của từng hàng trong ma trận.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau, mỗi dòng c số nguyên.\n\nKết quả\nIn r kết quả trên một dòng theo thứ tự hàng.\n\nVí dụ\nstdin:\n```text\n2 3\n1 5 2\n-1 -4 -2\n```\nstdout:\n```text\n5 -1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm giá trị lớn nhất của từng hàng trong ma trận.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau, mỗi dòng c số nguyên.\n\nKết quả\nIn r kết quả trên một dòng theo thứ tự hàng.\n\nVí dụ\nNhập vào\n```text\n2 3\n1 5 2\n-1 -4 -2\n```\nIn ra\n```text\n5 -1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Mỗi hàng là một list độc lập.",
       "browserRunnable": true,
       "provenance": {
@@ -5432,7 +5432,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Tính tổng các phần tử nằm trên ít nhất một trong hai đường chéo của ma trận vuông. Phần tử giữa khi n lẻ chỉ được cộng một lần.",
-      "task": "Yêu cầu\nTính tổng các phần tử nằm trên ít nhất một trong hai đường chéo của ma trận vuông. Phần tử giữa khi n lẻ chỉ được cộng một lần.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 100. n dòng sau: mỗi dòng n số nguyên.\n\nKết quả\nIn tổng.\n\nVí dụ\nstdin:\n```text\n3\n1 2 3\n4 5 6\n7 8 9\n```\nstdout:\n```text\n25\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính tổng các phần tử nằm trên ít nhất một trong hai đường chéo của ma trận vuông. Phần tử giữa khi n lẻ chỉ được cộng một lần.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 100. n dòng sau: mỗi dòng n số nguyên.\n\nKết quả\nIn tổng.\n\nVí dụ\nNhập vào\n```text\n3\n1 2 3\n4 5 6\n7 8 9\n```\nIn ra\n```text\n25\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Điều kiện thuộc đường chéo là i==j hoặc i+j==n−1.",
       "browserRunnable": true,
       "provenance": {
@@ -5472,7 +5472,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Kiểm tra a[i][j] bằng a[j][i] với mọi cặp chỉ số.",
-      "task": "Yêu cầu\nKiểm tra a[i][j] bằng a[j][i] với mọi cặp chỉ số.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 100. n dòng sau: mỗi dòng n số nguyên.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nstdin:\n```text\n2\n1 2\n2 3\n```\nstdout:\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nKiểm tra a[i][j] bằng a[j][i] với mọi cặp chỉ số.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 100. n dòng sau: mỗi dòng n số nguyên.\n\nKết quả\nIn CO hoặc KHONG.\n\nVí dụ\nNhập vào\n```text\n2\n1 2\n2 3\n```\nIn ra\n```text\nCO\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chỉ cần kiểm tra phần trên đường chéo.",
       "browserRunnable": true,
       "provenance": {
@@ -5512,7 +5512,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Xoay ma trận chữ nhật 90 độ theo chiều kim đồng hồ.",
-      "task": "Yêu cầu\nXoay ma trận chữ nhật 90 độ theo chiều kim đồng hồ.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau: mỗi dòng c số nguyên.\n\nKết quả\nIn c dòng, mỗi dòng r số.\n\nVí dụ\nstdin:\n```text\n2 3\n1 2 3\n4 5 6\n```\nstdout:\n```text\n4 1\n5 2\n6 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nXoay ma trận chữ nhật 90 độ theo chiều kim đồng hồ.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau: mỗi dòng c số nguyên.\n\nKết quả\nIn c dòng, mỗi dòng r số.\n\nVí dụ\nNhập vào\n```text\n2 3\n1 2 3\n4 5 6\n```\nIn ra\n```text\n4 1\n5 2\n6 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đảo thứ tự các hàng rồi chuyển vị.",
       "browserRunnable": true,
       "provenance": {
@@ -5552,7 +5552,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Mỗi sinh viên có mã không trùng và điểm nguyên. Sắp xếp điểm giảm dần, nếu bằng điểm thì mã tăng theo từ điển.",
-      "task": "Yêu cầu\nMỗi sinh viên có mã không trùng và điểm nguyên. Sắp xếp điểm giảm dần, nếu bằng điểm thì mã tăng theo từ điển.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 1000. n dòng sau: mã (chữ hoa/chữ số, không có khoảng trắng) và điểm từ 0 đến 100.\n\nKết quả\nMỗi dòng in mã và điểm theo thứ tự mới; n=0 in KHONG.\n\nVí dụ\nstdin:\n```text\n3\nB 80\nA 80\nC 90\n```\nstdout:\n```text\nC 90\nA 80\nB 80\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi sinh viên có mã không trùng và điểm nguyên. Sắp xếp điểm giảm dần, nếu bằng điểm thì mã tăng theo từ điển.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 1000. n dòng sau: mã (chữ hoa/chữ số, không có khoảng trắng) và điểm từ 0 đến 100.\n\nKết quả\nMỗi dòng in mã và điểm theo thứ tự mới; n=0 in KHONG.\n\nVí dụ\nNhập vào\n```text\n3\nB 80\nA 80\nC 90\n```\nIn ra\n```text\nC 90\nA 80\nB 80\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Khóa sắp xếp là (-điểm,mã).",
       "browserRunnable": true,
       "provenance": {
@@ -5592,7 +5592,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Ban đầu mọi mặt hàng có số lượng 0. Mỗi dòng ghi tên hàng và lượng thay đổi (dương nhập, âm xuất). Dữ liệu bảo đảm tồn kho không âm sau mỗi thao tác.",
-      "task": "Yêu cầu\nBan đầu mọi mặt hàng có số lượng 0. Mỗi dòng ghi tên hàng và lượng thay đổi (dương nhập, âm xuất). Dữ liệu bảo đảm tồn kho không âm sau mỗi thao tác.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. n dòng sau: tên chữ thường không cách và số nguyên thay đổi, trị tuyệt đối ≤ 10000.\n\nKết quả\nIn tên và tồn cuối cho mọi tên đã xuất hiện, kể cả tồn 0, theo tên tăng; n=0 in KHONG.\n\nVí dụ\nstdin:\n```text\n3\npen 5\nbook 2\npen -3\n```\nstdout:\n```text\nbook 2\npen 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nBan đầu mọi mặt hàng có số lượng 0. Mỗi dòng ghi tên hàng và lượng thay đổi (dương nhập, âm xuất). Dữ liệu bảo đảm tồn kho không âm sau mỗi thao tác.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. n dòng sau: tên chữ thường không cách và số nguyên thay đổi, trị tuyệt đối ≤ 10000.\n\nKết quả\nIn tên và tồn cuối cho mọi tên đã xuất hiện, kể cả tồn 0, theo tên tăng; n=0 in KHONG.\n\nVí dụ\nNhập vào\n```text\n3\npen 5\nbook 2\npen -3\n```\nIn ra\n```text\nbook 2\npen 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Cộng dồn dictionary theo tên.",
       "browserRunnable": true,
       "provenance": {
@@ -5632,7 +5632,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Mỗi dòng là một phiếu cho một tên. In tất cả tên có nhiều phiếu nhất, sắp xếp từ điển.",
-      "task": "Yêu cầu\nMỗi dòng là một phiếu cho một tên. In tất cả tên có nhiều phiếu nhất, sắp xếp từ điển.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. n dòng sau: tên gồm chữ thường a-z không có khoảng trắng.\n\nKết quả\nMỗi dòng in tên và số phiếu tối đa. Không có phiếu thì in KHONG.\n\nVí dụ\nstdin:\n```text\n5\na\nb\na\nb\nc\n```\nstdout:\n```text\na 2\nb 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi dòng là một phiếu cho một tên. In tất cả tên có nhiều phiếu nhất, sắp xếp từ điển.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. n dòng sau: tên gồm chữ thường a-z không có khoảng trắng.\n\nKết quả\nMỗi dòng in tên và số phiếu tối đa. Không có phiếu thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n5\na\nb\na\nb\nc\n```\nIn ra\n```text\na 2\nb 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Counter giúp tìm tần suất tối đa và các tên đạt nó.",
       "browserRunnable": true,
       "provenance": {
@@ -5672,7 +5672,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Mỗi bản ghi gồm tên nhóm và một điểm nguyên. Tính trung bình riêng từng nhóm.",
-      "task": "Yêu cầu\nMỗi bản ghi gồm tên nhóm và một điểm nguyên. Tính trung bình riêng từng nhóm.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 1000. n dòng sau: tên nhóm chữ thường không cách và điểm 0..100.\n\nKết quả\nMỗi dòng in tên nhóm và trung bình 2 chữ số thập phân, theo tên tăng; n=0 in KHONG.\n\nVí dụ\nstdin:\n```text\n3\na 80\nb 60\na 90\n```\nstdout:\n```text\na 85.00\nb 60.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi bản ghi gồm tên nhóm và một điểm nguyên. Tính trung bình riêng từng nhóm.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 1000. n dòng sau: tên nhóm chữ thường không cách và điểm 0..100.\n\nKết quả\nMỗi dòng in tên nhóm và trung bình 2 chữ số thập phân, theo tên tăng; n=0 in KHONG.\n\nVí dụ\nNhập vào\n```text\n3\na 80\nb 60\na 90\n```\nIn ra\n```text\na 85.00\nb 60.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Lưu tổng và số bản ghi cho mỗi nhóm.",
       "browserRunnable": true,
       "provenance": {
@@ -5712,7 +5712,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Với mỗi giá trị trong B, xóa một lần xuất hiện đầu tiên còn lại của giá trị đó trong A; nếu không có thì bỏ qua. In A còn lại theo thứ tự ban đầu.",
-      "task": "Yêu cầu\nVới mỗi giá trị trong B, xóa một lần xuất hiện đầu tiên còn lại của giá trị đó trong A; nếu không có thì bỏ qua. In A còn lại theo thứ tự ban đầu.\n\nDữ liệu vào\nDòng 1: n m, 0 ≤ n,m ≤ 10000. Dòng 2: n số nguyên của A; dòng 3: m số nguyên của B.\n\nKết quả\nIn các phần tử còn lại trên một dòng; kết quả rỗng in dòng rỗng.\n\nVí dụ\nstdin:\n```text\n5 2\n2 1 2 3 2\n2 2\n```\nstdout:\n```text\n1 3 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nVới mỗi giá trị trong B, xóa một lần xuất hiện đầu tiên còn lại của giá trị đó trong A; nếu không có thì bỏ qua. In A còn lại theo thứ tự ban đầu.\n\nDữ liệu vào\nDòng 1: n m, 0 ≤ n,m ≤ 10000. Dòng 2: n số nguyên của A; dòng 3: m số nguyên của B.\n\nKết quả\nIn các phần tử còn lại trên một dòng; kết quả rỗng in dòng rỗng.\n\nVí dụ\nNhập vào\n```text\n5 2\n2 1 2 3 2\n2 2\n```\nIn ra\n```text\n1 3 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Counter của B cho biết mỗi giá trị cần xóa bao nhiêu lần khi duyệt A.",
       "browserRunnable": true,
       "provenance": {
@@ -5752,7 +5752,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Đưa tất cả số âm lên trước các số không âm. Trong mỗi nhóm, giữ thứ tự xuất hiện ban đầu.",
-      "task": "Yêu cầu\nĐưa tất cả số âm lên trước các số không âm. Trong mỗi nhóm, giữ thứ tự xuất hiện ban đầu.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn dãy mới trên một dòng.\n\nVí dụ\nstdin:\n```text\n5\n2 -1 0 -3 4\n```\nstdout:\n```text\n-1 -3 2 0 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐưa tất cả số âm lên trước các số không âm. Trong mỗi nhóm, giữ thứ tự xuất hiện ban đầu.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn dãy mới trên một dòng.\n\nVí dụ\nNhập vào\n```text\n5\n2 -1 0 -3 4\n```\nIn ra\n```text\n-1 -3 2 0 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tạo hai danh sách theo điều kiện rồi nối.",
       "browserRunnable": true,
       "provenance": {
@@ -5792,7 +5792,7 @@
       "library": "List · set · dictionary",
       "level": "Vận dụng",
       "description": "Chọn phần tử có trị tuyệt đối nhỏ nhất. Nếu có cả x và -x cùng gần 0, chọn số dương.",
-      "task": "Yêu cầu\nChọn phần tử có trị tuyệt đối nhỏ nhất. Nếu có cả x và -x cùng gần 0, chọn số dương.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn phần tử được chọn.\n\nVí dụ\nstdin:\n```text\n4\n-2 2 5 -8\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nChọn phần tử có trị tuyệt đối nhỏ nhất. Nếu có cả x và -x cùng gần 0, chọn số dương.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn phần tử được chọn.\n\nVí dụ\nNhập vào\n```text\n4\n-2 2 5 -8\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Khóa so sánh là (abs(x),-x).",
       "browserRunnable": true,
       "provenance": {
@@ -5832,7 +5832,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Đếm số giá trị khác nhau trong dãy, không đếm số lần lặp.",
-      "task": "Yêu cầu\nĐếm số giá trị khác nhau trong dãy, không đếm số lần lặp.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 100000. Dòng 2: n số nguyên.\n\nKết quả\nIn số giá trị phân biệt.\n\nVí dụ\nstdin:\n```text\n5\n1 2 2 3 1\n```\nstdout:\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐếm số giá trị khác nhau trong dãy, không đếm số lần lặp.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 100000. Dòng 2: n số nguyên.\n\nKết quả\nIn số giá trị phân biệt.\n\nVí dụ\nNhập vào\n```text\n5\n1 2 2 3 1\n```\nIn ra\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Set chỉ giữ mỗi giá trị một lần.",
       "browserRunnable": true,
       "provenance": {
@@ -5873,7 +5873,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Một vị trí là đỉnh nếu không phải hai đầu và giá trị lớn hơn nghiêm ngặt cả hai phần tử liền kề.",
-      "task": "Yêu cầu\nMột vị trí là đỉnh nếu không phải hai đầu và giá trị lớn hơn nghiêm ngặt cả hai phần tử liền kề.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn số đỉnh; dãy ít hơn 3 phần tử có 0 đỉnh.\n\nVí dụ\nstdin:\n```text\n5\n1 3 2 4 1\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMột vị trí là đỉnh nếu không phải hai đầu và giá trị lớn hơn nghiêm ngặt cả hai phần tử liền kề.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn số đỉnh; dãy ít hơn 3 phần tử có 0 đỉnh.\n\nVí dụ\nNhập vào\n```text\n5\n1 3 2 4 1\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "So sánh a[i] với a[i−1] và a[i+1].",
       "browserRunnable": true,
       "provenance": {
@@ -5913,7 +5913,7 @@
       "library": "List · set · dictionary",
       "level": "Cơ bản",
       "description": "Duyệt dãy từ trái sang phải. Phần tử đầu tiên nếu có là một kỷ lục; các phần tử sau chỉ lập kỷ lục nếu lớn hơn mọi giá trị trước đó.",
-      "task": "Yêu cầu\nDuyệt dãy từ trái sang phải. Phần tử đầu tiên nếu có là một kỷ lục; các phần tử sau chỉ lập kỷ lục nếu lớn hơn mọi giá trị trước đó.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn số lần lập kỷ lục.\n\nVí dụ\nstdin:\n```text\n5\n2 2 3 1 4\n```\nstdout:\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDuyệt dãy từ trái sang phải. Phần tử đầu tiên nếu có là một kỷ lục; các phần tử sau chỉ lập kỷ lục nếu lớn hơn mọi giá trị trước đó.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn số lần lập kỷ lục.\n\nVí dụ\nNhập vào\n```text\n5\n2 2 3 1 4\n```\nIn ra\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Giá trị bằng kỷ lục cũ không được tính thêm.",
       "browserRunnable": true,
       "provenance": {
@@ -5953,7 +5953,7 @@
       "library": "Tệp · csv · json",
       "level": "Cơ bản",
       "description": "Đọc tệp data.txt. Đếm các dòng còn ít nhất một ký tự sau khi bỏ khoảng trắng ở hai đầu.",
-      "task": "Yêu cầu\nĐọc tệp data.txt. Đếm các dòng còn ít nhất một ký tự sau khi bỏ khoảng trắng ở hai đầu.\n\nDữ liệu vào\nstdin rỗng. Tệp data.txt được cung cấp, có tối đa 10000 dòng UTF-8.\n\nKết quả\nIn số dòng không rỗng sau khi strip().\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐọc tệp data.txt. Đếm các dòng còn ít nhất một ký tự sau khi bỏ khoảng trắng ở hai đầu.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. Tệp data.txt được cung cấp, có tối đa 10000 dòng UTF-8.\n\nKết quả\nIn số dòng không rỗng sau khi strip().\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Một dòng chỉ có dấu cách không được tính.",
       "browserRunnable": true,
       "provenance": {
@@ -6005,7 +6005,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Mỗi dòng trong numbers.txt được strip() rồi thử chuyển thành int. Dòng chuyển được là dữ liệu hợp lệ; các dòng còn lại bỏ qua. In tổng số hợp lệ và số dòng bị bỏ qua.",
-      "task": "Yêu cầu\nMỗi dòng trong numbers.txt được strip() rồi thử chuyển thành int. Dòng chuyển được là dữ liệu hợp lệ; các dòng còn lại bỏ qua. In tổng số hợp lệ và số dòng bị bỏ qua.\n\nDữ liệu vào\nstdin rỗng. numbers.txt UTF-8 có tối đa 1000 dòng, mỗi dòng ≤ 100 ký tự. Số hợp lệ khi int(text) chuyển được, trị tuyệt đối không quá 10^18.\n\nKết quả\nIn hai số: tổng các số hợp lệ và số dòng không hợp lệ, cách nhau một dấu cách. Tệp rỗng in 0 0.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n15 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi dòng trong numbers.txt được strip() rồi thử chuyển thành int. Dòng chuyển được là dữ liệu hợp lệ; các dòng còn lại bỏ qua. In tổng số hợp lệ và số dòng bị bỏ qua.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. numbers.txt UTF-8 có tối đa 1000 dòng, mỗi dòng ≤ 100 ký tự. Số hợp lệ khi int(text) chuyển được, trị tuyệt đối không quá 10^18.\n\nKết quả\nIn hai số: tổng các số hợp lệ và số dòng không hợp lệ, cách nhau một dấu cách. Tệp rỗng in 0 0.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n15 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng try/except ValueError bên trong vòng lặp đọc từng dòng.",
       "browserRunnable": true,
       "provenance": {
@@ -6057,7 +6057,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Một từ là một nhóm liên tiếp các chữ cái tiếng Anh a-z/A-Z. Đếm số từ bằng từ khóa, không phân biệt hoa thường. Không đếm khi từ khóa chỉ là một phần của từ khác.",
-      "task": "Yêu cầu\nMột từ là một nhóm liên tiếp các chữ cái tiếng Anh a-z/A-Z. Đếm số từ bằng từ khóa, không phân biệt hoa thường. Không đếm khi từ khóa chỉ là một phần của từ khác.\n\nDữ liệu vào\nstdin: một từ khóa chữ cái tiếng Anh không rỗng. data.txt là tệp ASCII dài tối đa 100000 ký tự.\n\nKết quả\nIn số lần từ khóa xuất hiện nguyên từ.\n\nVí dụ\nstdin:\n```text\ncat\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMột từ là một nhóm liên tiếp các chữ cái tiếng Anh a-z/A-Z. Đếm số từ bằng từ khóa, không phân biệt hoa thường. Không đếm khi từ khóa chỉ là một phần của từ khác.\n\nDữ liệu vào\nNhập từ bàn phím: một từ khóa chữ cái tiếng Anh không rỗng. data.txt là tệp ASCII dài tối đa 100000 ký tự.\n\nKết quả\nIn số lần từ khóa xuất hiện nguyên từ.\n\nVí dụ\nNhập vào\n```text\ncat\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng re.findall để tách các nhóm chữ cái rồi so sánh lower().",
       "browserRunnable": true,
       "provenance": {
@@ -6109,7 +6109,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Tìm dòng có nhiều ký tự nhất trong data.txt, không tính dấu xuống dòng cuối dòng, nhưng vẫn tính dấu cách. Nếu hòa, lấy dòng xuất hiện trước.",
-      "task": "Yêu cầu\nTìm dòng có nhiều ký tự nhất trong data.txt, không tính dấu xuống dòng cuối dòng, nhưng vẫn tính dấu cách. Nếu hòa, lấy dòng xuất hiện trước.\n\nDữ liệu vào\nstdin rỗng. Tệp data.txt UTF-8, tối đa 1000 dòng; các dòng kết thúc bằng LF hoặc không có dấu xuống dòng cuối.\n\nKết quả\nDòng 1 in số thứ tự dòng đánh từ 1; dòng 2 in độ dài. Tệp hoàn toàn rỗng thì in 0 trên cả hai dòng.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n2\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm dòng có nhiều ký tự nhất trong data.txt, không tính dấu xuống dòng cuối dòng, nhưng vẫn tính dấu cách. Nếu hòa, lấy dòng xuất hiện trước.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. Tệp data.txt UTF-8, tối đa 1000 dòng; các dòng kết thúc bằng LF hoặc không có dấu xuống dòng cuối.\n\nKết quả\nDòng 1 in số thứ tự dòng đánh từ 1; dòng 2 in độ dài. Tệp hoàn toàn rỗng thì in 0 trên cả hai dòng.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n2\n4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chỉ bỏ ký tự \\n, không dùng strip vì sẽ mất dấu cách.",
       "browserRunnable": true,
       "provenance": {
@@ -6161,7 +6161,7 @@
       "library": "Tệp · csv · json",
       "level": "Cơ bản",
       "description": "Đọc tất cả số nguyên trong numbers.txt rồi ghi các số chẵn theo đúng thứ tự vào even.txt. Mỗi số một dòng. Nếu không có số chẵn, tạo tệp rỗng.",
-      "task": "Yêu cầu\nĐọc tất cả số nguyên trong numbers.txt rồi ghi các số chẵn theo đúng thứ tự vào even.txt. Mỗi số một dòng. Nếu không có số chẵn, tạo tệp rỗng.\n\nDữ liệu vào\nstdin rỗng. Tệp numbers.txt có tối đa 10000 số nguyên cách nhau bằng khoảng trắng.\n\nKết quả\nKhông in ra stdout. Tạo even.txt đúng nội dung yêu cầu, có dấu xuống dòng sau mỗi số.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐọc tất cả số nguyên trong numbers.txt rồi ghi các số chẵn theo đúng thứ tự vào even.txt. Mỗi số một dòng. Nếu không có số chẵn, tạo tệp rỗng.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. Tệp numbers.txt có tối đa 10000 số nguyên cách nhau bằng khoảng trắng.\n\nKết quả\nKhông in gì ra màn hình. Tạo even.txt đúng nội dung yêu cầu, có dấu xuống dòng sau mỗi số.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Mở tệp đầu ra bằng chế độ w, kể cả khi kết quả rỗng.",
       "browserRunnable": true,
       "provenance": {
@@ -6225,7 +6225,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Mỗi dòng dữ liệu gồm tên hàng, số lượng và đơn giá nguyên. Tính tổng quantity*price trên tất cả dòng. Tên hàng có thể chứa dấu phẩy được đặt trong dấu nháy theo chuẩn CSV.",
-      "task": "Yêu cầu\nMỗi dòng dữ liệu gồm tên hàng, số lượng và đơn giá nguyên. Tính tổng quantity*price trên tất cả dòng. Tên hàng có thể chứa dấu phẩy được đặt trong dấu nháy theo chuẩn CSV.\n\nDữ liệu vào\nstdin rỗng. sales.csv UTF-8 có header name,quantity,price; 0..1000 dòng; quantity,price là số nguyên không âm ≤ 10^6.\n\nKết quả\nIn tổng doanh thu nguyên.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n50\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nMỗi dòng dữ liệu gồm tên hàng, số lượng và đơn giá nguyên. Tính tổng quantity*price trên tất cả dòng. Tên hàng có thể chứa dấu phẩy được đặt trong dấu nháy theo chuẩn CSV.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. sales.csv UTF-8 có header name,quantity,price; 0..1000 dòng; quantity,price là số nguyên không âm ≤ 10^6.\n\nKết quả\nIn tổng doanh thu nguyên.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n50\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng csv.DictReader, không tách dòng bằng split dấu phẩy.",
       "browserRunnable": true,
       "provenance": {
@@ -6277,7 +6277,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Đọc students.csv, chọn các sinh viên có điểm score ≥ ngưỡng t. Giữ nguyên thứ tự dòng trong tệp.",
-      "task": "Yêu cầu\nĐọc students.csv, chọn các sinh viên có điểm score ≥ ngưỡng t. Giữ nguyên thứ tự dòng trong tệp.\n\nDữ liệu vào\nstdin: số nguyên t, 0..100. students.csv có header id,name,score; 0..1000 dòng, id không trùng, name có thể có dấu phẩy trong dấu nháy, score nguyên 0..100.\n\nKết quả\nMỗi dòng in id của sinh viên đạt; không có thì in KHONG.\n\nVí dụ\nstdin:\n```text\n50\n```\nstdout:\n```text\nS1\nS3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐọc students.csv, chọn các sinh viên có điểm score ≥ ngưỡng t. Giữ nguyên thứ tự dòng trong tệp.\n\nDữ liệu vào\nNhập từ bàn phím: số nguyên t, 0..100. students.csv có header id,name,score; 0..1000 dòng, id không trùng, name có thể có dấu phẩy trong dấu nháy, score nguyên 0..100.\n\nKết quả\nMỗi dòng in id của sinh viên đạt; không có thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n50\n```\nIn ra\n```text\nS1\nS3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Chuyển score từ chuỗi sang số trước khi so sánh.",
       "browserRunnable": true,
       "provenance": {
@@ -6329,7 +6329,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Cộng doanh thu quantity*price cho từng tên hàng trong sales.csv. Tên lặp cần gộp.",
-      "task": "Yêu cầu\nCộng doanh thu quantity*price cho từng tên hàng trong sales.csv. Tên lặp cần gộp.\n\nDữ liệu vào\nstdin rỗng. sales.csv có header name,quantity,price; tên chỉ gồm chữ thường không cách; quantity và price nguyên 0..1000000; tối đa 1000 dòng.\n\nKết quả\nMỗi dòng in tên và doanh thu, theo tên tăng; không có dữ liệu thì in KHONG.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\na 40\nb 30\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCộng doanh thu quantity*price cho từng tên hàng trong sales.csv. Tên lặp cần gộp.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. sales.csv có header name,quantity,price; tên chỉ gồm chữ thường không cách; quantity và price nguyên 0..1000000; tối đa 1000 dòng.\n\nKết quả\nMỗi dòng in tên và doanh thu, theo tên tăng; không có dữ liệu thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\na 40\nb 30\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tích lũy dictionary theo trường name.",
       "browserRunnable": true,
       "provenance": {
@@ -6381,7 +6381,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Trong scores.csv, ô score trống hoặc chỉ có dấu cách là thiếu dữ liệu. Đếm các dòng như vậy, không tính header.",
-      "task": "Yêu cầu\nTrong scores.csv, ô score trống hoặc chỉ có dấu cách là thiếu dữ liệu. Đếm các dòng như vậy, không tính header.\n\nDữ liệu vào\nstdin rỗng. scores.csv có header id,score; tối đa 1000 dòng dữ liệu hợp lệ theo CSV.\n\nKết quả\nIn số dòng thiếu score.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTrong scores.csv, ô score trống hoặc chỉ có dấu cách là thiếu dữ liệu. Đếm các dòng như vậy, không tính header.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. scores.csv có header id,score; tối đa 1000 dòng dữ liệu hợp lệ theo CSV.\n\nKết quả\nIn số dòng thiếu score.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đọc DictReader rồi kiểm tra score.strip().",
       "browserRunnable": true,
       "provenance": {
@@ -6433,7 +6433,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "products.csv ánh xạ id sang name. orders.csv chứa id,quantity. Với mỗi dòng đơn hàng, tra tên; id không có trong danh mục dùng tên UNKNOWN. Giữ nguyên thứ tự đơn hàng.",
-      "task": "Yêu cầu\nproducts.csv ánh xạ id sang name. orders.csv chứa id,quantity. Với mỗi dòng đơn hàng, tra tên; id không có trong danh mục dùng tên UNKNOWN. Giữ nguyên thứ tự đơn hàng.\n\nDữ liệu vào\nstdin rỗng. products.csv header id,name, id không trùng; orders.csv header id,quantity. Mỗi tệp tối đa 1000 dòng; tên và id không chứa khoảng trắng, quantity nguyên không âm.\n\nKết quả\nMỗi dòng in tên và quantity. Đơn hàng rỗng thì in KHONG.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\npen 2\nUNKNOWN 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nproducts.csv ánh xạ id sang name. orders.csv chứa id,quantity. Với mỗi dòng đơn hàng, tra tên; id không có trong danh mục dùng tên UNKNOWN. Giữ nguyên thứ tự đơn hàng.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. products.csv header id,name, id không trùng; orders.csv header id,quantity. Mỗi tệp tối đa 1000 dòng; tên và id không chứa khoảng trắng, quantity nguyên không âm.\n\nKết quả\nMỗi dòng in tên và quantity. Đơn hàng rỗng thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\npen 2\nUNKNOWN 1\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đọc danh mục vào dictionary rồi tra từng đơn.",
       "browserRunnable": true,
       "provenance": {
@@ -6489,7 +6489,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "cart.json là mảng các đối tượng có quantity và price là số nguyên không âm. Tính tổng quantity*price. Có thể có trường khác, bỏ qua chúng.",
-      "task": "Yêu cầu\ncart.json là mảng các đối tượng có quantity và price là số nguyên không âm. Tính tổng quantity*price. Có thể có trường khác, bỏ qua chúng.\n\nDữ liệu vào\nstdin rỗng. cart.json UTF-8 hợp lệ; 0..1000 phần tử; quantity,price ≤ 10^6.\n\nKết quả\nIn tổng nguyên.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n35\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\ncart.json là mảng các đối tượng có quantity và price là số nguyên không âm. Tính tổng quantity*price. Có thể có trường khác, bỏ qua chúng.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. cart.json UTF-8 hợp lệ; 0..1000 phần tử; quantity,price ≤ 10^6.\n\nKết quả\nIn tổng nguyên.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n35\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng json.load, không dùng eval để đọc dữ liệu.",
       "browserRunnable": true,
       "provenance": {
@@ -6541,7 +6541,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "stock.json là đối tượng ánh xạ tên hàng sang số lượng tồn nguyên không âm. Chọn các tên có số lượng nhỏ hơn ngưỡng k, không lấy bằng k.",
-      "task": "Yêu cầu\nstock.json là đối tượng ánh xạ tên hàng sang số lượng tồn nguyên không âm. Chọn các tên có số lượng nhỏ hơn ngưỡng k, không lấy bằng k.\n\nDữ liệu vào\nstdin: một số nguyên k, 0..1000000. stock.json có tối đa 1000 khóa là tên chữ thường không cách, giá trị nguyên 0..1000000.\n\nKết quả\nMỗi dòng in tên và tồn, theo tên tăng; không có thì in KHONG.\n\nVí dụ\nstdin:\n```text\n3\n```\nstdout:\n```text\na 0\nb 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nstock.json là đối tượng ánh xạ tên hàng sang số lượng tồn nguyên không âm. Chọn các tên có số lượng nhỏ hơn ngưỡng k, không lấy bằng k.\n\nDữ liệu vào\nNhập từ bàn phím: một số nguyên k, 0..1000000. stock.json có tối đa 1000 khóa là tên chữ thường không cách, giá trị nguyên 0..1000000.\n\nKết quả\nMỗi dòng in tên và tồn, theo tên tăng; không có thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n3\n```\nIn ra\n```text\na 0\nb 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Duyệt các khóa sorted rồi kiểm tra giá trị.",
       "browserRunnable": true,
       "provenance": {
@@ -6593,7 +6593,7 @@
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
       "description": "Đọc input.txt, bỏ ký tự xuống dòng ở cuối từng dòng, giữ lần xuất hiện đầu tiên của mỗi nội dung dòng. Dòng rỗng cũng là một nội dung. Ghi kết quả vào unique.txt.",
-      "task": "Yêu cầu\nĐọc input.txt, bỏ ký tự xuống dòng ở cuối từng dòng, giữ lần xuất hiện đầu tiên của mỗi nội dung dòng. Dòng rỗng cũng là một nội dung. Ghi kết quả vào unique.txt.\n\nDữ liệu vào\nstdin rỗng. input.txt UTF-8 có tối đa 1000 dòng, dùng LF. Không bỏ dấu cách đầu/cuối dòng.\n\nKết quả\nKhông in stdout. Mỗi dòng giữ lại được ghi kèm một LF. Tệp nguồn rỗng tạo tệp đích rỗng.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐọc input.txt, bỏ ký tự xuống dòng ở cuối từng dòng, giữ lần xuất hiện đầu tiên của mỗi nội dung dòng. Dòng rỗng cũng là một nội dung. Ghi kết quả vào unique.txt.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. input.txt UTF-8 có tối đa 1000 dòng, dùng LF. Không bỏ dấu cách đầu/cuối dòng.\n\nKết quả\nKhông in gì ra màn hình. Mỗi dòng giữ lại được ghi kèm một LF. Tệp nguồn rỗng tạo tệp đích rỗng.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng dictionary giữ thứ tự hoặc set kèm list.",
       "browserRunnable": true,
       "provenance": {
@@ -6656,8 +6656,8 @@
       "section": "Phần 10 · Bài bổ sung: tệp, CSV và JSON",
       "library": "Tệp · csv · json",
       "level": "Vận dụng",
-      "description": "Đọc dãy số nguyên từ stdin rồi tạo result.csv gồm hai cột number,square. Giữ nguyên thứ tự, có header kể cả khi dãy rỗng.",
-      "task": "Yêu cầu\nĐọc dãy số nguyên từ stdin rồi tạo result.csv gồm hai cột number,square. Giữ nguyên thứ tự, có header kể cả khi dãy rỗng.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 1000. Dòng 2: n số nguyên, |x| ≤ 1000000.\n\nKết quả\nKhông in stdout. Tạo result.csv với header number,square, mỗi dòng chứa x,x*x. Dùng LF để xuống dòng.\n\nVí dụ\nstdin:\n```text\n3\n-2 0 3\n```\nstdout:\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "description": "Đọc dãy số nguyên từ bàn phím rồi tạo result.csv gồm hai cột number,square. Giữ nguyên thứ tự, có header kể cả khi dãy rỗng.",
+      "task": "Yêu cầu\nĐọc dãy số nguyên từ bàn phím rồi tạo result.csv gồm hai cột number,square. Giữ nguyên thứ tự, có header kể cả khi dãy rỗng.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 1000. Dòng 2: n số nguyên, |x| ≤ 1000000.\n\nKết quả\nKhông in gì ra màn hình. Tạo result.csv với header number,square, mỗi dòng chứa x,x*x. Dùng LF để xuống dòng.\n\nVí dụ\nNhập vào\n```text\n3\n-2 0 3\n```\nIn ra\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng csv.writer và lineterminator=\"\\n\".",
       "browserRunnable": true,
       "provenance": {
@@ -6713,7 +6713,7 @@
       "library": "Tệp · csv · json",
       "level": "Cơ bản",
       "description": "Đọc tệp text.txt dưới dạng UTF-8. Tính số ký tự Unicode và số byte khi mã hóa lại bằng UTF-8. Có tính cả dấu cách và dấu xuống dòng.",
-      "task": "Yêu cầu\nĐọc tệp text.txt dưới dạng UTF-8. Tính số ký tự Unicode và số byte khi mã hóa lại bằng UTF-8. Có tính cả dấu cách và dấu xuống dòng.\n\nDữ liệu vào\nstdin rỗng. text.txt UTF-8 hợp lệ, dùng LF, không có BOM; tối đa 100000 ký tự.\n\nKết quả\nIn số ký tự và số byte, cách nhau một dấu cách.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\n3 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐọc tệp text.txt dưới dạng UTF-8. Tính số ký tự Unicode và số byte khi mã hóa lại bằng UTF-8. Có tính cả dấu cách và dấu xuống dòng.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. text.txt UTF-8 hợp lệ, dùng LF, không có BOM; tối đa 100000 ký tự.\n\nKết quả\nIn số ký tự và số byte, cách nhau một dấu cách.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\n3 3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "len(text) và len(text.encode(\"utf-8\")) có thể khác nhau.",
       "browserRunnable": true,
       "provenance": {
@@ -6765,7 +6765,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Cơ bản",
       "description": "Cộng a/b và c/d rồi rút gọn, mẫu kết quả dương.",
-      "task": "Yêu cầu\nCộng a/b và c/d rồi rút gọn, mẫu kết quả dương.\n\nDữ liệu vào\nBốn số nguyên a b c d trên một dòng; |a|,|c| ≤ 10^6; 1 ≤ b,d ≤ 10^6.\n\nKết quả\nIn tử số và mẫu số đã rút gọn, cách nhau một dấu cách; số 0 có dạng 0 1.\n\nVí dụ\nstdin:\n```text\n1 2 1 3\n```\nstdout:\n```text\n5 6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nCộng a/b và c/d rồi rút gọn, mẫu kết quả dương.\n\nDữ liệu vào\nBốn số nguyên a b c d trên một dòng; |a|,|c| ≤ 10^6; 1 ≤ b,d ≤ 10^6.\n\nKết quả\nIn tử số và mẫu số đã rút gọn, cách nhau một dấu cách; số 0 có dạng 0 1.\n\nVí dụ\nNhập vào\n```text\n1 2 1 3\n```\nIn ra\n```text\n5 6\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng fractions.Fraction thay vì số thực.",
       "browserRunnable": true,
       "provenance": {
@@ -6805,7 +6805,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Vận dụng",
       "description": "Đổi một số tiền thập phân không âm thành đơn vị đồng nguyên. Quy tắc HALF_UP: phần lẻ nhỏ hơn 0.5 bỏ xuống, từ 0.5 làm tròn lên.",
-      "task": "Yêu cầu\nĐổi một số tiền thập phân không âm thành đơn vị đồng nguyên. Quy tắc HALF_UP: phần lẻ nhỏ hơn 0.5 bỏ xuống, từ 0.5 làm tròn lên.\n\nDữ liệu vào\nMột dòng số thập phân không âm, phần nguyên không quá 10^12, có tối đa 6 chữ số thập phân.\n\nKết quả\nIn số nguyên sau làm tròn.\n\nVí dụ\nstdin:\n```text\n2.5\n```\nstdout:\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐổi một số tiền thập phân không âm thành đơn vị đồng nguyên. Quy tắc HALF_UP: phần lẻ nhỏ hơn 0.5 bỏ xuống, từ 0.5 làm tròn lên.\n\nDữ liệu vào\nMột dòng số thập phân không âm, phần nguyên không quá 10^12, có tối đa 6 chữ số thập phân.\n\nKết quả\nIn số nguyên sau làm tròn.\n\nVí dụ\nNhập vào\n```text\n2.5\n```\nIn ra\n```text\n3\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Đọc Decimal từ chuỗi và dùng ROUND_HALF_UP, không đi qua float.",
       "browserRunnable": true,
       "provenance": {
@@ -6845,7 +6845,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Cơ bản",
       "description": "Tìm trung vị: nếu số phần tử lẻ lấy phần tử giữa dãy đã sắp xếp; nếu chẵn lấy trung bình hai phần tử giữa.",
-      "task": "Yêu cầu\nTìm trung vị: nếu số phần tử lẻ lấy phần tử giữa dãy đã sắp xếp; nếu chẵn lấy trung bình hai phần tử giữa.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 10000. Dòng 2: n số nguyên có trị tuyệt đối ≤ 10^6.\n\nKết quả\nIn trung vị với 2 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n3\n3 1 2\n```\nstdout:\n```text\n2.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTìm trung vị: nếu số phần tử lẻ lấy phần tử giữa dãy đã sắp xếp; nếu chẵn lấy trung bình hai phần tử giữa.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 10000. Dòng 2: n số nguyên có trị tuyệt đối ≤ 10^6.\n\nKết quả\nIn trung vị với 2 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n3\n3 1 2\n```\nIn ra\n```text\n2.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Có thể dùng statistics.median.",
       "browserRunnable": true,
       "provenance": {
@@ -6885,7 +6885,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Cơ bản",
       "description": "Tính phương sai tổng thể V=sum((xi−mean)^2)/n, không phải phương sai mẫu chia n−1.",
-      "task": "Yêu cầu\nTính phương sai tổng thể V=sum((xi−mean)^2)/n, không phải phương sai mẫu chia n−1.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 10000. Dòng 2: n số nguyên có trị tuyệt đối ≤ 10000.\n\nKết quả\nIn phương sai với 4 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n3\n1 2 3\n```\nstdout:\n```text\n0.6667\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính phương sai tổng thể V=sum((xi−mean)^2)/n, không phải phương sai mẫu chia n−1.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 10000. Dòng 2: n số nguyên có trị tuyệt đối ≤ 10000.\n\nKết quả\nIn phương sai với 4 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n3\n1 2 3\n```\nIn ra\n```text\n0.6667\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng statistics.pvariance hoặc công thức đề cho.",
       "browserRunnable": true,
       "provenance": {
@@ -6925,7 +6925,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Cơ bản",
       "description": "Tính số ngày từ ngày thứ nhất đến ngày thứ hai. Kết quả âm nếu ngày thứ hai đứng trước. Không tính thêm một ngày ở hai đầu.",
-      "task": "Yêu cầu\nTính số ngày từ ngày thứ nhất đến ngày thứ hai. Kết quả âm nếu ngày thứ hai đứng trước. Không tính thêm một ngày ở hai đầu.\n\nDữ liệu vào\nHai dòng ngày hợp lệ dạng YYYY-MM-DD trong năm 1900..2100.\n\nKết quả\nIn số ngày nguyên.\n\nVí dụ\nstdin:\n```text\n2024-02-28\n2024-03-01\n```\nstdout:\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTính số ngày từ ngày thứ nhất đến ngày thứ hai. Kết quả âm nếu ngày thứ hai đứng trước. Không tính thêm một ngày ở hai đầu.\n\nDữ liệu vào\nHai dòng ngày hợp lệ dạng YYYY-MM-DD trong năm 1900..2100.\n\nKết quả\nIn số ngày nguyên.\n\nVí dụ\nNhập vào\n```text\n2024-02-28\n2024-03-01\n```\nIn ra\n```text\n2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng datetime.date.fromisoformat và hiệu hai ngày.",
       "browserRunnable": true,
       "provenance": {
@@ -6965,7 +6965,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Cơ bản",
       "description": "Xác định thứ của một ngày hợp lệ. Dùng quy ước MON,TUE,WED,THU,FRI,SAT,SUN.",
-      "task": "Yêu cầu\nXác định thứ của một ngày hợp lệ. Dùng quy ước MON,TUE,WED,THU,FRI,SAT,SUN.\n\nDữ liệu vào\nMột dòng ngày YYYY-MM-DD, năm 1900..2100.\n\nKết quả\nIn đúng một trong bảy mã trên.\n\nVí dụ\nstdin:\n```text\n2024-01-01\n```\nstdout:\n```text\nMON\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nXác định thứ của một ngày hợp lệ. Dùng quy ước MON,TUE,WED,THU,FRI,SAT,SUN.\n\nDữ liệu vào\nMột dòng ngày YYYY-MM-DD, năm 1900..2100.\n\nKết quả\nIn đúng một trong bảy mã trên.\n\nVí dụ\nNhập vào\n```text\n2024-01-01\n```\nIn ra\n```text\nMON\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "date.weekday() trả về 0 cho thứ Hai.",
       "browserRunnable": true,
       "provenance": {
@@ -7005,7 +7005,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Vận dụng",
       "description": "Hàng đợi ban đầu rỗng. PUSH x thêm x vào cuối. POP lấy và in phần tử đầu; nếu rỗng in EMPTY.",
-      "task": "Yêu cầu\nHàng đợi ban đầu rỗng. PUSH x thêm x vào cuối. POP lấy và in phần tử đầu; nếu rỗng in EMPTY.\n\nDữ liệu vào\nDòng 1: q, 0 ≤ q ≤ 10000. q dòng sau là PUSH x hoặc POP; x là số nguyên.\n\nKết quả\nChỉ các lệnh POP tạo đầu ra, mỗi lệnh một dòng.\n\nVí dụ\nstdin:\n```text\n5\nPUSH 3\nPUSH 1\nPOP\nPOP\nPOP\n```\nstdout:\n```text\n3\n1\nEMPTY\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nHàng đợi ban đầu rỗng. PUSH x thêm x vào cuối. POP lấy và in phần tử đầu; nếu rỗng in EMPTY.\n\nDữ liệu vào\nDòng 1: q, 0 ≤ q ≤ 10000. q dòng sau là PUSH x hoặc POP; x là số nguyên.\n\nKết quả\nChỉ các lệnh POP tạo đầu ra, mỗi lệnh một dòng.\n\nVí dụ\nNhập vào\n```text\n5\nPUSH 3\nPUSH 1\nPOP\nPOP\nPOP\n```\nIn ra\n```text\n3\n1\nEMPTY\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng collections.deque và popleft().",
       "browserRunnable": true,
       "provenance": {
@@ -7045,7 +7045,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Vận dụng",
       "description": "Trong dãy không giảm, tìm vị trí chèn x trước mọi phần tử bằng x và vị trí chèn sau mọi phần tử bằng x. Chỉ số đánh từ 0.",
-      "task": "Yêu cầu\nTrong dãy không giảm, tìm vị trí chèn x trước mọi phần tử bằng x và vị trí chèn sau mọi phần tử bằng x. Chỉ số đánh từ 0.\n\nDữ liệu vào\nDòng 1: n x, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên đã sắp xếp không giảm.\n\nKết quả\nIn hai chỉ số trái phải.\n\nVí dụ\nstdin:\n```text\n5 2\n1 2 2 2 4\n```\nstdout:\n```text\n1 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nTrong dãy không giảm, tìm vị trí chèn x trước mọi phần tử bằng x và vị trí chèn sau mọi phần tử bằng x. Chỉ số đánh từ 0.\n\nDữ liệu vào\nDòng 1: n x, 0 ≤ n ≤ 10000. Dòng 2: n số nguyên đã sắp xếp không giảm.\n\nKết quả\nIn hai chỉ số trái phải.\n\nVí dụ\nNhập vào\n```text\n5 2\n1 2 2 2 4\n```\nIn ra\n```text\n1 4\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng bisect_left và bisect_right.",
       "browserRunnable": true,
       "provenance": {
@@ -7085,7 +7085,7 @@
       "library": "Thư viện chuẩn Python",
       "level": "Vận dụng",
       "description": "Ban đầu có n số. Lần lượt lấy ra số nhỏ nhất còn lại đúng k lần, mỗi lần bỏ số vừa lấy khỏi tập dữ liệu. Giá trị trùng vẫn được giữ theo số lần xuất hiện.",
-      "task": "Yêu cầu\nBan đầu có n số. Lần lượt lấy ra số nhỏ nhất còn lại đúng k lần, mỗi lần bỏ số vừa lấy khỏi tập dữ liệu. Giá trị trùng vẫn được giữ theo số lần xuất hiện.\n\nDữ liệu vào\nDòng 1: n k, 0 ≤ k ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn k số theo thứ tự lấy trên một dòng; k=0 in dòng rỗng.\n\nVí dụ\nstdin:\n```text\n5 3\n5 1 2 1 8\n```\nstdout:\n```text\n1 1 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nBan đầu có n số. Lần lượt lấy ra số nhỏ nhất còn lại đúng k lần, mỗi lần bỏ số vừa lấy khỏi tập dữ liệu. Giá trị trùng vẫn được giữ theo số lần xuất hiện.\n\nDữ liệu vào\nDòng 1: n k, 0 ≤ k ≤ n ≤ 10000. Dòng 2: n số nguyên.\n\nKết quả\nIn k số theo thứ tự lấy trên một dòng; k=0 in dòng rỗng.\n\nVí dụ\nNhập vào\n```text\n5 3\n5 1 2 1 8\n```\nIn ra\n```text\n1 1 2\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng heapq.heapify và heappop.",
       "browserRunnable": true,
       "provenance": {
@@ -7125,7 +7125,7 @@
       "library": "NumPy",
       "level": "Cơ bản",
       "description": "Dùng NumPy đọc ma trận và tính trung bình từng hàng theo axis=1.",
-      "task": "Yêu cầu\nDùng NumPy đọc ma trận và tính trung bình từng hàng theo axis=1.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau có c số nguyên, trị tuyệt đối ≤ 10000.\n\nKết quả\nIn r trung bình trên một dòng, mỗi số có 2 chữ số thập phân.\n\nVí dụ\nstdin:\n```text\n2 3\n1 2 3\n4 5 6\n```\nstdout:\n```text\n2.00 5.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDùng NumPy đọc ma trận và tính trung bình từng hàng theo axis=1.\n\nDữ liệu vào\nDòng 1: r c, 1 ≤ r,c ≤ 100. r dòng sau có c số nguyên, trị tuyệt đối ≤ 10000.\n\nKết quả\nIn r trung bình trên một dòng, mỗi số có 2 chữ số thập phân.\n\nVí dụ\nNhập vào\n```text\n2 3\n1 2 3\n4 5 6\n```\nIn ra\n```text\n2.00 5.00\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Tạo ndarray từ list các hàng rồi mean(axis=1).",
       "browserRunnable": true,
       "provenance": {
@@ -7165,7 +7165,7 @@
       "library": "NumPy",
       "level": "Cơ bản",
       "description": "Dùng NumPy thay các giá trị nhỏ hơn lo bằng lo, lớn hơn hi bằng hi; các giá trị còn lại giữ nguyên.",
-      "task": "Yêu cầu\nDùng NumPy thay các giá trị nhỏ hơn lo bằng lo, lớn hơn hi bằng hi; các giá trị còn lại giữ nguyên.\n\nDữ liệu vào\nDòng 1: n lo hi, 0 ≤ n ≤ 10000, -10^6 ≤ lo ≤ hi ≤ 10^6. Dòng 2: n số nguyên, trị tuyệt đối ≤ 10^6.\n\nKết quả\nIn n số nguyên sau xử lý trên một dòng.\n\nVí dụ\nstdin:\n```text\n5 0 10\n-1 0 5 10 11\n```\nstdout:\n```text\n0 0 5 10 10\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDùng NumPy thay các giá trị nhỏ hơn lo bằng lo, lớn hơn hi bằng hi; các giá trị còn lại giữ nguyên.\n\nDữ liệu vào\nDòng 1: n lo hi, 0 ≤ n ≤ 10000, -10^6 ≤ lo ≤ hi ≤ 10^6. Dòng 2: n số nguyên, trị tuyệt đối ≤ 10^6.\n\nKết quả\nIn n số nguyên sau xử lý trên một dòng.\n\nVí dụ\nNhập vào\n```text\n5 0 10\n-1 0 5 10 11\n```\nIn ra\n```text\n0 0 5 10 10\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng numpy.clip, giữ dtype nguyên.",
       "browserRunnable": true,
       "provenance": {
@@ -7205,7 +7205,7 @@
       "library": "NumPy",
       "level": "Cơ bản",
       "description": "Dùng NumPy tính tích vô hướng a·b bằng tổng a[i]*b[i]. Không nhân ma trận ngoài.",
-      "task": "Yêu cầu\nDùng NumPy tính tích vô hướng a·b bằng tổng a[i]*b[i]. Không nhân ma trận ngoài.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Hai dòng sau gồm n số nguyên, trị tuyệt đối ≤ 1000; n=0 thì cả hai dòng rỗng.\n\nKết quả\nIn một số nguyên; vector rỗng có tích bằng 0.\n\nVí dụ\nstdin:\n```text\n3\n1 2 3\n4 5 6\n```\nstdout:\n```text\n32\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDùng NumPy tính tích vô hướng a·b bằng tổng a[i]*b[i]. Không nhân ma trận ngoài.\n\nDữ liệu vào\nDòng 1: n, 0 ≤ n ≤ 10000. Hai dòng sau gồm n số nguyên, trị tuyệt đối ≤ 1000; n=0 thì cả hai dòng rỗng.\n\nKết quả\nIn một số nguyên; vector rỗng có tích bằng 0.\n\nVí dụ\nNhập vào\n```text\n3\n1 2 3\n4 5 6\n```\nIn ra\n```text\n32\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng numpy.dot với mảng số nguyên.",
       "browserRunnable": true,
       "provenance": {
@@ -7245,7 +7245,7 @@
       "library": "pandas",
       "level": "Vận dụng",
       "description": "Đọc scores.csv bằng pandas rồi tính tổng score theo class. Dữ liệu không có ô thiếu.",
-      "task": "Yêu cầu\nĐọc scores.csv bằng pandas rồi tính tổng score theo class. Dữ liệu không có ô thiếu.\n\nDữ liệu vào\nstdin rỗng. scores.csv có header class,score; class chỉ gồm chữ thường không cách, score nguyên 0..100; tối đa 1000 dòng.\n\nKết quả\nMỗi dòng in tên lớp và tổng điểm, theo tên lớp tăng; tệp chỉ có header thì in KHONG.\n\nVí dụ\nstdin:\n```text\n(rỗng)\n```\nstdout:\n```text\na 30\nb 5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nĐọc scores.csv bằng pandas rồi tính tổng score theo class. Dữ liệu không có ô thiếu.\n\nDữ liệu vào\nKhông nhập gì từ bàn phím. scores.csv có header class,score; class chỉ gồm chữ thường không cách, score nguyên 0..100; tối đa 1000 dòng.\n\nKết quả\nMỗi dòng in tên lớp và tổng điểm, theo tên lớp tăng; tệp chỉ có header thì in KHONG.\n\nVí dụ\nNhập vào\n```text\n(rỗng)\n```\nIn ra\n```text\na 30\nb 5\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng read_csv và groupby; tránh in kèm index/tên cột của Series.",
       "browserRunnable": true,
       "provenance": {
@@ -7297,7 +7297,7 @@
       "library": "Matplotlib",
       "level": "Cơ bản",
       "description": "Dùng Matplotlib vẽ đúng một đường y=a*x+b qua các hoành độ theo thứ tự nhập. Đặt tiêu đề Growth, nhãn trục ngang x, trục đứng y. Không gọi plt.close() sau khi vẽ.",
-      "task": "Yêu cầu\nDùng Matplotlib vẽ đúng một đường y=a*x+b qua các hoành độ theo thứ tự nhập. Đặt tiêu đề Growth, nhãn trục ngang x, trục đứng y. Không gọi plt.close() sau khi vẽ.\n\nDữ liệu vào\nDòng 1: hai số nguyên a b, trị tuyệt đối ≤ 100. Dòng 2: n, 1 ≤ n ≤ 100. Dòng 3: n hoành độ nguyên theo thứ tự tăng.\n\nKết quả\nKhông in văn bản. Để lại biểu đồ có đúng dữ liệu, tiêu đề và nhãn trục theo đề. Không bắt buộc tên biến hoặc cách tạo Figure.\n\nVí dụ\nstdin:\n```text\n2 1\n3\n0 1 2\n```\nstdout:\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDùng Matplotlib vẽ đúng một đường y=a*x+b qua các hoành độ theo thứ tự nhập. Đặt tiêu đề Growth, nhãn trục ngang x, trục đứng y. Không gọi plt.close() sau khi vẽ.\n\nDữ liệu vào\nDòng 1: hai số nguyên a b, trị tuyệt đối ≤ 100. Dòng 2: n, 1 ≤ n ≤ 100. Dòng 3: n hoành độ nguyên theo thứ tự tăng.\n\nKết quả\nKhông in văn bản. Để lại biểu đồ có đúng dữ liệu, tiêu đề và nhãn trục theo đề. Không bắt buộc tên biến hoặc cách tạo Figure.\n\nVí dụ\nNhập vào\n```text\n2 1\n3\n0 1 2\n```\nIn ra\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng plt.plot(xs,ys), title, xlabel, ylabel.",
       "browserRunnable": true,
       "provenance": {
@@ -7357,7 +7357,7 @@
       "library": "Matplotlib",
       "level": "Cơ bản",
       "description": "Dùng Matplotlib vẽ một cột cho mỗi sinh viên, theo đúng thứ tự nhập. Tiêu đề Scores, nhãn trục ngang Student, nhãn trục đứng Score. Không gọi plt.close() sau khi vẽ.",
-      "task": "Yêu cầu\nDùng Matplotlib vẽ một cột cho mỗi sinh viên, theo đúng thứ tự nhập. Tiêu đề Scores, nhãn trục ngang Student, nhãn trục đứng Score. Không gọi plt.close() sau khi vẽ.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 20. n dòng sau: tên chữ cái tiếng Anh không cách (không trùng) và điểm nguyên 0..100.\n\nKết quả\nKhông in văn bản. Để lại biểu đồ với đúng tên nhãn và chiều cao cột. Không bắt buộc tên biến hoặc cách tạo Figure.\n\nVí dụ\nstdin:\n```text\n2\nAn 50\nBinh 80\n```\nstdout:\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
+      "task": "Yêu cầu\nDùng Matplotlib vẽ một cột cho mỗi sinh viên, theo đúng thứ tự nhập. Tiêu đề Scores, nhãn trục ngang Student, nhãn trục đứng Score. Không gọi plt.close() sau khi vẽ.\n\nDữ liệu vào\nDòng 1: n, 1 ≤ n ≤ 20. n dòng sau: tên chữ cái tiếng Anh không cách (không trùng) và điểm nguyên 0..100.\n\nKết quả\nKhông in văn bản. Để lại biểu đồ với đúng tên nhãn và chiều cao cột. Không bắt buộc tên biến hoặc cách tạo Figure.\n\nVí dụ\nNhập vào\n```text\n2\nAn 50\nBinh 80\n```\nIn ra\n```text\n(không in văn bản)\n```\n\nKhông in lời nhắc nhập dữ liệu hoặc dòng giải thích ngoài kết quả yêu cầu.",
       "hint": "Dùng plt.bar(names,values), rồi đặt tiêu đề và hai nhãn trục.",
       "browserRunnable": true,
       "provenance": {
@@ -7417,7 +7417,7 @@
       "library": "Vòng lặp",
       "level": "Cơ bản",
       "description": "Tính n!, là tích các số nguyên từ 1 đến n. Quy ước 0! = 1.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 1\n\nYêu cầu\nTính n!, là tích các số nguyên từ 1 đến n. Quy ước 0! = 1.\n\nDữ liệu vào\nMột số nguyên n trong đoạn từ 0 đến 20.\n\nKết quả\nIn giá trị n! trên một dòng.\n\nVí dụ\nstdin\n```text\n0\n```\nstdout\n```text\n1\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 1\n\nYêu cầu\nTính n!, là tích các số nguyên từ 1 đến n. Quy ước 0! = 1.\n\nDữ liệu vào\nMột số nguyên n trong đoạn từ 0 đến 20.\n\nKết quả\nIn giá trị n! trên một dòng.\n\nVí dụ\nNhập vào\n```text\n0\n```\nIn ra\n```text\n1\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Khởi tạo tích bằng 1 rồi nhân lần lượt với các số từ 1 đến n. Khi n bằng 0, vòng lặp không chạy và tích vẫn bằng 1.",
       "browserRunnable": true,
       "provenance": {
@@ -7454,7 +7454,7 @@
       "library": "Vòng lặp",
       "level": "Vận dụng",
       "description": "Đếm các số nguyên tố nhỏ hơn hoặc bằng n.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 2\n\nYêu cầu\nĐếm các số nguyên tố nhỏ hơn hoặc bằng n.\n\nDữ liệu vào\nMột số nguyên dương n.\n\nKết quả\nIn số lượng số nguyên tố không vượt quá n.\n\nVí dụ\nstdin\n```text\n1\n```\nstdout\n```text\n0\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 1 · Câu 2\n\nYêu cầu\nĐếm các số nguyên tố nhỏ hơn hoặc bằng n.\n\nDữ liệu vào\nMột số nguyên dương n.\n\nKết quả\nIn số lượng số nguyên tố không vượt quá n.\n\nVí dụ\nNhập vào\n```text\n1\n```\nIn ra\n```text\n0\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Bắt đầu đếm từ 2 và xét cả n. Với mỗi số x, chỉ cần thử các ước d từ 2 đến khi d × d > x.",
       "browserRunnable": true,
       "provenance": {
@@ -7496,7 +7496,7 @@
       "library": "Python cơ bản",
       "level": "Cơ bản",
       "description": "Gửi số vốn P với lãi suất r% mỗi năm trong n năm. Tính số tiền cuối kỳ theo công thức A = P × (1 + r/100)ⁿ.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 1\n\nYêu cầu\nGửi số vốn P với lãi suất r% mỗi năm trong n năm. Tính số tiền cuối kỳ theo công thức A = P × (1 + r/100)ⁿ.\n\nDữ liệu vào\nMột dòng chứa ba giá trị P, r, n cách nhau bởi dấu cách. Lãi suất r có thể là số thập phân.\n\nKết quả\nIn số tiền cuối kỳ với đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nstdin\n```text\n1000000 10 1\n```\nstdout\n```text\n1100000.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 1\n\nYêu cầu\nGửi số vốn P với lãi suất r% mỗi năm trong n năm. Tính số tiền cuối kỳ theo công thức A = P × (1 + r/100)ⁿ.\n\nDữ liệu vào\nMột dòng chứa ba giá trị P, r, n cách nhau bởi dấu cách. Lãi suất r có thể là số thập phân.\n\nKết quả\nIn số tiền cuối kỳ với đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nNhập vào\n```text\n1000000 10 1\n```\nIn ra\n```text\n1100000.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Đổi lãi suất từ phần trăm sang số thập phân. Dùng toán tử `**` để tính lũy thừa và chỉ định dạng `.2f` khi in.",
       "browserRunnable": true,
       "provenance": {
@@ -7533,7 +7533,7 @@
       "library": "Hàm Boolean",
       "level": "Cơ bản",
       "description": "Viết hàm la_chan(n) trả về True nếu n là số chẵn và False nếu n là số lẻ. Trong chương trình chính, nhập dãy số và dùng hàm này để đếm số phần tử chẵn.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 2\n\nYêu cầu\nViết hàm `la_chan(n)` trả về `True` nếu n là số chẵn và `False` nếu n là số lẻ. Trong chương trình chính, nhập dãy số và dùng hàm này để đếm số phần tử chẵn.\n\nDữ liệu vào\nDòng 1 chứa số nguyên dương m.\nDòng 2 chứa m số nguyên cách nhau bởi dấu cách.\n\nKết quả\nIn số lượng số chẵn trong dãy.\n\nVí dụ\nstdin\n```text\n5\n1 2 3 4 5\n```\nstdout\n```text\n2\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 2 · Câu 2\n\nYêu cầu\nViết hàm `la_chan(n)` trả về `True` nếu n là số chẵn và `False` nếu n là số lẻ. Trong chương trình chính, nhập dãy số và dùng hàm này để đếm số phần tử chẵn.\n\nDữ liệu vào\nDòng 1 chứa số nguyên dương m.\nDòng 2 chứa m số nguyên cách nhau bởi dấu cách.\n\nKết quả\nIn số lượng số chẵn trong dãy.\n\nVí dụ\nNhập vào\n```text\n5\n1 2 3 4 5\n```\nIn ra\n```text\n2\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Kiểm tra phần dư khi chia cho 2. Số 0 và các số âm chia hết cho 2 cũng là số chẵn.",
       "browserRunnable": true,
       "provenance": {
@@ -7574,7 +7574,7 @@
       "library": "Rẽ nhánh",
       "level": "Cơ bản",
       "description": "Tính BMI = m / h² với m là cân nặng (kg) và h là chiều cao (m). Phân loại theo giá trị BMI trước khi làm tròn.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 1\n\nYêu cầu\nTính BMI = m / h² với m là cân nặng (kg) và h là chiều cao (m). Phân loại theo giá trị BMI trước khi làm tròn.\n• BMI < 18.5 → `THIEU_CAN`\n• 18.5 ≤ BMI < 25 → `BINH_THUONG`\n• 25 ≤ BMI < 30 → `THUA_CAN`\n• BMI ≥ 30 → `BEO_PHI`\n\nDữ liệu vào\nMột dòng chứa hai số thực dương m và h cách nhau bởi dấu cách.\n\nKết quả\nDòng 1 in BMI với đúng 2 chữ số sau dấu thập phân.\nDòng 2 in mã phân loại tương ứng.\n\nVí dụ\nstdin\n```text\n50 1.7\n```\nstdout\n```text\n17.30\nTHIEU_CAN\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 1\n\nYêu cầu\nTính BMI = m / h² với m là cân nặng (kg) và h là chiều cao (m). Phân loại theo giá trị BMI trước khi làm tròn.\n• BMI < 18.5 → `THIEU_CAN`\n• 18.5 ≤ BMI < 25 → `BINH_THUONG`\n• 25 ≤ BMI < 30 → `THUA_CAN`\n• BMI ≥ 30 → `BEO_PHI`\n\nDữ liệu vào\nMột dòng chứa hai số thực dương m và h cách nhau bởi dấu cách.\n\nKết quả\nDòng 1 in BMI với đúng 2 chữ số sau dấu thập phân.\nDòng 2 in mã phân loại tương ứng.\n\nVí dụ\nNhập vào\n```text\n50 1.7\n```\nIn ra\n```text\n17.30\nTHIEU_CAN\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Dùng `if`, `elif` và `else` để xét lần lượt các ngưỡng 18.5, 25 và 30. Chỉ định dạng BMI khi in.",
       "browserRunnable": true,
       "provenance": {
@@ -7616,7 +7616,7 @@
       "library": "Rẽ nhánh",
       "level": "Vận dụng",
       "description": "Tìm nghiệm thực của phương trình ax² + bx + c = 0. Tính Δ = b² − 4ac rồi xét ba trường hợp.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 2\n\nYêu cầu\nTìm nghiệm thực của phương trình ax² + bx + c = 0. Tính Δ = b² − 4ac rồi xét ba trường hợp.\n• Δ < 0 thì phương trình vô nghiệm thực.\n• Δ = 0 thì phương trình có nghiệm kép x = −b / (2a).\n• Δ > 0 thì hai nghiệm là x₁ = (−b − √Δ) / (2a) và x₂ = (−b + √Δ) / (2a).\n\nDữ liệu vào\nMột dòng chứa ba số nguyên a, b, c cách nhau bởi dấu cách, với a ≠ 0.\n\nKết quả\nIn `VO_NGHIEM` nếu không có nghiệm thực. Nếu có nghiệm kép, in nghiệm đó một lần. Nếu có hai nghiệm phân biệt, in theo thứ tự tăng dần trên một dòng, cách nhau bởi một dấu cách. Mỗi nghiệm có đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nstdin\n```text\n1 -3 2\n```\nstdout\n```text\n1.00 2.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 3 · Câu 2\n\nYêu cầu\nTìm nghiệm thực của phương trình ax² + bx + c = 0. Tính Δ = b² − 4ac rồi xét ba trường hợp.\n• Δ < 0 thì phương trình vô nghiệm thực.\n• Δ = 0 thì phương trình có nghiệm kép x = −b / (2a).\n• Δ > 0 thì hai nghiệm là x₁ = (−b − √Δ) / (2a) và x₂ = (−b + √Δ) / (2a).\n\nDữ liệu vào\nMột dòng chứa ba số nguyên a, b, c cách nhau bởi dấu cách, với a ≠ 0.\n\nKết quả\nIn `VO_NGHIEM` nếu không có nghiệm thực. Nếu có nghiệm kép, in nghiệm đó một lần. Nếu có hai nghiệm phân biệt, in theo thứ tự tăng dần trên một dòng, cách nhau bởi một dấu cách. Mỗi nghiệm có đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nNhập vào\n```text\n1 -3 2\n```\nIn ra\n```text\n1.00 2.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Dùng `math.sqrt()` để tính căn bậc hai. Khi a âm, x₁ có thể lớn hơn x₂. Hãy so sánh hai nghiệm trước khi in.",
       "browserRunnable": true,
       "provenance": {
@@ -7663,7 +7663,7 @@
       "library": "Hàm",
       "level": "Cơ bản",
       "description": "Tính chu vi và diện tích hình chữ nhật có hai cạnh a và b. Định nghĩa và sử dụng hai hàm sau.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 1\n\nYêu cầu\nTính chu vi và diện tích hình chữ nhật có hai cạnh a và b. Định nghĩa và sử dụng hai hàm sau.\n• `chu_vi(a, b)` trả về chu vi P = 2 × (a + b).\n• `dien_tich(a, b)` trả về diện tích S = a × b.\nHai hàm chỉ tính và trả về kết quả. Đặt các lệnh `input()` và `print()` trong chương trình chính.\n\nDữ liệu vào\nMột dòng chứa hai số thực dương a và b cách nhau bởi dấu cách.\n\nKết quả\nDòng 1 in chu vi.\nDòng 2 in diện tích.\nCả hai giá trị đều có đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nstdin\n```text\n3 4\n```\nstdout\n```text\n14.00\n12.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 1\n\nYêu cầu\nTính chu vi và diện tích hình chữ nhật có hai cạnh a và b. Định nghĩa và sử dụng hai hàm sau.\n• `chu_vi(a, b)` trả về chu vi P = 2 × (a + b).\n• `dien_tich(a, b)` trả về diện tích S = a × b.\nHai hàm chỉ tính và trả về kết quả. Đặt các lệnh `input()` và `print()` trong chương trình chính.\n\nDữ liệu vào\nMột dòng chứa hai số thực dương a và b cách nhau bởi dấu cách.\n\nKết quả\nDòng 1 in chu vi.\nDòng 2 in diện tích.\nCả hai giá trị đều có đúng 2 chữ số sau dấu thập phân.\n\nVí dụ\nNhập vào\n```text\n3 4\n```\nIn ra\n```text\n14.00\n12.00\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Dùng `return` trong mỗi hàm. Trong chương trình chính, đọc hai cạnh bằng `float`, gọi từng hàm rồi định dạng kết quả với `.2f`.",
       "browserRunnable": true,
       "provenance": {
@@ -7705,7 +7705,7 @@
       "library": "List",
       "level": "Cơ bản",
       "description": "Chia dãy n số nguyên thành hai nhóm số dương và số âm. Bỏ qua số 0. Trong mỗi nhóm, giữ nguyên thứ tự xuất hiện và giữ cả các phần tử trùng lặp.",
-      "task": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 2\n\nYêu cầu\nChia dãy n số nguyên thành hai nhóm số dương và số âm. Bỏ qua số 0. Trong mỗi nhóm, giữ nguyên thứ tự xuất hiện và giữ cả các phần tử trùng lặp.\n\nDữ liệu vào\nDòng 1 chứa số nguyên dương n.\nDòng 2 chứa n số nguyên cách nhau bởi dấu cách.\n\nKết quả\nLuôn in đúng hai dòng.\nDòng 1 in các số nguyên dương.\nDòng 2 in các số nguyên âm.\nCác số trên cùng một dòng cách nhau bởi một dấu cách. Nếu một nhóm rỗng, in một dòng trống cho nhóm đó. Nếu dãy chỉ có số 0, in hai dòng trống.\n\nVí dụ\nstdin\n```text\n5\n1 -2 3 -4 0\n```\nstdout\n```text\n1 3\n-2 -4\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
+      "task": "Bài kiểm tra 15/12/2026 · Kíp 4 · Câu 2\n\nYêu cầu\nChia dãy n số nguyên thành hai nhóm số dương và số âm. Bỏ qua số 0. Trong mỗi nhóm, giữ nguyên thứ tự xuất hiện và giữ cả các phần tử trùng lặp.\n\nDữ liệu vào\nDòng 1 chứa số nguyên dương n.\nDòng 2 chứa n số nguyên cách nhau bởi dấu cách.\n\nKết quả\nLuôn in đúng hai dòng.\nDòng 1 in các số nguyên dương.\nDòng 2 in các số nguyên âm.\nCác số trên cùng một dòng cách nhau bởi một dấu cách. Nếu một nhóm rỗng, in một dòng trống cho nhóm đó. Nếu dãy chỉ có số 0, in hai dòng trống.\n\nVí dụ\nNhập vào\n```text\n5\n1 -2 3 -4 0\n```\nIn ra\n```text\n1 3\n-2 -4\n```\n\nChỉ in kết quả theo đúng định dạng yêu cầu.",
       "hint": "Duyệt dãy một lần và dùng `append()` để đưa mỗi số khác 0 vào danh sách phù hợp. Lệnh `print(*danh_sach)` in một dòng trống khi danh sách rỗng.",
       "browserRunnable": true,
       "provenance": {

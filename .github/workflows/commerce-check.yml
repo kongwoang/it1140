@@ -1,10 +1,8 @@
 name: Kiểm tra bản thương mại (không triển khai)
+# Đã dừng bán. Bản thương mại chỉ dựng được từ giao diện của commit 7dbac94,
+# nên chỉ chạy tay khi mở lại phần này (xem commerce/README.md).
 on:
-  push:
-    branches: [main, 'codex/**']
-    paths: ['commerce/**', 'scripts/**', 'assets/**', 'data/**', 'index.html', '.github/workflows/commerce-check.yml']
-  pull_request:
-    paths: ['commerce/**', 'scripts/**', 'assets/**', 'data/**', 'index.html', '.github/workflows/commerce-check.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

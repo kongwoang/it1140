@@ -82,54 +82,41 @@ const nextFloat = (x) => {
 assert.equal((nextFloat(8) - 8) / (nextFloat(1) - 1), question(118).answer);
 assert.deepEqual(["0", "9", "A", "Z", "a", "z"].map((c) => c.charCodeAt(0)), [0x30, 0x39, 0x41, 0x5a, 0x61, 0x7a]);
 
-// Exercise the actual grading functions, without a browser or new dependencies.
-const source = await readFile("assets/js/quiz-app.js", "utf8");
-const start = source.indexOf("  function correctAnswers(");
-const end = source.indexOf("  function renderTags(", start);
-assert.ok(start >= 0 && end > start);
-const context = vm.createContext({
-  state: { answers: {} },
-  localizedQuestion: (q) => q,
-  optionLabel: (i) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i],
-});
-vm.runInContext(source.slice(start, end), context);
-for (const value of [undefined, null, "", " ", "abc", "1/2", "1,2.3", "0x10", "Infinity", "NaN", "1e999", [], true]) {
-  assert.equal(context.parseNumericAnswer(value), null, `Reject ${String(value)}`);
+// Run the file the page loads, without a browser or new dependencies.
+const context = vm.createContext({ console });
+for (const file of ["question-content.js", "quiz-core.js"]) vm.runInContext(await readFile(`assets/js/${file}`, "utf8"), context);
+const Q = context.IT1140Quiz;
+const quizBank = Q.createBank(bank);
+// Values made inside the vm have other prototypes, which deepEqual rejects.
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+for (const value of [undefined, null, "", " ", "abc", "1/2", "1,2.3", "0x10", "Infinity", "NaN", "1e999", "--1", [], true]) {
+  assert.equal(Q.parseNumericAnswer(value), null, `Reject ${String(value)}`);
 }
-for (const [value, expected] of [["0", 0], [0, 0], ["-46", -46], [" 45,625 ", 45.625], ["45.625", 45.625], ["+1.5e3", 1500], [".5", 0.5]]) {
-  assert.equal(context.parseNumericAnswer(value), expected);
+for (const [value, expected] of [["0", 0], [0, 0], ["-46", -46], ["−46", -46], [" 45,625 ", 45.625], ["45.625", 45.625], ["+1.5e3", 1500], [".5", 0.5]]) {
+  assert.equal(Q.parseNumericAnswer(value), expected);
 }
 for (const q of bank.questions) {
-  delete context.state.answers[q.id];
-  assert.equal(context.isAnswered(q), false, q.id);
-  assert.equal(context.answerMatches(q), false, q.id);
-  context.state.answers[q.id] = q.responseType === "number" ? String(q.answer).replace(".", ",") : q.answer;
-  assert.equal(context.isAnswered(q), true, q.id);
-  assert.equal(context.answerMatches(q), true, q.id);
-  assert.ok(context.answerLabel(q));
-  // Persistence round-trip preserves numeric text and choice indices.
-  context.state = JSON.parse(JSON.stringify(context.state));
-  assert.equal(context.answerMatches(q), true, q.id);
+  assert.equal(Q.isAnswered(q, undefined), false, q.id);
+  assert.equal(Q.isCorrect(q, undefined), false, q.id);
+  const key = q.responseType === "number" ? String(q.answer).replace(".", ",") : q.answer;
+  assert.equal(Q.isAnswered(q, key), true, q.id);
+  assert.equal(Q.isCorrect(q, plain(key)), true, q.id);
+  assert.ok(Q.answerLabel(q));
   if (Array.isArray(q.answer)) {
     // Every real multi-answer question: reordering is accepted, every proper
-    // subset and every superset is rejected, including after persistence.
-    context.state.answers[q.id] = [...q.answer].reverse();
-    assert.equal(context.answerMatches(q), true, `Order-independent ${q.id}`);
-    for (let mask=0;mask<2**q.choices.length;mask++) {
-      const selected=q.choices.flatMap((_,i)=>mask&(1<<i)?[i]:[]);
-      context.state.answers[q.id] = selected;
-      assert.equal(context.answerMatches(q), JSON.stringify(selected)===JSON.stringify(q.answer), `Subset/superset ${mask}: ${q.id}`);
+    // subset and every superset is rejected.
+    assert.equal(Q.isCorrect(q, [...q.answer].reverse()), true, `Order-independent ${q.id}`);
+    for (let mask = 0; mask < 2 ** q.choices.length; mask++) {
+      const selected = q.choices.flatMap((_, i) => (mask & (1 << i) ? [i] : []));
+      assert.equal(Q.isCorrect(q, selected), JSON.stringify(selected) === JSON.stringify(q.answer), `Subset/superset ${mask}: ${q.id}`);
     }
-    context.state.answers[q.id] = [];
-  } else context.state.answers[q.id] = q.responseType === "number" ? String(q.answer + 1) : (q.answer + 1) % 4;
-  assert.equal(context.answerMatches(q), false, q.id);
+  }
+  const wrong = Array.isArray(q.answer) ? [] : q.responseType === "number" ? String(q.answer + 1) : (q.answer + 1) % 4;
+  assert.equal(Q.isCorrect(q, wrong), false, q.id);
 }
-const multi = { id: "legacy-multiple", choices: ["A", "B", "C"], answer: [0, 2] };
-context.state.answers[multi.id] = [2, 0];
-assert.equal(context.answerMatches(multi), true);
-context.state.answers[multi.id] = [0];
-assert.equal(context.answerMatches(multi), false);
-assert.equal(context.answerLabel(multi), "A. A; C. C");
+assert.equal(Q.answerLabel({ choices: ["A", "B", "C"], answer: [0, 2] }), "A, C");
+assert.equal(Q.answerLabel({ responseType: "number", answer: -3.5 }), "−3,5");
 
 // Chapter 2: independent arithmetic, wildcard rules and path resolution.
 const chapter2 = bank.questions.filter((q) => q.source === "chuong-2-bai-giang" && Number(q.id.slice(-3))<=160);
@@ -165,45 +152,109 @@ for (const q of chapter2) {
   }
 }
 
-// Preserve progress while migrating old topic/source filters to chapters.
-const saved = { subjectId: "it1140", topic: bank.topics[0].id, source: "chuong-1-bai-giang", answers: { old: 2 }, bookmarks: { old: true } };
-const migration = vm.createContext({ initialSubjectId: "it1140", storageKey: "test", data: { subjects: [bank] }, localStorage: { getItem: () => JSON.stringify(saved) } });
-vm.runInContext(source.slice(source.indexOf("  function defaultState("), source.indexOf("  function saveState(")), migration);
-const restored = migration.loadState();
+// Saves from every earlier version of the site must keep the learner's progress.
+const load = (raw) => Q.normalizeState(raw === undefined ? undefined : plain(raw), quizBank);
+const wrongAnswer = (q) => (q.responseType === "number" ? String(q.answer + 1) : Array.isArray(q.answer) ? [q.answer[0]] : (q.answer + 1) % q.choices.length);
+const rightAnswer = (q) => (q.responseType === "number" ? String(q.answer) : q.answer);
+const [first, second, third] = chapter;
+const old = {
+  subjectId: "it1140", language: "vi", mode: "exam", topic: bank.topics[0].id, source: "chuong-1-bai-giang", bookmarkOnly: true, currentIndex: 0,
+  answers: { old: 2, [first.id]: rightAnswer(first), [second.id]: wrongAnswer(second), [third.id]: wrongAnswer(third) },
+  submitted: { [first.id]: true, [second.id]: true },
+  bookmarks: { [first.id]: true },
+};
+let restored = load(old);
 assert.equal(restored.chapter, "chuong-1");
-assert.equal(restored.answers.old, 2);
-assert.equal(restored.bookmarks.old, true);
-assert.equal("source" in restored || "topic" in restored, false);
-saved.chapter = "chuong-2";
-assert.equal(migration.loadState().chapter, "chuong-2");
-migration.localStorage.getItem = () => "bad JSON";
-assert.equal(migration.loadState().chapter, "all");
-
-const filters = vm.createContext({ state: { ...restored, query: "", orders: {}, bookmarks: {} }, currentSubject: () => bank });
-vm.runInContext(await readFile("assets/js/question-content.js", "utf8"), filters);
-vm.runInContext(source.slice(source.indexOf("  function chapterForQuestion("), source.indexOf("  function activeQuestion(")), filters);
-for (const [id, count] of [["chuong-1", 208], ["chuong-2", 208], ["chuong-3", 248], ["chuong-4", 218], ["chuong-5", 118], ["chuong-6", 158], ["chuong-7", 158], ["chuong-8", 158], ["chuong-9", 158], ["chuong-10", 208], ["chuong-11", 128], ["chuong-12", 128], ["all", bank.questions.length]]) {
-  filters.state.chapter = id;
-  assert.equal(filters.filteredQuestions().length, count);
+assert.equal(restored.mode, "practice", "The old exam mode no longer exists");
+assert.equal(restored.status, "pinned");
+assert.equal(restored.answers.old, 2, "Answers to unknown questions are kept");
+assert.equal(restored.bookmarks[first.id], true);
+assert.deepEqual(plain(restored.mistakes), { [second.id]: true }, "Checked wrong answers become questions to review");
+assert.equal(Q.statusOf(restored, third), "new", "An unchecked answer is not an attempt");
+restored = load({ ...old, examRevealed: { "it1140:chuong-1": true } });
+assert.equal(Q.statusOf(restored, third), "wrong", "An answer revealed by the old exam mode is an attempt");
+assert.equal(load({ ...old, chapter: "chuong-2" }).chapter, "chuong-2");
+assert.equal(load({ chapter: "chuong-99" }).chapter, "all");
+assert.equal(load({ chapter: "chuong-2", currentIndex: 5 }).currentId, chapter2[5].id);
+assert.ok(load({ orders: { it1140: [second.id, first.id] } }).shuffleSeed > 0);
+for (const damaged of [undefined, null, 3, "x", [], { answers: null, submitted: 1, orders: null, mistakes: [], exam: { ids: 5 }, examHistory: {}, positions: "a" }]) {
+  const state = load(damaged);
+  assert.equal(state.chapter, "all");
+  assert.equal(Q.filterQuestions(quizBank, state).length, bank.questions.length);
+  assert.equal(state.exam, null);
 }
-filters.state.chapter = "chuong-2";
-filters.state.bookmarkOnly = true;
-filters.state.bookmarks[chapter[0].id] = true;
-filters.state.bookmarks[chapter2[0].id] = true;
-assert.deepEqual(Array.from(filters.filteredQuestions(), (q) => q.id), [chapter2[0].id]);
-filters.state.bookmarkOnly = false;
-filters.state.query = "xung nhip";
-assert.ok(filters.filteredQuestions().length > 0);
-assert.ok(filters.filteredQuestions().every((q) => q.source === "chuong-2-bai-giang"));
-filters.state.query = "";
-filters.state.orders.it1140 = chapter2.map((q) => q.id).reverse();
-assert.equal(filters.filteredQuestions()[0].id, chapter2.at(-1).id);
-vm.runInContext(source.slice(source.indexOf("  function examScopeKey("), source.indexOf("  function isRevealed(")), filters);
-filters.state.examRevealed = { "it1140:chuong-1": true, it1140: true };
-assert.equal(filters.isExamRevealed(), false);
-filters.state.chapter = "chuong-1";
-assert.equal(filters.isExamRevealed(), true);
-filters.state.chapter = "all";
-assert.equal(filters.isExamRevealed(), false);
+assert.deepEqual(plain(load(restored)), plain(restored), "Loading a save does not change it");
 
-console.log(`OK: ${bank.questions.length} questions, ${numericKeys.size + numericKeys2.size} numeric checks, choice calculations, balanced keys, grading, persistence, chapter migration/filtering and exam isolation.`);
+// A wrong question stays on the review list until it is answered correctly.
+let state = load();
+assert.equal(Q.recordAttempt(state, first, undefined), false, "Nothing to record without an answer");
+Q.recordAttempt(state, first, wrongAnswer(first));
+Q.recordAttempt(state, second, rightAnswer(second));
+assert.deepEqual(plain(Q.progress(state, chapter)), { total: 124, done: 2, correct: 1, wrong: 1, accuracy: 50 });
+Q.retry(state, first);
+assert.equal(Q.statusOf(state, first), "wrong");
+assert.equal(state.submitted[first.id], undefined, "It can be answered again");
+Q.recordAttempt(state, first, rightAnswer(first));
+assert.equal(Q.statusOf(state, first), "right");
+state.bookmarks[first.id] = true;
+Q.clearProgress(state, [first]);
+assert.equal(Q.statusOf(state, first), "new");
+assert.equal(state.bookmarks[first.id], true, "Clearing progress keeps pins");
+assert.equal(Q.statusOf(state, second), "right", "Other questions are untouched");
+
+// Filters.
+state = load();
+const filtered = (patch) => Array.from(Q.filterQuestions(quizBank, Object.assign(state, patch)));
+for (const [id, count] of [["chuong-1", 208], ["chuong-2", 208], ["chuong-3", 248], ["chuong-4", 218], ["chuong-5", 118], ["chuong-6", 158], ["chuong-7", 158], ["chuong-8", 158], ["chuong-9", 158], ["chuong-10", 208], ["chuong-11", 128], ["chuong-12", 128], ["all", bank.questions.length]]) {
+  assert.equal(filtered({ chapter: id }).length, count);
+  const levels = [1, 2, 3].map((level) => filtered({ difficulty: String(level) }).length);
+  assert.equal(levels.reduce((a, b) => a + b), count, `Every question of ${id} has a difficulty`);
+  state.difficulty = "all";
+  assert.deepEqual([1, 2, 3].map((level) => Q.filterCounts(quizBank, state).levels[level]), levels);
+}
+state.bookmarks = { [chapter[0].id]: true, [chapter2[0].id]: true };
+assert.deepEqual(filtered({ chapter: "chuong-2", status: "pinned" }).map((q) => q.id), [chapter2[0].id]);
+const clocks = filtered({ status: "all", query: "Xung nhịp" }).map((q) => q.id);
+assert.ok(clocks.length > 0);
+assert.deepEqual(filtered({ query: "  nhip xung " }).map((q) => q.id), clocks, "Accents and word order do not matter");
+assert.equal(filtered({ query: "khongcotrongdulieu" }).length, 0);
+const plainOrder = filtered({ query: "" }).map((q) => q.id);
+const mixed = filtered({ shuffleSeed: 7 }).map((q) => q.id);
+assert.notDeepEqual(mixed, plainOrder);
+assert.deepEqual(filtered({ shuffleSeed: 7 }).map((q) => q.id), mixed, "The same seed gives the same order");
+assert.deepEqual([...mixed].sort(), [...plainOrder].sort());
+assert.deepEqual(filtered({ shuffleSeed: 0 }).map((q) => q.id), plainOrder, "Turning shuffle off restores the order");
+
+// Mock exam.
+const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (const count of [1, 20, 40, 60, 100, 5000]) {
+  const picked = Q.allocate([208, 208, 248, 0, 3], count);
+  assert.equal(picked.reduce((a, b) => a + b), Math.min(count, 667));
+  picked.forEach((n, i) => assert.ok(n <= [208, 208, 248, 0, 3][i]));
+}
+const start = 1_800_000_000_000;
+state = load();
+state.exam = Q.createExam(quizBank, { chapter: "all", count: 40, minutes: 60 }, start, seeded(11));
+const paper = Array.from(state.exam.ids, (id) => quizBank.byId.get(id));
+assert.equal(new Set(state.exam.ids).size, 40);
+assert.equal(new Set(paper.map((q) => quizBank.chapterOf(q))).size, 12, "Every chapter appears in a 40-question paper");
+assert.notDeepEqual(plain(Q.createExam(quizBank, { count: 40 }, start, seeded(12)).ids), plain(state.exam.ids));
+assert.ok(Q.createExam(quizBank, { chapter: "chuong-5", count: 20 }, start).ids.every((id) => quizBank.chapterOf(quizBank.byId.get(id)) === "chuong-5"));
+assert.equal(Q.createExam(quizBank, { chapter: "chuong-5", count: 200 }, start).ids.length, 118, "Never more than the chapter holds");
+paper.slice(0, 25).forEach((q) => (state.exam.answers[q.id] = rightAnswer(q)));
+paper.slice(25, 35).forEach((q) => (state.exam.answers[q.id] = wrongAnswer(q)));
+assert.deepEqual(plain(load(state).exam), plain(state.exam), "A paper survives closing the page");
+assert.equal(Q.progress(state, bank.questions).done, 0, "Nothing counts before the paper is submitted");
+assert.equal(Q.remaining(state.exam, start + 60_000), 59 * 60_000);
+const result = Q.submitExam(state, quizBank, start + 3 * 3_600_000);
+assert.deepEqual([result.correct, result.wrong, result.blank, result.score], [25, 10, 5, 6.25]);
+assert.equal(result.byChapter.reduce((sum, row) => sum + row.total, 0), 40);
+assert.equal(state.exam.submittedAt, start + 60 * 60_000, "Time after the deadline does not count");
+assert.equal(Q.submitExam(state, quizBank), null, "A paper is graded once");
+assert.deepEqual(plain(Q.progress(state, bank.questions)), { total: 2096, done: 35, correct: 25, wrong: 10, accuracy: 71 });
+assert.equal(state.examHistory.length, 1);
+assert.equal(load(state).examHistory[0].usedMs, 3_600_000);
+assert.equal(Q.clock(3_599_100), "1:00:00");
+assert.equal(Q.clock(61_000), "01:01");
+
+console.log(`OK: ${bank.questions.length} questions, ${numericKeys.size + numericKeys2.size} numeric checks, choice calculations, balanced keys, grading, persistence, saves from older versions, filters and mock exams.`);

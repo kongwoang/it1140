@@ -56,6 +56,23 @@
     return blocks(value).map(part => part.type === "code" ? part.text : inlineParts(part.text).map(p => p.text).join("")).join("\n");
   }
 
+  function sections(value, titles) {
+    const parts = [];
+    let prose = [];
+    function flush() {
+      const text = prose.join("\n").trim();
+      if (text) parts.push({ title: false, text });
+      prose = [];
+    }
+    for (const line of value.split("\n")) {
+      if (!titles.includes(line.trim())) { prose.push(line); continue; }
+      flush();
+      parts.push({ title: true, text: line.trim() });
+    }
+    flush();
+    return parts;
+  }
+
   function appendInline(element, value) {
     for (const part of inlineParts(value)) {
       const node = document.createElement(part.type === "code" ? "code" : "span");
@@ -64,7 +81,8 @@
     }
   }
 
-  function render(element, value, { heading = false, code = false, inline = false } = {}) {
+  // `titles` lists the lines that stand alone as section headings, such as "Yêu cầu".
+  function render(element, value, { heading = false, code = false, inline = false, titles = [] } = {}) {
     element.replaceChildren();
     if (code) {
       const node = document.createElement("code");
@@ -85,10 +103,12 @@
         node.textContent = part.text;
         pre.append(node);
         element.append(pre);
-      } else if (part.text.trim()) {
-        const node = document.createElement(heading && first ? "h2" : "p");
-        appendInline(node, part.text.trim());
-        element.append(node);
+      } else {
+        for (const { title, text } of sections(part.text, titles)) {
+          const node = document.createElement(title ? "h3" : heading && first ? "h2" : "p");
+          appendInline(node, text);
+          element.append(node);
+        }
       }
       if (part.text.trim()) first = false;
     }

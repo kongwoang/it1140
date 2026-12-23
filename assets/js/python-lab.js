@@ -27,6 +27,11 @@
     chart: document.getElementById("pythonChart"),
     warnings: document.getElementById("pythonWarnings"),
     diagnostic: document.getElementById("pythonDiagnostic"),
+    picker: document.getElementById("exercisePicker"),
+    toggle: document.getElementById("exerciseToggle"),
+    previous: document.getElementById("previousExerciseBtn"),
+    next: document.getElementById("nextExerciseBtn"),
+    passed: document.getElementById("exercisePassed"),
   };
 
   let exercises = [];
@@ -296,6 +301,7 @@
       button.type = "button";
       button.className = "exercise-item";
       button.classList.toggle("is-active", exercise.id === currentId);
+      if (exercise.id === currentId) button.setAttribute("aria-current", "true");
       button.classList.toggle("is-complete", progress === "passed");
       button.disabled = Boolean(state.practice.session);
       const number = document.createElement("span");
@@ -308,16 +314,53 @@
       metadata.textContent = `${exercise.library} · ${exercise.level}${progress === "review" ? " · Cần ôn lại" : ""}`;
       description.append(title, metadata);
       button.append(number, description);
-      button.addEventListener("click", () => {
-        selectExercise(exercise.id);
-        // On narrow screens the list sits below the workspace.
-        if (els.title.getBoundingClientRect().top < 0) els.title.scrollIntoView({ block: "start" });
-      });
+      button.addEventListener("click", () => openExercise(exercise.id));
       els.list.append(button);
     });
     if (!shown) {const empty = document.createElement("p");empty.textContent = "Không có bài phù hợp.";els.list.append(empty);}
     const completed = exercises.filter(exercise => P.status(state.practice, exercise.id, state.completed[exercise.id], false) === "passed").length;
     els.count.textContent = `${completed}/${exercises.length} đã đạt`;
+  }
+
+  // Exercises without a written example show their first test, already available below the editor.
+  function renderTask(exercise) {
+    const test = exercise.tests?.[0], titles = ["Yêu cầu", "Dữ liệu vào", "Kết quả", "Ví dụ"];
+    let task = exercise.task;
+    if (test?.output && !withoutHelp() && !task.includes("\nVí dụ\n")) {
+      const sample = (label, text) => `\n${label}\n\`\`\`text\n${text.replace(/\n+$/, "")}\n\`\`\``;
+      task += `\n\nVí dụ${test.input ? sample("Nhập vào", test.input) : ""}${sample("In ra", test.output)}`;
+    }
+    IT1140Text.render(els.task, task, { titles });
+  }
+
+  function step(offset) {
+    const next = exercises[exercises.findIndex((exercise) => exercise.id === currentId) + offset];
+    if (next) openExercise(next.id);
+  }
+
+  // The learner chose an exercise: close the list on small screens and start reading at the title.
+  function openExercise(id) {
+    selectExercise(id);
+    togglePicker(false);
+    showActiveItem();
+    const { top, bottom } = els.title.getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) els.title.scrollIntoView({ block: "start" });
+    els.title.focus({ preventScroll: true });
+  }
+
+  function togglePicker(open) {
+    els.picker.classList.toggle("is-open", open);
+    els.toggle.setAttribute("aria-expanded", String(open));
+    els.toggle.textContent = open ? "Đóng danh sách" : "Chọn bài khác";
+    if (open) showActiveItem();
+  }
+
+  // Scroll only the list, never the page.
+  function showActiveItem() {
+    const item = els.list.querySelector(".is-active");
+    if (!item) return;
+    const list = els.list.getBoundingClientRect(), { top, bottom } = item.getBoundingClientRect();
+    if (top < list.top || bottom > list.bottom) els.list.scrollTop += top - list.top - (list.height - (bottom - top)) / 2;
   }
 
   // persist=false renders state that another tab has already saved.
@@ -334,7 +377,7 @@
     if (!exercise) return;
 
     els.title.textContent = exercise.title;
-    IT1140Text.render(els.task, exercise.task);
+    renderTask(exercise);
     const savedTest = session()?.testCase ?? state.testCase[id];
     selectedTestIndex = Number.isInteger(savedTest) && exercise.tests?.[savedTest] ? savedTest : 0;
     if (session()) selectedTestIndex = 0;
@@ -354,6 +397,7 @@
       : "";
     document.getElementById("pythonResults").hidden = exercise.browserRunnable !== false;
     document.getElementById("pythonTestPanel").hidden = true;
+    els.passed.hidden = true;
     els.tests.innerHTML = "";
     renderPlots([]);
     els.run.disabled = exercise.browserRunnable === false;
@@ -396,12 +440,23 @@
 
   function getWorker() {
     if (!worker) {
-      worker = new Worker("./assets/js/python-worker.js?v=8", { type: "module" });
+      worker = new Worker("./assets/js/python-worker.js", { type: "module" });
       const runningWorker = worker;
-      worker.addEventListener("message", event => {if (worker === runningWorker) handleWorkerMessage(event);});
-      worker.addEventListener("error", () => {if (worker !== runningWorker) return;cancelRun();finishWithError("Không khởi động được môi trường Python. Hãy kiểm tra mạng rồi bấm chạy lại.");});
+      worker.addEventListener("message", event => {
+        if (worker !== runningWorker) return;
+        // Python could not be prepared ahead of time; the next run starts afresh and reports any error.
+        if (event.data.type === "unavailable") {if (!busy) cancelRun();return;}
+        handleWorkerMessage(event);
+      });
+      worker.addEventListener("error", () => {if (worker !== runningWorker) return;const waiting = busy;cancelRun();if (waiting) finishWithError("Không khởi động được môi trường Python. Hãy kiểm tra mạng rồi bấm chạy lại.");});
     }
     return worker;
+  }
+
+  // Python takes a few seconds to start, so begin while the learner is still typing.
+  function prepareWorker() {
+    if (worker || studyStopped || currentExercise()?.browserRunnable === false || navigator.connection?.saveData) return;
+    getWorker();
   }
 
   function renderTests(results) {
@@ -423,7 +478,7 @@
       }
       if (!result.passed && !result.skipped) {
         const details = document.createElement("details"), summary = document.createElement("summary"), pre = document.createElement("pre");
-        summary.textContent = "stdin của ca này";pre.textContent = result.input || "(Không có dữ liệu stdin)";
+        summary.textContent = "Dữ liệu nhập của ca này";pre.textContent = result.input || "(Không nhập gì)";
         details.append(summary, pre);item.append(details);
         const use = document.createElement("button");use.type = "button";use.className = "text-btn";use.textContent = "Dùng dữ liệu ca này";
         use.addEventListener("click", () => selectSample(index));item.append(use);
@@ -503,17 +558,26 @@
         state.completed[currentId] = true;
         setStatus("Hoàn thành", "success");
         saveState();
-        renderList();
       } else if (allPassed) {
         setStatus("Mã đã chạy đạt — mã hiện tại đã thay đổi", "ready");
       } else {
         setStatus(message.error ? "Mã có lỗi" : "Chưa đạt tất cả kiểm tra", "error");
       }
+      els.passed.hidden = !allPassed || Boolean(session()) || currentExercise() === exercises.at(-1);
       renderList();
     }
 
     renderPlots(message.plots || (message.plot ? [message.plot] : []));
     renderPractice();
+    showResults();
+  }
+
+  // Results appear below the editor, often below the edge of the screen. Bring the start
+  // of them into view while keeping as much of the code as possible.
+  function showResults() {
+    const { top, height } = document.getElementById("pythonResults").getBoundingClientRect();
+    const hidden = top + Math.min(height, window.innerHeight * 0.4) - window.innerHeight;
+    if (hidden > 0) window.scrollBy(0, hidden + 12);
   }
 
   function finishWithError(message) {
@@ -524,6 +588,7 @@
     document.getElementById("pythonTestPanel").hidden = true;
     setStatus("Không thể chạy", "error");
     renderPractice();
+    showResults();
   }
 
   function startRun(mode) {
@@ -544,6 +609,7 @@
     els.tests.innerHTML = "";
     document.getElementById("pythonResults").hidden = false;
     document.getElementById("pythonTestPanel").hidden = mode !== "tests";
+    els.passed.hidden = true;
     renderPlots([]);
     els.output.textContent = "Đang chuẩn bị…";
     setStatus("Đang chạy", "running");
@@ -583,6 +649,9 @@
     document.getElementById("startTimedBtn").disabled = !exercise || !exercise.tests || exercise.browserRunnable === false || busy || studyStopped || els.editor.disabled;
     els.editor.readOnly = locked;els.input.readOnly = locked;
     document.getElementById("pythonSampleCase").disabled = locked || studyStopped;
+    const position = exercises.indexOf(exercise);
+    els.previous.disabled = Boolean(s) || position <= 0;
+    els.next.disabled = Boolean(s) || position < 0 || position === exercises.length - 1;
     els.hint.hidden = Boolean(s);if (s) els.hintBox.hidden = true;
     els.reset.disabled = Boolean(s) || studyStopped;
     for (const id of ["indentPythonBtn","outdentPythonBtn"]) document.getElementById(id).disabled = locked || studyStopped;
@@ -644,15 +713,30 @@
     state.practice.session.input = exercise.tests[0]?.input || "";
     saveState();currentId = "";selectExercise(state.currentId);
   });
-  document.getElementById("leaveTimedBtn").addEventListener("click", () => {
-    if (session()?.phase === "running" && !window.confirm("Kết thúc lượt có giờ mà không nộp bài? Mã của lượt này sẽ không được giữ. Bản nháp luyện tập vẫn còn.")) return;
+  document.getElementById("leaveTimedBtn").addEventListener("click", async () => {
+    if (session()?.phase === "running") {
+      const agreed = await IT1140App.confirm({
+        title: "Kết thúc mà không nộp bài?",
+        body: "Mã của lượt có giờ này sẽ không được giữ. Bản nháp luyện tập vẫn còn.",
+        confirm: "Kết thúc lượt này", danger: true,
+      });
+      // Time may have run out, and the work been submitted, while the question was open.
+      if (!agreed || session()?.phase !== "running") return;
+    }
     cancelRun();state.practice.session = null;saveState();
     // Restore the ordinary draft; never save the timed buffer over it.
     currentId = "";selectExercise(state.currentId);
   });
-  document.getElementById("editSubmittedBtn").addEventListener("click", () => {
+  document.getElementById("editSubmittedBtn").addEventListener("click", async () => {
     const s = session();if (!s || s.phase !== "review" || studyStopped) return;
-    if (state.code[currentId] && state.code[currentId] !== s.code && !window.confirm("Thay bản nháp luyện tập bằng mã của bài đã nộp? Hãy tải bản nháp .py trước nếu muốn giữ cả hai.")) return;
+    if (state.code[currentId] && state.code[currentId] !== s.code) {
+      const agreed = await IT1140App.confirm({
+        title: "Thay bản nháp luyện tập?",
+        body: "Bản nháp của bài này sẽ được thay bằng mã bạn vừa nộp. Muốn giữ cả hai thì tải mã .py về trước.",
+        confirm: "Thay bản nháp", danger: true,
+      });
+      if (!agreed || session() !== s) return;
+    }
     state.code[currentId] = s.code;state.input[currentId] = s.input;state.testCase[currentId] = s.testCase;
     state.practice.session = null;saveState();currentId = "";selectExercise(state.currentId);
   });
@@ -688,6 +772,7 @@
       const sections = document.getElementById("exerciseSection");
       for (const section of new Set(exercises.map(e => e.section).filter(Boolean))) sections.append(new Option(section, section));
       selectExercise(state.practice.session?.exerciseId || (exercises.some((item) => item.id === state.currentId) ? state.currentId : exercises[0]?.id));
+      showActiveItem();
     } catch (error) {
       els.output.textContent = error.message;
       document.getElementById("pythonResults").hidden = false;
@@ -700,6 +785,7 @@
     updateEditorChrome();
     saveCurrentCode();
     rememberEdit();
+    prepareWorker();
   });
   els.editor.addEventListener("scroll", syncEditorScroll);
   els.input.addEventListener("input", () => {saveCurrentCode();renderExpected();});
@@ -712,6 +798,10 @@
     els.input.value = test.input || "";renderSampleFiles(exercise, index);saveCurrentCode();renderExpected();
   }
   document.getElementById("pythonSampleCase").addEventListener("change", event => selectSample(Number(event.target.value)));
+  els.previous.addEventListener("click", () => step(-1));
+  els.next.addEventListener("click", () => step(1));
+  document.getElementById("continueExerciseBtn").addEventListener("click", () => step(1));
+  els.toggle.addEventListener("click", () => togglePicker(els.toggle.getAttribute("aria-expanded") !== "true"));
   document.getElementById("exerciseSearch").addEventListener("input", renderList);
   document.getElementById("exerciseSection").addEventListener("change", renderList);
   document.getElementById("exerciseState").addEventListener("change", renderList);
@@ -756,15 +846,23 @@
     els.editor.setSelectionRange(edit.start, edit.end);els.editor.focus();
     renderDiagnostic(null);updateEditorChrome();saveCurrentCode();
     rememberEdit();
+    prepareWorker();
   }
   for (const [id, remove] of [["indentPythonBtn", false], ["outdentPythonBtn", true]]) document.getElementById(id).addEventListener("click", () => applyEdit(IT1140PythonEditor.indent(els.editor.value, els.editor.selectionStart, els.editor.selectionEnd, remove)));
   els.run.addEventListener("click", () => startRun("tests"));
   els.runInput.addEventListener("click", () => startRun("single"));
-  els.reset.addEventListener("click", () => {
+  els.reset.addEventListener("click", async () => {
     if (session() || studyStopped || els.editor.disabled) return;
     const exercise = currentExercise();
     if (!exercise) return;
-    if (els.editor.value && !window.confirm("Xóa mã đang viết của bài này? Lịch sử nộp bài vẫn được giữ.")) return;
+    if (els.editor.value) {
+      const agreed = await IT1140App.confirm({
+        title: "Xóa mã đang viết?",
+        body: "Mã của bài này sẽ bị xóa. Lịch sử nộp bài vẫn được giữ.",
+        confirm: "Xóa mã", danger: true,
+      });
+      if (!agreed || currentExercise() !== exercise || session()) return;
+    }
     setEditorValue("");
     els.input.value = exercise.tests?.[0]?.input ?? "";
     delete state.code[exercise.id];

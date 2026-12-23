@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://it1140.hoangpc.io.vn/sitemap.xml

@@ -1,241 +1,562 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-view="home" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tin học đại cương – IT1140</title>
-    <meta name="description" content="Ôn tập và thực hành Tin học đại cương IT1140 trực tiếp trên trình duyệt." />
+    <meta name="description" content="Ôn Tin học đại cương IT1140 miễn phí: 2.096 câu trắc nghiệm theo 12 chương có giải thích, thi thử tính giờ và 208 bài Python chạy ngay trên trình duyệt." />
     <meta name="theme-color" content="#0f766e" />
     <link rel="canonical" href="https://it1140.hoangpc.io.vn/" />
-    <link rel="stylesheet" href="./assets/css/app.css?v=21" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://it1140.hoangpc.io.vn/" />
+    <meta property="og:title" content="Tin học đại cương – IT1140" />
+    <meta property="og:description" content="2.096 câu trắc nghiệm có giải thích, thi thử tính giờ và 208 bài Python chạy ngay trên trình duyệt. Miễn phí, không cần đăng nhập." />
+    <meta property="og:image" content="https://it1140.hoangpc.io.vn/assets/img/share.png" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/img/icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      // Before first paint: open the view in the address and use the saved theme.
+      (function () {
+        var page = document.documentElement;
+        var views = { "trac-nghiem": "quiz", "thi-thu": "exam", python: "python" };
+        page.dataset.view = views[location.hash.slice(1).split("/")[0]] || "home";
+        var theme = null;
+        try { theme = localStorage.getItem("it1140-theme"); } catch (error) {}
+        if (theme !== "dark" && theme !== "light") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        page.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+    <link rel="preload" id="bankData" href="./data/subjects/it1140.json" as="fetch" crossorigin="anonymous" />
   </head>
   <body>
-    <a class="skip-link" id="skipStudy" href="#questionText">Đến nội dung</a>
-    <div class="app-shell">
-      <header class="topbar">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">IT</span>
-          <div>
-            <p class="eyebrow" id="subjectCode">IT1140</p>
-            <h1 id="subjectTitle">Tin học đại cương</h1>
-          </div>
+    <a class="skip-link" id="skipLink" href="#homeView">Đến nội dung</a>
+
+    <header class="topbar">
+      <a class="brand" href="#trang-chu">
+        <img src="./assets/img/icon.svg" alt="" width="32" height="32" />
+        <span class="brand-text"><strong>Tin học đại cương</strong><small>IT1140</small></span>
+      </a>
+      <nav class="tabs" aria-label="Khu vực học tập">
+        <a href="#trang-chu" data-tab="home">Trang chủ</a>
+        <a href="#trac-nghiem" data-tab="quiz">Luyện câu hỏi</a>
+        <a href="#thi-thu" data-tab="exam">Thi thử<span class="tab-clock" id="examTabClock" hidden></span></a>
+        <a href="#python" data-tab="python">Python</a>
+      </nav>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Giao diện tối" title="Đổi giao diện sáng hoặc tối">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+      </button>
+    </header>
+
+    <div class="notice error" id="loadError" role="alert" hidden>
+      <span>Không tải được câu hỏi. Kiểm tra mạng rồi thử lại.</span>
+      <button type="button" class="btn" id="retryLoadBtn">Thử lại</button>
+    </div>
+    <p class="notice error" id="storageWarning" role="alert" hidden>Trình duyệt đang chặn lưu dữ liệu, nên tiến độ sẽ mất khi đóng trang. Thử tắt chế độ ẩn danh.</p>
+
+    <!-- Trang chủ -->
+    <main class="view home" id="homeView" data-panel="home" tabindex="-1">
+      <section class="intro">
+        <h1>Hôm nay bạn muốn học gì?</h1>
+        <p>2.096 câu trắc nghiệm có giải thích và 208 bài Python chạy ngay trên trình duyệt. Miễn phí, không cần đăng nhập, tiến độ tự lưu trên máy này.</p>
+      </section>
+
+      <section class="resume" id="resume" hidden>
+        <div>
+          <small>Bạn đang học dở</small>
+          <strong id="resumeText"></strong>
         </div>
+        <a class="btn primary" href="#trac-nghiem">Học tiếp</a>
+      </section>
 
-        <div class="top-actions">
-          <label class="field compact" id="subjectField" hidden>
-            <span data-i18n="subjectLabel">Nội dung</span>
-            <select id="subjectSelect"></select>
-          </label>
-
-          <div class="segmented" role="group" aria-label="Chế độ ôn tập" id="modeSwitch">
-            <button type="button" class="mode-btn is-active" data-mode="practice">Luyện</button>
-            <button type="button" class="mode-btn" data-mode="exam">Thi</button>
-            <button type="button" class="mode-btn" data-mode="review">Ôn</button>
-          </div>
-
-          <button type="button" class="ghost-btn" id="shuffleBtn" title="Trộn câu">Trộn</button>
-          <button type="button" class="ghost-btn danger" id="resetBtn" title="Xóa tiến độ hiện tại">Đặt lại</button>
-        </div>
-      </header>
-
-      <nav class="section-tabs" aria-label="Khu vực học tập">
-        <button type="button" class="section-tab is-active" data-view="quizView" aria-pressed="true">Ôn câu hỏi</button>
-        <button type="button" class="section-tab" data-view="pythonLabView" aria-pressed="false">Thực hành Python</button>
+      <nav class="starts" aria-label="Cách học">
+        <a class="start" href="#trac-nghiem">
+          <strong>Luyện câu hỏi</strong>
+          <span>Chọn đáp án, xem đúng sai và giải thích ngay.</span>
+          <small id="practiceNote">2.096 câu, 12 chương</small>
+        </a>
+        <a class="start" id="mistakesLink" href="#trac-nghiem/cau-sai">
+          <strong>Làm lại câu sai</strong>
+          <span>Câu từng làm sai nằm ở đây cho tới khi bạn làm đúng.</span>
+          <small id="mistakesNote">Chưa có câu nào</small>
+        </a>
+        <a class="start" href="#thi-thu">
+          <strong>Thi thử</strong>
+          <span>Đề ngẫu nhiên, có đồng hồ, nộp bài rồi mới biết điểm.</span>
+          <small id="examNote">Chưa thi lần nào</small>
+        </a>
+        <a class="start" href="#python">
+          <strong>Thực hành Python</strong>
+          <span>Viết mã ngay trên trang, máy chấm từng ca kiểm tra.</span>
+          <small id="pythonNote" data-total="208">208 bài</small>
+        </a>
       </nav>
 
-      <main class="layout" id="quizView" data-section-view>
-        <aside class="left-rail">
-          <section class="panel filters">
-            <label class="field">
-              <span data-i18n="searchLabel">Tìm</span>
-              <input id="searchInput" type="search" autocomplete="off" maxlength="150" placeholder="Nhập từ khóa câu hỏi..." />
-            </label>
+      <section class="steps" id="firstSteps">
+        <h2>Lần đầu vào đây?</h2>
+        <ol>
+          <li><strong>Chọn một chương bên dưới</strong> và làm lần lượt. Sai thì đọc giải thích rồi đi tiếp.</li>
+          <li><strong>Cuối buổi, mở Làm lại câu sai</strong> và làm tới khi danh sách trống.</li>
+          <li><strong>Gần ngày thi, làm Thi thử</strong> để quen áp lực thời gian và biết chương nào còn yếu.</li>
+        </ol>
+      </section>
 
-            <label class="field">
-              <span data-i18n="chapterLabel">Chương</span>
-              <select id="chapterFilter"></select>
-            </label>
+      <section aria-labelledby="chapterHeading">
+        <h2 id="chapterHeading">Luyện theo chương</h2>
+        <ol class="chapter-list" id="chapterList">
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-1" data-chapter="chuong-1">
+                <span class="chapter-no">1</span>
+                <span class="chapter-name">Thông tin và dữ liệu</span>
+                <span class="chapter-count">208 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-2" data-chapter="chuong-2">
+                <span class="chapter-no">2</span>
+                <span class="chapter-name">Hệ thống máy tính</span>
+                <span class="chapter-count">208 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-3" data-chapter="chuong-3">
+                <span class="chapter-no">3</span>
+                <span class="chapter-name">Internet và An toàn thông tin</span>
+                <span class="chapter-count">248 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-4" data-chapter="chuong-4">
+                <span class="chapter-no">4</span>
+                <span class="chapter-name">Thuật toán</span>
+                <span class="chapter-count">218 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-5" data-chapter="chuong-5">
+                <span class="chapter-no">5</span>
+                <span class="chapter-name">Giới thiệu Python</span>
+                <span class="chapter-count">118 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-6" data-chapter="chuong-6">
+                <span class="chapter-no">6</span>
+                <span class="chapter-name">Luồng điều khiển</span>
+                <span class="chapter-count">158 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-7" data-chapter="chuong-7">
+                <span class="chapter-no">7</span>
+                <span class="chapter-name">Hàm</span>
+                <span class="chapter-count">158 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-8" data-chapter="chuong-8">
+                <span class="chapter-no">8</span>
+                <span class="chapter-name">Xử lý chuỗi</span>
+                <span class="chapter-count">158 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-9" data-chapter="chuong-9">
+                <span class="chapter-no">9</span>
+                <span class="chapter-name">List và tuple</span>
+                <span class="chapter-count">158 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-10" data-chapter="chuong-10">
+                <span class="chapter-no">10</span>
+                <span class="chapter-name">Mô-đun, thư viện và tệp</span>
+                <span class="chapter-count">208 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-11" data-chapter="chuong-11">
+                <span class="chapter-no">11</span>
+                <span class="chapter-name">Lập trình đồ họa</span>
+                <span class="chapter-count">128 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="chapter-row" href="#trac-nghiem/chuong-12" data-chapter="chuong-12">
+                <span class="chapter-no">12</span>
+                <span class="chapter-name">Các công nghệ số hiện đại</span>
+                <span class="chapter-count">128 câu</span>
+                <span class="meter" aria-hidden="true"></span>
+              </a>
+            </li>
+        </ol>
+      </section>
 
-            <label class="checkline">
-              <input id="bookmarkOnly" type="checkbox" />
-              <span data-i18n="pinnedOnly">Đã ghim</span>
-            </label>
-          </section>
+      <section class="help" aria-labelledby="helpHeading">
+        <h2 id="helpHeading">Câu hỏi thường gặp</h2>
+        <details>
+          <summary>Tiến độ được lưu ở đâu? Đổi sang máy khác thì sao?</summary>
+          <p>Tiến độ nằm trong trình duyệt của máy này, không gửi đi đâu. Xóa dữ liệu trình duyệt là mất. Để chuyển sang máy khác hoặc giữ một bản dự phòng, tải tệp tiến độ về rồi nhập lại ở máy kia.</p>
+          <div class="button-row">
+            <button type="button" class="btn" id="exportBtn">Tải tệp tiến độ</button>
+            <button type="button" class="btn" id="importBtn">Nhập tiến độ</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden />
+          </div>
+        </details>
+        <details>
+          <summary>Mất mạng có học được không?</summary>
+          <p>Có. Sau lần mở đầu tiên, phần câu hỏi và thi thử dùng được khi không có mạng. Phần Python cần mạng ở lần chạy đầu để tải bộ chạy mã, các lần sau dùng lại bản đã tải.</p>
+        </details>
+        <details>
+          <summary>Có phím tắt không?</summary>
+          <p>Khi làm câu hỏi: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn, <kbd>Enter</kbd> để kiểm tra rồi sang câu tiếp, <kbd>←</kbd> <kbd>→</kbd> để đổi câu. Khi viết Python: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> để chạy và chấm.</p>
+        </details>
+      </section>
+    </main>
 
-          <section class="panel stats">
-            <div class="stat-row">
-              <span data-i18n="progressLabel">Tiến độ</span>
-              <strong id="progressText">0/0</strong>
-            </div>
-            <div class="meter" aria-hidden="true"><span id="progressBar"></span></div>
-            <div class="score-grid">
-              <div>
-                <span data-i18n="correctLabel">Đúng</span>
-                <strong id="correctText">0</strong>
-              </div>
-              <div>
-                <span data-i18n="wrongLabel">Sai</span>
-                <strong id="wrongText">0</strong>
-              </div>
-              <div>
-                <span data-i18n="accuracyLabel">Tỉ lệ</span>
-                <strong id="accuracyText">0%</strong>
-              </div>
-            </div>
-          </section>
-        </aside>
+    <!-- Luyện câu hỏi -->
+    <main class="view study" id="quizView" data-panel="quiz" tabindex="-1">
+      <h1 class="sr-only">Luyện câu hỏi</h1>
+      <section class="toolbar" id="toolbar" aria-label="Chọn câu hỏi">
+        <div class="mode-row">
+          <div class="segmented" role="group" aria-label="Cách học">
+            <button type="button" data-mode="practice" aria-pressed="true">Luyện tập</button>
+            <button type="button" data-mode="review" aria-pressed="false">Xem đáp án</button>
+          </div>
+          <p id="modeHelp">Chọn đáp án rồi bấm Kiểm tra để xem giải thích ngay.</p>
+        </div>
+        <div class="filters">
+          <label class="field chapter-field"><span>Chương</span><select id="chapterFilter" aria-label="Chương"></select></label>
+          <button type="button" class="btn filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="toolbar">Tùy chọn</button>
+          <div class="more-filters">
+            <label class="field"><span>Độ khó</span><select id="difficultyFilter"></select></label>
+            <label class="field"><span>Trạng thái</span><select id="statusFilter"></select></label>
+            <label class="field search-field"><span>Tìm trong câu hỏi</span><input id="searchInput" type="search" autocomplete="off" maxlength="150" placeholder="Ví dụ: số bù hai" /></label>
+            <label class="check"><input id="shuffleToggle" type="checkbox" /><span>Trộn thứ tự</span></label>
+          </div>
+        </div>
+      </section>
 
-        <section class="quiz-stage" aria-live="polite">
-          <div class="question-toolbar">
+      <div class="study-layout">
+        <section class="stage" id="quizStage" aria-label="Câu hỏi">
+          <div class="stage-head">
             <div>
-              <p class="eyebrow" id="questionCount">Câu 0/0</p>
+              <p class="question-count" id="questionCount" aria-live="polite">Đang tải…</p>
               <div class="tag-row" id="tagRow"></div>
             </div>
-            <button type="button" class="pin-btn" id="bookmarkBtn" title="Ghim câu hỏi" aria-label="Ghim câu hỏi">☆</button>
+            <button type="button" class="btn pin-btn" id="bookmarkBtn" aria-pressed="false">☆ Ghim</button>
           </div>
-
-          <article class="question-panel">
-            <p id="quizStorageWarning" role="alert" hidden>Không lưu được tiến độ trên trình duyệt. Đừng đóng hoặc tải lại trang khi đang làm bài.</p>
-            <div id="questionText" class="question-text" tabindex="-1"><h2>Đang tải ngân hàng câu hỏi…</h2></div>
-            <div class="choice-list" id="choiceList"></div>
-            <div class="feedback" id="feedbackBox" hidden></div>
+          <article class="card question-card">
+            <div id="questionText" class="question-text" tabindex="-1"><h2>Đang tải câu hỏi…</h2></div>
+            <button type="button" class="btn" id="clearFiltersBtn" hidden>Bỏ hết bộ lọc</button>
+            <div class="choice-list" id="choiceList" aria-labelledby="questionText"></div>
+            <div class="feedback" id="feedbackBox" role="status" tabindex="-1" hidden></div>
+            <button type="button" class="text-btn" id="retryBtn" hidden>Làm lại câu này</button>
           </article>
-
-          <div class="nav-row">
-            <button type="button" class="secondary-btn" id="prevBtn">Trước</button>
-            <button type="button" class="primary-btn" id="submitBtn">Kiểm tra</button>
-            <button type="button" class="secondary-btn" id="nextBtn">Tiếp</button>
+          <div class="action-bar" id="quizActions">
+            <button type="button" class="btn" id="prevBtn">Trước</button>
+            <button type="button" class="btn primary" id="submitBtn" disabled>Kiểm tra</button>
+            <button type="button" class="btn" id="skipBtn">Bỏ qua</button>
           </div>
+          <p class="key-hint">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> chọn, <kbd>Enter</kbd> kiểm tra và sang câu, <kbd>←</kbd> <kbd>→</kbd> đổi câu</p>
         </section>
 
-        <aside class="right-rail">
-          <section class="panel">
-            <div class="rail-heading">
-              <span data-i18n="questionsLabel">Câu hỏi</span>
-              <strong id="filteredCount">0</strong>
+        <aside class="rail" aria-label="Tiến độ">
+          <section class="card">
+            <div class="rail-head"><h2>Đã làm</h2><strong id="progressText">0/0</strong></div>
+            <div class="meter" id="progressBar" aria-hidden="true"></div>
+            <dl class="score">
+              <div><dt>Đúng</dt><dd id="correctText">0</dd></div>
+              <div><dt>Cần ôn lại</dt><dd id="wrongText">0</dd></div>
+              <div><dt>Tỉ lệ đúng</dt><dd id="accuracyText">–</dd></div>
+            </dl>
+          </section>
+          <section class="card">
+            <div class="rail-head">
+              <h2>Danh sách câu</h2>
+              <div class="pager" id="mapPager" hidden>
+                <button type="button" class="icon-btn" id="mapPrev" aria-label="Nhóm câu trước">‹</button>
+                <span id="mapRange"></span>
+                <button type="button" class="icon-btn" id="mapNext" aria-label="Nhóm câu sau">›</button>
+              </div>
             </div>
             <div class="question-map" id="questionMap"></div>
+            <ul class="legend"><li class="is-right">Đúng</li><li class="is-wrong">Cần ôn lại</li><li class="is-new">Chưa làm</li></ul>
           </section>
-
+          <button type="button" class="text-btn danger" id="resetBtn">Xóa tiến độ…</button>
         </aside>
-      </main>
+      </div>
+    </main>
 
-
-      <main class="lab-layout" id="pythonLabView" data-section-view hidden>
-        <aside class="lab-sidebar panel">
-          <div class="rail-heading">
-            <span>Bài thực hành</span>
-            <strong id="exerciseProgress">0/0 hoàn thành</strong>
+    <!-- Thi thử -->
+    <main class="view exam" id="examView" data-panel="exam" data-stage="setup" tabindex="-1">
+      <section class="exam-setup" data-exam="setup">
+        <h1>Thi thử</h1>
+        <p class="lead">Câu hỏi được chọn ngẫu nhiên, chia theo số câu của từng chương. Nộp bài rồi mới hiện điểm và đáp án. Đóng trang vẫn giữ bài làm, nhưng đồng hồ vẫn chạy.</p>
+        <form class="card exam-form" id="examForm">
+          <label class="field"><span>Phạm vi</span><select id="examChapter" name="chapter"></select></label>
+          <fieldset class="options">
+            <legend>Số câu</legend>
+            <label><input type="radio" name="count" value="20" /><span>20</span></label>
+            <label><input type="radio" name="count" value="40" checked /><span>40</span></label>
+            <label><input type="radio" name="count" value="60" /><span>60</span></label>
+            <label><input type="radio" name="count" value="100" /><span>100</span></label>
+          </fieldset>
+          <fieldset class="options">
+            <legend>Thời gian</legend>
+            <label><input type="radio" name="minutes" value="0" /><span>Không giới hạn</span></label>
+            <label><input type="radio" name="minutes" value="30" /><span>30 phút</span></label>
+            <label><input type="radio" name="minutes" value="60" checked /><span>60 phút</span></label>
+            <label><input type="radio" name="minutes" value="90" /><span>90 phút</span></label>
+          </fieldset>
+          <button type="submit" class="btn primary">Bắt đầu làm bài</button>
+        </form>
+        <section id="examHistory" hidden>
+          <h2>Các lần thi trước</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Các lần thi trước">
+            <table>
+              <thead><tr><th>Lúc</th><th>Phạm vi</th><th>Đúng</th><th>Thời gian</th><th>Điểm</th></tr></thead>
+              <tbody id="examHistoryRows"></tbody>
+            </table>
           </div>
+        </section>
+      </section>
+
+      <section class="exam-running" data-exam="running">
+        <h1 class="sr-only">Đang thi thử</h1>
+        <div class="exam-bar">
+          <output class="exam-clock" id="examClock"></output>
+          <span id="examAnswered"></span>
+          <button type="button" class="btn primary" id="examSubmit">Nộp bài</button>
+        </div>
+        <div class="study-layout">
+          <section class="stage" id="examStage" aria-label="Câu hỏi">
+            <div class="stage-head">
+              <div>
+                <p class="question-count" id="examCount" aria-live="polite"></p>
+                <div class="tag-row" id="examTags"></div>
+              </div>
+              <button type="button" class="btn pin-btn" id="examFlag" aria-pressed="false">⚐ Xem lại sau</button>
+            </div>
+            <article class="card question-card">
+              <div id="examQuestion" class="question-text" tabindex="-1"></div>
+              <div class="choice-list" id="examChoices" aria-labelledby="examQuestion"></div>
+              <div class="feedback" id="examFeedback" hidden></div>
+            </article>
+            <div class="action-bar">
+              <button type="button" class="btn" id="examPrev">Trước</button>
+              <button type="button" class="btn primary" id="examNext">Câu tiếp theo</button>
+            </div>
+          </section>
+          <aside class="rail" aria-label="Các câu trong đề">
+            <section class="card">
+              <div class="rail-head"><h2>Các câu trong đề</h2></div>
+              <div class="question-map" id="examMap"></div>
+              <ul class="legend"><li class="is-answered">Đã trả lời</li><li class="is-pinned">Xem lại sau</li></ul>
+            </section>
+            <button type="button" class="text-btn danger" id="examQuit">Bỏ đề này…</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="exam-result" data-exam="result">
+        <h1>Kết quả thi thử</h1>
+        <div class="card result-card">
+          <p class="score-line"><strong id="resultScore"></strong><span>/10 điểm</span></p>
+          <p id="resultSummary"></p>
+          <div class="button-row">
+            <a class="btn primary" id="resultMistakes" href="#trac-nghiem/cau-sai">Làm lại câu sai</a>
+            <button type="button" class="btn" id="examAgain">Thi đề khác</button>
+          </div>
+        </div>
+        <section>
+          <h2>Theo chương, yếu nhất trước</h2>
+          <ul class="result-chapters" id="resultChapters"></ul>
+        </section>
+        <section>
+          <div class="review-head">
+            <h2>Xem lại bài</h2>
+            <fieldset class="options">
+              <legend class="sr-only">Câu cần xem</legend>
+              <label><input type="radio" name="review" id="reviewMissed" checked /><span>Sai và bỏ trống</span></label>
+              <label><input type="radio" name="review" id="reviewAll" /><span>Tất cả</span></label>
+            </fieldset>
+          </div>
+          <p id="reviewEmpty" hidden>Bạn đúng hết, không có câu nào cần xem lại.</p>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Thực hành Python -->
+    <main class="view lab" id="pythonView" data-panel="python" tabindex="-1">
+      <h1 class="sr-only">Thực hành Python</h1>
+      <p class="notice error" id="labError" role="alert" hidden>Không tải được phần Python. Kiểm tra mạng rồi tải lại trang.</p>
+      <aside class="card lab-sidebar" aria-label="Danh sách bài">
+        <div class="rail-head">
+          <h2>Bài thực hành</h2>
+          <strong id="exerciseProgress">0/208 đã đạt</strong>
+        </div>
+        <button type="button" class="btn exercise-toggle" id="exerciseToggle" aria-expanded="false" aria-controls="exercisePicker">Chọn bài khác</button>
+        <div class="exercise-picker" id="exercisePicker">
           <label class="sr-only" for="exerciseSearch">Tìm bài Python</label>
           <input type="search" id="exerciseSearch" placeholder="Tìm tên bài hoặc thư viện" maxlength="100" />
           <label class="sr-only" for="exerciseSection">Phần thực hành</label>
-          <select id="exerciseSection" aria-label="Phần thực hành"><option value="">Tất cả phần</option></select>
+          <select id="exerciseSection"><option value="">Tất cả phần</option></select>
           <label class="sr-only" for="exerciseState">Tiến độ bài tập</label>
           <select id="exerciseState"><option value="">Mọi trạng thái</option><option value="new">Chưa làm</option><option value="draft">Đang viết</option><option value="review">Cần ôn lại</option><option value="passed">Đã đạt</option></select>
           <div class="exercise-list" id="exerciseList"></div>
-        </aside>
+        </div>
+      </aside>
 
-        <section class="lab-workspace">
-          <header class="lab-heading">
-            <div>
-              <div class="tag-row">
-                <span class="tag source" id="exerciseLibrary">Python</span>
-                <span class="tag" id="exerciseLevel">Cơ bản</span>
-              </div>
-              <h2 id="exerciseTitle">Đang tải bài tập…</h2>
+      <section class="lab-workspace">
+        <header class="lab-heading">
+          <div>
+            <div class="tag-row">
+              <span class="tag" id="exerciseLibrary">Python</span>
+              <span class="tag" id="exerciseLevel">Cơ bản</span>
             </div>
+            <h2 id="exerciseTitle" tabindex="-1">Đang tải bài tập…</h2>
+          </div>
+          <div class="lab-heading-end">
             <span class="python-status" id="pythonStatus" data-status="ready" role="status" hidden></span>
-          </header>
+            <button type="button" class="btn" id="previousExerciseBtn" disabled>Bài trước</button>
+            <button type="button" class="btn" id="nextExerciseBtn" disabled>Bài sau</button>
+          </div>
+        </header>
 
-          <section class="panel practice-bar" aria-label="Luyện có giờ">
-            <div id="timedSetup" class="practice-controls">
-              <label for="timedMinutes">Luyện có giờ</label>
-              <select id="timedMinutes"><option value="15">15 phút</option><option value="30" selected>30 phút</option><option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option></select>
-              <button type="button" class="secondary-btn" id="startTimedBtn" title="Bắt đầu lượt mới với mã trống; giữ riêng bản nháp luyện tập." disabled>Bắt đầu</button>
-            </div>
-            <div id="timedActive" class="practice-controls" hidden>
-              <strong id="timedLabel">Lượt có giờ · Không gợi ý</strong>
-              <output id="timedClock" aria-label="Thời gian còn lại">30:00</output>
-              <button type="button" class="secondary-btn" id="editSubmittedBtn" hidden>Sửa bài đã nộp</button>
-              <button type="button" class="secondary-btn" id="leaveTimedBtn">Về luyện tập</button>
-            </div>
-            <div id="timedNotice" role="status" hidden></div>
-            <p id="pythonStorageWarning" role="alert" hidden>Trình duyệt không lưu được bản nháp. Hãy tải mã .py trước khi đóng hoặc tải lại trang.</p>
-          </section>
-
-          <section class="panel task-card">
-            <div id="exerciseTask">Đang tải nội dung…</div>
-            <button type="button" class="text-btn" id="toggleHintBtn">Xem gợi ý</button>
-            <div class="hint-box" id="exerciseHint" hidden></div>
-            <details id="exerciseFiles" hidden>
-              <summary>Tệp dữ liệu mẫu</summary>
-              <div id="exerciseFileContents"></div>
-            </details>
-          </section>
-
-          <section class="editor-panel">
-            <div class="ide-toolbar">
-              <div class="ide-toolbar-actions">
-                <button type="button" class="ide-tool-btn" id="outdentPythonBtn" title="Shift + Tab">← Lề</button>
-                <button type="button" class="ide-tool-btn" id="indentPythonBtn" title="Tab · 4 dấu cách">Lề →</button>
-                <button type="button" class="ide-tool-btn" id="copyPythonBtn">Chép</button>
-                <button type="button" class="ide-tool-btn" id="downloadPythonBtn">Tải .py</button>
-              </div>
-            </div>
-            <div class="code-editor-frame">
-              <div class="line-number-gutter" id="pythonLineNumbers" aria-hidden="true"></div>
-              <div class="code-editor-viewport">
-                <pre id="pythonHighlight" class="code-highlight" aria-hidden="true"></pre>
-                <label class="sr-only" for="pythonEditor">Mã nguồn Python</label>
-                <textarea id="pythonEditor" class="code-editor" aria-description="Tab thụt lề 4 dấu cách, Shift+Tab lùi lề. Nhấn Escape để rời trình soạn thảo bằng bàn phím." maxlength="200000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-              </div>
-            </div>
-            <ul id="pythonWarnings" class="python-warnings" aria-live="polite" hidden></ul>
-            <div class="editor-actions">
-              <button type="button" class="secondary-btn" id="resetPythonBtn">Xóa mã đang viết</button>
-              <button type="button" class="secondary-btn" id="stopPythonBtn" hidden>Dừng chạy</button>
-              <button type="button" class="secondary-btn" id="runPythonInputBtn">Chạy input này</button>
-              <button type="button" class="primary-btn" id="runPythonBtn">Chạy và kiểm tra</button>
-            </div>
-          </section>
-
-          <section class="panel stdin-panel">
-            <label class="sr-only" for="pythonSampleCase">Ca dữ liệu mẫu</label>
-            <select id="pythonSampleCase" aria-label="Ca dữ liệu mẫu"></select>
-            <label class="sr-only" for="pythonInput">Dữ liệu stdin</label>
-            <textarea id="pythonInput" class="stdin-editor" aria-label="stdin" maxlength="200000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-            <details id="pythonExpected" hidden><summary>Output của ca mẫu</summary><pre id="pythonExpectedOutput" class="question-code"></pre></details>
-          </section>
-
-          <div class="result-grid" id="pythonResults" hidden>
-            <section class="panel result-panel">
-              <div class="rail-heading"><span>Kết quả</span></div>
-              <section id="pythonDiagnostic" class="python-diagnostic" aria-live="polite" hidden></section>
-              <pre id="pythonOutput" aria-live="polite"></pre>
-              <img id="pythonChart" class="python-chart" alt="Biểu đồ do mã Python tạo" hidden />
+        <div class="lab-columns">
+          <div class="lab-problem">
+            <section class="card task-card" aria-label="Đề bài">
+              <div id="exerciseTask">Đang tải nội dung…</div>
+              <button type="button" class="text-btn" id="toggleHintBtn">Xem gợi ý</button>
+              <div class="hint-box" id="exerciseHint" hidden></div>
+              <details id="exerciseFiles" hidden>
+                <summary>Tệp dữ liệu mẫu</summary>
+                <div id="exerciseFileContents"></div>
+              </details>
             </section>
-            <section class="panel result-panel" id="pythonTestPanel" hidden>
-              <div class="rail-heading"><span>Kiểm tra</span></div>
-              <ul class="test-results" id="pythonTests"></ul>
+
+            <section class="card practice-bar" aria-label="Luyện có giờ">
+              <div id="timedSetup" class="practice-controls">
+                <label for="timedMinutes">Làm có tính giờ</label>
+                <select id="timedMinutes"><option value="15">15 phút</option><option value="30" selected>30 phút</option><option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option></select>
+                <button type="button" class="btn" id="startTimedBtn" title="Bắt đầu lượt mới với mã trống; giữ riêng bản nháp luyện tập." disabled>Bắt đầu</button>
+              </div>
+              <div id="timedActive" class="practice-controls" hidden>
+                <strong id="timedLabel">Lượt có giờ · Không gợi ý</strong>
+                <output id="timedClock" aria-label="Thời gian còn lại">30:00</output>
+                <button type="button" class="btn" id="editSubmittedBtn" hidden>Sửa bài đã nộp</button>
+                <button type="button" class="btn" id="leaveTimedBtn">Về luyện tập</button>
+              </div>
+              <div id="timedNotice" role="status" hidden></div>
+              <p id="pythonStorageWarning" role="alert" hidden>Trình duyệt không lưu được bản nháp. Hãy tải mã .py trước khi đóng hoặc tải lại trang.</p>
             </section>
           </div>
-          <details class="panel practice-history" id="pythonHistory" hidden>
-            <summary id="pythonHistoryTitle">Lịch sử nộp bài</summary>
-            <ol id="pythonAttempts"></ol>
-          </details>
-        </section>
 
-      </main>
-      <footer class="site-footer">
-        Cảm ơn Tran Minh Anh, tester đầu tiên của trang, đã giúp mình hoàn thiện website này &lt;3
-      </footer>
-    </div>
-    <script src="./assets/js/question-content.js?v=2" defer></script>
-    <script src="./assets/js/quiz-app.js?v=11" defer></script>
-    <script src="./assets/js/python-errors.js?v=2" defer></script>
-    <script src="./assets/js/python-editor.js?v=1" defer></script>
-    <script src="./assets/js/python-practice.js?v=1" defer></script>
-    <script src="./assets/js/python-lab.js?v=15" defer></script>
+          <div class="lab-code">
+            <section class="editor-panel" aria-label="Viết mã">
+              <div class="ide-toolbar">
+                <span class="ide-title">main.py</span>
+                <div class="ide-toolbar-actions">
+                  <button type="button" class="ide-tool-btn" id="outdentPythonBtn" title="Shift + Tab">← Lề</button>
+                  <button type="button" class="ide-tool-btn" id="indentPythonBtn" title="Tab · 4 dấu cách">Lề →</button>
+                  <button type="button" class="ide-tool-btn" id="copyPythonBtn">Chép</button>
+                  <button type="button" class="ide-tool-btn" id="downloadPythonBtn">Tải .py</button>
+                  <button type="button" class="ide-tool-btn" id="resetPythonBtn">Xóa mã</button>
+                </div>
+              </div>
+              <div class="code-editor-frame">
+                <div class="line-number-gutter" id="pythonLineNumbers" aria-hidden="true"></div>
+                <div class="code-editor-viewport">
+                  <pre id="pythonHighlight" class="code-highlight" aria-hidden="true"></pre>
+                  <label class="sr-only" for="pythonEditor">Mã nguồn Python</label>
+                  <textarea id="pythonEditor" class="code-editor" placeholder="# Viết chương trình ở đây, dùng input() để đọc dữ liệu" aria-description="Tab thụt lề 4 dấu cách, Shift+Tab lùi lề. Nhấn Escape để rời trình soạn thảo bằng bàn phím." maxlength="200000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                </div>
+              </div>
+              <ul id="pythonWarnings" class="python-warnings" aria-live="polite" hidden></ul>
+              <div class="editor-actions">
+                <span class="editor-shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> để kiểm tra</span>
+                <button type="button" class="btn" id="stopPythonBtn" hidden>Dừng chạy</button>
+                <button type="button" class="btn" id="runPythonInputBtn" title="Chạy với dữ liệu nhập bên dưới, không chấm">Chạy thử</button>
+                <button type="button" class="btn primary" id="runPythonBtn" title="Ctrl + Enter">Chạy và kiểm tra</button>
+              </div>
+            </section>
+
+            <div class="result-grid" id="pythonResults" hidden>
+              <div class="card pass-note" id="exercisePassed" hidden>
+                <strong>Đạt tất cả ca kiểm tra</strong>
+                <button type="button" class="btn primary" id="continueExerciseBtn">Làm bài tiếp theo</button>
+              </div>
+              <section class="card result-panel">
+                <h3>Kết quả</h3>
+                <section id="pythonDiagnostic" class="python-diagnostic" aria-live="polite" hidden></section>
+                <pre id="pythonOutput" aria-live="polite"></pre>
+                <img id="pythonChart" class="python-chart" alt="Biểu đồ do mã Python tạo" hidden />
+              </section>
+              <section class="card result-panel" id="pythonTestPanel" hidden>
+                <h3>Từng ca kiểm tra</h3>
+                <ul class="test-results" id="pythonTests"></ul>
+              </section>
+            </div>
+
+            <section class="card stdin-panel" aria-label="Dữ liệu nhập">
+              <div class="stdin-head">
+                <label for="pythonInput">Dữ liệu nhập khi chạy thử</label>
+                <label class="sr-only" for="pythonSampleCase">Ca dữ liệu mẫu</label>
+                <select id="pythonSampleCase"></select>
+              </div>
+              <textarea id="pythonInput" class="stdin-editor" maxlength="200000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+              <details id="pythonExpected" hidden><summary>Kết quả đúng của ca này</summary><pre id="pythonExpectedOutput" class="question-code"></pre></details>
+            </section>
+
+            <details class="card practice-history" id="pythonHistory" hidden>
+              <summary id="pythonHistoryTitle">Lịch sử nộp bài</summary>
+              <ol id="pythonAttempts"></ol>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Cảm ơn Tran Minh Anh, tester đầu tiên của trang, đã giúp mình hoàn thiện website này &lt;3
+    </footer>
+
+    <dialog class="dialog" id="appDialog" aria-labelledby="dialogTitle">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogBody"></p>
+      <div class="button-row" id="dialogActions"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <!-- Loaded when the Python view is first opened, in this order. -->
+    <template id="labScripts">
+      <script src="./assets/js/python-errors.js"></script>
+      <script src="./assets/js/python-editor.js"></script>
+      <script src="./assets/js/python-practice.js"></script>
+      <script src="./assets/js/python-lab.js"></script>
+    </template>
+    <script src="./assets/js/question-content.js" defer></script>
+    <script src="./assets/js/quiz-core.js" defer></script>
+    <script src="./assets/js/question-view.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+    <script src="./assets/js/home.js" defer></script>
+    <script src="./assets/js/quiz-app.js" defer></script>
+    <script src="./assets/js/exam-app.js" defer></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.6/full/pyodide.mjs";
-import "./python-errors.js?v=3";
+import "./python-errors.js";
 
 const PYODIDE_VERSION = "314.0.6";
 const PYODIDE_BASE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
@@ -185,9 +185,12 @@ _lab_plots_json = json.dumps(_lab_plots)
 }
 
 // A failed runtime download can leave loadPyodide() pending forever; report it at once.
+// The page may start this worker before the first run, so also remember an early failure.
 let loadingRunId = 0;
+let loadFailure = "";
 self.addEventListener("unhandledrejection", (event) => {
-  if (loadingRunId) self.postMessage({ type: "fatal", runId: loadingRunId, error: `Failed to load Python: ${event.reason?.message || event.reason}` });
+  loadFailure = `Failed to load Python: ${event.reason?.message || event.reason}`;
+  self.postMessage(loadingRunId ? { type: "fatal", runId: loadingRunId, error: loadFailure } : { type: "unavailable" });
 });
 
 self.addEventListener("message", async (event) => {
@@ -195,6 +198,7 @@ self.addEventListener("message", async (event) => {
 
   const { runId, code, tests = [], mode = "tests", input = "", files = {} } = event.data;
   try {
+    if (loadFailure) throw new Error(loadFailure);
     self.postMessage({ type: "status", runId, status: "loading" });
     loadingRunId = runId;
     const pyodide = await getPyodide();

@@ -37,10 +37,15 @@ jobs:
           python scripts/test-python-quiz.py
           python scripts/test-question-calculations.py
           node scripts/test-python-lab.mjs
+          node --test scripts/test-python-ide.mjs scripts/test-python-practice.mjs
       - name: Cấu hình GitHub Pages
         uses: actions/configure-pages@v6
       - name: Chuẩn bị website tĩnh
         run: node scripts/build-static-site.mjs
+      - name: Dùng thử website đã dựng bằng Chrome
+        run: |
+          npm install --no-save playwright-core@1.63.0
+          node scripts/test-site.mjs
       - name: Đóng gói website tĩnh
         uses: actions/upload-pages-artifact@v5
         with:

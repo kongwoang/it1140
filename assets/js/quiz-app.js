@@ -1,765 +1,359 @@
-async function loadQuizData() {
-  const manifestResponse = await fetch("./data/manifest.json");
-  if (!manifestResponse.ok) throw new Error("Không thể tải danh mục câu hỏi.");
+// Practice view: one question at a time, checked straight away.
+(function (root) {
+  "use strict";
+  const App = root.IT1140App;
+  const Q = root.IT1140Quiz;
+  const V = root.IT1140QuestionView;
+  const $ = (id) => document.getElementById(id);
+  const MAP_PAGE = 60;
+  const MODE_HELP = {
+    practice: "Chọn đáp án rồi bấm Kiểm tra để xem giải thích ngay.",
+    review: "Đáp án và giải thích hiện sẵn. Dùng để đọc nhanh trước khi thi.",
+  };
+  const STATUS_LABELS = { all: "Tất cả", new: "Chưa làm", wrong: "Cần ôn lại", pinned: "Đã ghim" };
 
-  const manifest = await manifestResponse.json();
-  const subjects = await Promise.all(
-    manifest.subjects.map(async (entry) => {
-      const response = await fetch(entry.file);
-      if (!response.ok) throw new Error(`Không thể tải dữ liệu ${entry.id}.`);
-      return response.json();
-    }),
-  );
+  // The questions being gone through. It is fixed when a filter changes, so answering
+  // a "Chưa làm" question does not pull it out from under the learner.
+  let list = [];
+  let index = 0;
+  let mapPage = 0;
 
-  return { version: manifest.version, subjects };
-}
+  const question = () => list[index];
+  const revealed = (item) => App.state.mode === "review" || Boolean(App.state.submitted[item.id]);
 
-(async function () {
-  let data;
-  try {
-    data = await loadQuizData();
-  } catch (error) {
-    const questionText = document.getElementById("questionText");
-    if (questionText) questionText.textContent = "Không tải được ngân hàng câu hỏi. Vui lòng tải lại trang.";
-    console.error(error);
-    return;
-  }
-
-  const storageKey = "it1140-quiz-state:v2";
-  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-  const supportedLanguages = ["vi"];
-  const i18n = {
-    vi: {
-      documentTitle: "Tin học đại cương – IT1140",
-      languageAria: "Ngôn ngữ",
-      subjectLabel: "Nội dung",
-      searchLabel: "Tìm",
-      chapterLabel: "Chương",
-      pinnedOnly: "Đã ghim",
-      progressLabel: "Tiến độ",
-      correctLabel: "Đúng",
-      wrongLabel: "Sai",
-      accuracyLabel: "Tỉ lệ",
-      questionsLabel: "Câu hỏi",
-      searchPlaceholder: "Nhập từ khóa câu hỏi...",
-      modeAria: "Chế độ quiz",
-      modes: {
-        practice: "Luyện",
-        exam: "Thi",
-        review: "Ôn",
-      },
-      shuffle: "Trộn",
-      shuffleTitle: "Trộn câu",
-      reset: "Đặt lại",
-      resetTitle: "Xóa tiến độ hiện tại",
-      bookmarkTitle: "Ghim câu hỏi",
-      allChapters: "Tất cả chương",
-      generatedTag: "Từ bài giảng",
-      multipleAnswerTag: "Chọn nhiều đáp án",
-      noQuestion: "Chưa có câu hỏi phù hợp. Ngân hàng IT1140 đang được cập nhật.",
-      questionCount: (current, total) => `Câu ${current}/${total}`,
-      questionCountEmpty: "Câu 0/0",
-      feedbackCorrect: (answer) => `Đúng: ${answer}`,
-      feedbackUnanswered: (answer) => `Chưa trả lời. Đáp án: ${answer}`,
-      feedbackWrong: (answer) => `Sai. Đáp án: ${answer}`,
-      submitCheck: "Kiểm tra",
-      submitChecked: "Đã kiểm tra",
-      submitExam: "Nộp bài",
-      submitExamDone: "Đã nộp",
-      submitAnswer: "Đáp án",
-      prev: "Trước",
-      next: "Tiếp",
-      difficulty: {
-        1: "Dễ",
-        2: "Vừa",
-        3: "Khó",
-      },
+  const view = V.create({
+    prompt: $("questionText"),
+    choices: $("choiceList"),
+    feedback: $("feedbackBox"),
+    onAnswer(value) {
+      const item = question();
+      if (value === undefined) delete App.state.answers[item.id];
+      else App.state.answers[item.id] = value;
+      App.save();
+      renderActions();
     },
-  };
+    onEnter: () => !$("submitBtn").disabled && $("submitBtn").click(),
+  });
 
-  const els = {
-    subjectCode: document.getElementById("subjectCode"),
-    subjectTitle: document.getElementById("subjectTitle"),
-    subjectSelect: document.getElementById("subjectSelect"),
-    searchInput: document.getElementById("searchInput"),
-    chapterFilter: document.getElementById("chapterFilter"),
-    bookmarkOnly: document.getElementById("bookmarkOnly"),
-    modeSwitch: document.getElementById("modeSwitch"),
-    modeButtons: Array.from(document.querySelectorAll(".mode-btn")),
-    staticLabels: Array.from(document.querySelectorAll("[data-i18n]")),
-    shuffleBtn: document.getElementById("shuffleBtn"),
-    resetBtn: document.getElementById("resetBtn"),
-    progressText: document.getElementById("progressText"),
-    progressBar: document.getElementById("progressBar"),
-    correctText: document.getElementById("correctText"),
-    wrongText: document.getElementById("wrongText"),
-    accuracyText: document.getElementById("accuracyText"),
-    questionCount: document.getElementById("questionCount"),
-    tagRow: document.getElementById("tagRow"),
-    bookmarkBtn: document.getElementById("bookmarkBtn"),
-    questionText: document.getElementById("questionText"),
-    choiceList: document.getElementById("choiceList"),
-    feedbackBox: document.getElementById("feedbackBox"),
-    prevBtn: document.getElementById("prevBtn"),
-    submitBtn: document.getElementById("submitBtn"),
-    nextBtn: document.getElementById("nextBtn"),
-    filteredCount: document.getElementById("filteredCount"),
-    questionMap: document.getElementById("questionMap"),
-  };
+  /* ---------- Choosing what to practice ---------- */
 
-  const initialSubjectId = data.subjects[0] ? data.subjects[0].id : "";
-  let state = loadState();
-  state.language = normalizeLanguage(state.language);
-
-  function setupSectionTabs() {
-    const buttons = Array.from(document.querySelectorAll(".section-tab"));
-    const views = Array.from(document.querySelectorAll("[data-section-view]"));
-    let savedView = "";
-    try {
-      savedView = localStorage.getItem("it1140-active-view");
-    } catch (_error) {
-      // Dùng trang mặc định nếu trình duyệt chặn localStorage.
-    }
-    const initialView = views.some((view) => view.id === savedView) ? savedView : "quizView";
-
-    function activate(viewId) {
-      views.forEach((view) => {
-        view.hidden = view.id !== viewId;
-      });
-      buttons.forEach((button) => {
-        const active = button.dataset.view === viewId;
-        button.classList.toggle("is-active", active);
-        button.setAttribute("aria-pressed", String(active));
-      });
-      const quizActions = document.querySelector(".top-actions");
-      if (quizActions) quizActions.hidden = viewId !== "quizView";
-      document.getElementById("skipStudy").href = viewId === "pythonLabView" ? "#pythonEditor" : "#questionText";
-      try {
-        localStorage.setItem("it1140-active-view", viewId);
-      } catch (_error) {
-        // Việc ghi nhớ thẻ đang mở là tùy chọn.
-      }
-      if (viewId === "pythonLabView") window.dispatchEvent(new CustomEvent("python-lab:visible"));
-    }
-
-    buttons.forEach((button) => button.addEventListener("click", () => activate(button.dataset.view)));
-    activate(initialView);
+  function refreshList(preferredId) {
+    const { bank, state } = App;
+    list = Q.filterQuestions(bank, state);
+    const at = (id) => (id ? list.findIndex((item) => item.id === id) : -1);
+    index = at(preferredId);
+    if (index < 0) index = at(state.positions[state.chapter]);
+    if (index < 0) index = list.findIndex((item) => Q.statusOf(state, item) === "new");
+    index = Math.max(0, index);
+    mapPage = Math.floor(index / MAP_PAGE);
   }
 
-  function defaultState() {
-    return {
-      subjectId: initialSubjectId,
-      language: "vi",
-      mode: "practice",
-      chapter: "all",
-      query: "",
-      bookmarkOnly: false,
-      currentIndex: 0,
-      answers: {},
-      submitted: {},
-      examRevealed: {},
-      bookmarks: {},
-      orders: {},
+  function setFilter(patch, { keep = false } = {}) {
+    const before = App.state.status;
+    Object.assign(App.state, patch);
+    // Opening the review list is for trying again, so hide the earlier wrong answers.
+    if (App.state.status === "wrong" && before !== "wrong") clearWrongAnswers();
+    refreshList(keep ? App.state.currentId : "");
+    render();
+  }
+
+  function clearWrongAnswers() {
+    for (const item of Q.scopeQuestions(App.bank, App.state)) if (App.state.mistakes[item.id]) Q.retry(App.state, item);
+  }
+
+  function resetFilters() {
+    setFilter({ difficulty: "all", status: "all", query: "" }, { keep: true });
+  }
+
+  function reviewMistakes(chapter = "all") {
+    App.state.status = "all";
+    setFilter({ mode: "practice", chapter, difficulty: "all", query: "", status: "wrong" });
+  }
+
+  function go(next) {
+    if (next < 0 || next >= list.length) return;
+    index = next;
+    mapPage = Math.floor(index / MAP_PAGE);
+    render();
+    $("questionText").focus({ preventScroll: true });
+    const top = $("quizStage").getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) $("quizStage").scrollIntoView();
+  }
+
+  async function finish() {
+    const { bank, state } = App;
+    const { correct, wrong } = Q.progress(state, list);
+    const chapter = bank.chapters.findIndex((item) => item.id === state.chapter);
+    const next = chapter >= 0 ? bank.chapters[chapter + 1] : null;
+    const chosen = await App.choose({
+      title: "Bạn đã tới câu cuối của danh sách",
+      body: `Trong ${Q.formatNumber(list.length)} câu này: ${Q.formatNumber(correct)} câu đúng, ${Q.formatNumber(wrong)} câu cần ôn lại, ${Q.formatNumber(list.length - correct - wrong)} câu chưa làm.`,
+      actions: [
+        { label: "Ở lại", value: "stay" },
+        ...(next ? [{ label: `Sang chương ${next.number}`, value: "next", primary: !wrong }] : []),
+        ...(wrong ? [{ label: "Làm lại câu sai", value: "wrong", primary: true }] : []),
+      ],
+    });
+    if (chosen === "wrong") reviewMistakes(state.chapter);
+    if (chosen === "next") setFilter({ chapter: next.id, status: "all" });
+  }
+
+  /* ---------- Drawing ---------- */
+
+  function renderFilters() {
+    const { bank, state } = App;
+    const { levels, statuses } = Q.filterCounts(bank, state);
+    const option = (label, value, count, disabled) => {
+      const item = new Option(`${label} (${Q.formatNumber(count)})`, value);
+      item.disabled = disabled;
+      return item;
     };
-  }
-
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      const restored = { ...defaultState(), ...(saved || {}) };
-      const subject = data.subjects.find((item) => item.id === restored.subjectId) || data.subjects[0];
-      if (!Object.prototype.hasOwnProperty.call(saved || {}, "chapter")) {
-        restored.chapter = subject?.topics.find((topic) => topic.id === restored.topic)?.chapter || "all";
-      }
-      delete restored.topic;
-      delete restored.source;
-      return restored;
-    } catch (_error) {
-      return defaultState();
+    if ($("chapterFilter").options.length !== bank.chapters.length + 1) {
+      $("chapterFilter").replaceChildren(
+        new Option("Tất cả 12 chương", "all"),
+        ...bank.chapters.map((chapter) => new Option(`${chapter.number}. ${chapter.name}`, chapter.id)),
+      );
     }
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
-    } catch (_error) {
-      // Một số chế độ riêng tư có thể chặn localStorage; quiz vẫn tiếp tục hoạt động trong phiên hiện tại.
-    }
-  }
-
-  function currentSubject() {
-    return data.subjects.find((item) => item.id === state.subjectId) || data.subjects[0];
-  }
-
-  function normalizeLanguage(language) {
-    return supportedLanguages.includes(language) ? language : "vi";
-  }
-
-  function dictionary(language = state.language) {
-    return i18n[normalizeLanguage(language)] || i18n.vi;
-  }
-
-  function t(key, ...args) {
-    const value = dictionary()[key] ?? i18n.vi[key] ?? key;
-    return typeof value === "function" ? value(...args) : value;
-  }
-
-  function mapText(group, id, fallback) {
-    const value = dictionary()[group] && dictionary()[group][id];
-    const fallbackValue = i18n.vi[group] && i18n.vi[group][id];
-    return value || fallbackValue || fallback || id;
-  }
-
-  function subjectTitle(subject) {
-    return mapText("subjects", subject.id, subject.title);
-  }
-
-  function difficultyLabel(level) {
-    return mapText("difficulty", level, i18n.vi.difficulty[2]);
-  }
-
-  function localizedQuestion(question) {
-    return {
-      prompt: question.prompt,
-      choices: question.choices,
-      explanation: question.explanation,
-    };
-  }
-
-  function chapterForQuestion(subject, question) {
-    const topic = subject.topics.find((item) => item.id === question.topic);
-    return (subject.chapters || []).find((chapter) => chapter.id === topic?.chapter);
-  }
-
-  function fold(text) {
-    return String(text || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/đ/g, "d");
-  }
-
-  function questionHaystack(question) {
-    const variants = [question.prompt, question.choices.join(" "), question.explanation].map(IT1140Text.plain);
-    return fold(
-      [
-        ...variants,
-        question.tags ? question.tags.join(" ") : "",
-      ].join(" "),
+    $("chapterFilter").value = state.chapter;
+    $("difficultyFilter").replaceChildren(
+      option("Mọi mức", "all", levels.all, false),
+      ...[1, 2, 3].map((level) => option(Q.LEVELS[level], String(level), levels[level], !levels[level] && state.difficulty !== String(level))),
     );
+    $("difficultyFilter").value = state.difficulty;
+    $("statusFilter").replaceChildren(
+      ...Q.STATUSES.map((status) => option(STATUS_LABELS[status], status, statuses[status], !statuses[status] && state.status !== status && status !== "all")),
+    );
+    $("statusFilter").value = state.status;
+    if ($("searchInput").value !== state.query) $("searchInput").value = state.query;
+    $("shuffleToggle").checked = Boolean(state.shuffleSeed);
+    const active = [state.mode === "review", state.difficulty !== "all", state.status !== "all", Boolean(state.query.trim()), Boolean(state.shuffleSeed)].filter(Boolean).length;
+    $("filterToggle").textContent = active ? `Tùy chọn (${active})` : "Tùy chọn";
+    for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+    $("modeHelp").textContent = MODE_HELP[state.mode];
   }
 
-  function filteredQuestions() {
-    const subject = currentSubject();
-    if (!subject) return [];
-
-    const query = fold(state.query.trim());
-    const base = subject.questions.filter((question) => {
-      const matchesChapter = state.chapter === "all" || chapterForQuestion(subject, question)?.id === state.chapter;
-      const matchesBookmark = !state.bookmarkOnly || Boolean(state.bookmarks[question.id]);
-      const matchesQuery = !query || questionHaystack(question).includes(query);
-      return matchesChapter && matchesBookmark && matchesQuery;
-    });
-
-    const order = state.orders[subject.id] || [];
-    if (!order.length) return base;
-
-    const rank = new Map(order.map((id, index) => [id, index]));
-    return base.slice().sort((a, b) => {
-      const aRank = rank.has(a.id) ? rank.get(a.id) : Number.MAX_SAFE_INTEGER;
-      const bRank = rank.has(b.id) ? rank.get(b.id) : Number.MAX_SAFE_INTEGER;
-      return aRank - bRank;
-    });
+  function renderActions() {
+    const { state } = App;
+    const item = question();
+    const done = Boolean(item) && revealed(item);
+    const last = index >= list.length - 1;
+    $("prevBtn").disabled = index <= 0;
+    // Once checked there is one way forward, so the main button takes it.
+    $("skipBtn").hidden = done;
+    $("skipBtn").disabled = !item || last;
+    $("submitBtn").textContent = !done ? "Kiểm tra" : last ? "Xong danh sách" : "Câu tiếp theo";
+    $("submitBtn").disabled = !item || (!done && !Q.isAnswered(item, state.answers[item.id]));
+    $("quizActions").classList.toggle("is-done", done);
+    $("retryBtn").hidden = !item || state.mode !== "practice" || !state.submitted[item.id];
   }
 
-  function activeQuestion() {
-    const questions = filteredQuestions();
-    if (state.currentIndex >= questions.length) state.currentIndex = Math.max(0, questions.length - 1);
-    return questions[state.currentIndex];
+  function renderProgress() {
+    const { state } = App;
+    const { total, done, correct, wrong, accuracy } = Q.progress(state, list);
+    $("progressText").textContent = `${Q.formatNumber(done)}/${Q.formatNumber(total)}`;
+    const bar = $("progressBar");
+    bar.style.setProperty("--right", `${total ? (correct / total) * 100 : 0}%`);
+    bar.style.setProperty("--wrong", `${total ? (wrong / total) * 100 : 0}%`);
+    $("correctText").textContent = Q.formatNumber(correct);
+    $("wrongText").textContent = Q.formatNumber(wrong);
+    $("accuracyText").textContent = done ? `${accuracy}%` : "–";
   }
 
-  function examScopeKey() {
-    return `${state.subjectId}:${state.chapter}`;
+  function renderMap() {
+    const { state } = App;
+    const pages = Math.max(1, Math.ceil(list.length / MAP_PAGE));
+    mapPage = Math.min(mapPage, pages - 1);
+    const start = mapPage * MAP_PAGE;
+    const words = { new: "chưa làm", right: "đúng", wrong: "cần ôn lại" };
+    $("questionMap").replaceChildren(
+      ...list.slice(start, start + MAP_PAGE).map((item, offset) => {
+        const place = start + offset;
+        const status = Q.statusOf(state, item);
+        const button = V.node("button", `map-btn is-${status}`, String(place + 1));
+        button.type = "button";
+        button.dataset.index = String(place);
+        button.classList.toggle("is-pinned", Q.isPinned(state, item));
+        button.setAttribute("aria-label", `Câu ${place + 1}, ${words[status]}${Q.isPinned(state, item) ? ", đã ghim" : ""}`);
+        if (place === index) button.setAttribute("aria-current", "true");
+        return button;
+      }),
+    );
+    $("mapPager").hidden = pages < 2;
+    $("mapRange").textContent = `${start + 1}–${Math.min(list.length, start + MAP_PAGE)}`;
+    $("mapPrev").disabled = mapPage === 0;
+    $("mapNext").disabled = mapPage >= pages - 1;
   }
 
-  function isExamRevealed() {
-    return Boolean(state.examRevealed[examScopeKey()]);
-  }
-
-  function isRevealed(question) {
-    if (!question) return false;
-    return state.mode === "review" || Boolean(state.submitted[question.id]) || (state.mode === "exam" && isExamRevealed());
-  }
-
-  function isLocked(question) {
-    if (!question) return true;
-    return state.mode === "review" || Boolean(state.submitted[question.id]) || (state.mode === "exam" && isExamRevealed());
-  }
-
-  function setCurrentById(questionId) {
-    const questions = filteredQuestions();
-    const index = questions.findIndex((question) => question.id === questionId);
-    if (index >= 0) {
-      state.currentIndex = index;
-      render();
-    }
-  }
-
-  function optionLabel(index) {
-    return letters[index] || String(index + 1);
-  }
-
-  function shuffle(items) {
-    const copy = items.slice();
-    for (let index = copy.length - 1; index > 0; index -= 1) {
-      const target = Math.floor(Math.random() * (index + 1));
-      [copy[index], copy[target]] = [copy[target], copy[index]];
-    }
-    return copy;
-  }
-
-  function applyStaticLanguage() {
-    document.documentElement.lang = state.language;
-    document.title = t("documentTitle");
-    els.staticLabels.forEach((element) => {
-      const key = element.dataset.i18n;
-      element.textContent = t(key);
-    });
-
-    els.searchInput.placeholder = t("searchPlaceholder");
-    els.modeSwitch.setAttribute("aria-label", t("modeAria"));
-    els.bookmarkBtn.title = t("bookmarkTitle");
-    els.bookmarkBtn.setAttribute("aria-label", t("bookmarkTitle"));
-    els.shuffleBtn.textContent = t("shuffle");
-    els.shuffleBtn.title = t("shuffleTitle");
-    els.resetBtn.textContent = t("reset");
-    els.resetBtn.title = t("resetTitle");
-    els.prevBtn.textContent = t("prev");
-    els.nextBtn.textContent = t("next");
-
-    els.modeButtons.forEach((button) => {
-      const isActive = button.dataset.mode === state.mode;
-      button.textContent = dictionary().modes[button.dataset.mode] || button.dataset.mode;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
-
-  }
-
-  function populateSubjectSelect() {
-    document.getElementById("subjectField").hidden = data.subjects.length < 2;
-    els.subjectSelect.innerHTML = "";
-    data.subjects.forEach((subject) => {
-      const option = document.createElement("option");
-      option.value = subject.id;
-      option.textContent = subjectTitle(subject);
-      option.selected = subject.id === state.subjectId;
-      els.subjectSelect.append(option);
-    });
-  }
-
-  function populateFilters(subject) {
-    const chapters = subject.chapters || [];
-    if (!chapters.some((chapter) => chapter.id === state.chapter)) state.chapter = "all";
-    els.chapterFilter.innerHTML = "";
-    els.chapterFilter.append(new Option(t("allChapters"), "all", state.chapter === "all", state.chapter === "all"));
-    chapters.forEach((chapter) => {
-      els.chapterFilter.append(new Option(chapter.label, chapter.id, state.chapter === chapter.id, state.chapter === chapter.id));
-    });
-  }
-
-  function correctAnswers(question) {
-    return Array.isArray(question.answer) ? question.answer : [question.answer];
-  }
-
-  function selectedAnswers(question) {
-    const value = state.answers[question.id];
-    if (value === undefined) return [];
-    return Array.isArray(value) ? value : [value];
-  }
-
-  function answerLabel(question) {
-    if (question.responseType === "number") return String(question.answer).replace(".", ",");
-    const content = localizedQuestion(question);
-    return correctAnswers(question)
-      .map((index) => {
-        const choice = content.choices[index] || "";
-        const marker = "`".repeat(Math.max(1, ...[...choice.matchAll(/`+/g)].map(m => m[0].length + 1)));
-        const label = question.kind === "code" ? `${marker}${choice}${marker}` : choice;
-        return `${optionLabel(index)}. ${label}`.trim();
-      })
-      .join("; ");
-  }
-
-  function isAnswered(question) {
-    const value = state.answers[question.id];
-    if (question.responseType === "number") return parseNumericAnswer(value) !== null;
-    return Array.isArray(value) ? value.length > 0 : value !== undefined;
-  }
-
-  function answerMatches(question) {
-    if (question.responseType === "number") return parseNumericAnswer(state.answers[question.id]) === question.answer;
-    const selected = selectedAnswers(question).slice().sort((a, b) => a - b);
-    const correct = correctAnswers(question).slice().sort((a, b) => a - b);
-    return selected.length === correct.length && selected.every((value, index) => value === correct[index]);
-  }
-
-  function parseNumericAnswer(value) {
-    if (typeof value !== "string" && typeof value !== "number") return null;
-    const text = String(value).trim().replace(",", ".");
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) return null;
-    const number = Number(text);
-    return Number.isFinite(number) ? number : null;
-  }
-
-  function renderTags(subject, question) {
-    els.tagRow.innerHTML = "";
-    if (!question) return;
-
-    const chapter = chapterForQuestion(subject, question);
-    const tags = [
-      ...(chapter ? [{ text: chapter.label, className: "" }] : []),
-      { text: difficultyLabel(question.difficulty), className: "" },
-    ];
-
-    if (question.kind === "generated") {
-      tags.push({ text: t("generatedTag"), className: "generated" });
-    }
-
-    if (Array.isArray(question.answer)) {
-      tags.push({ text: t("multipleAnswerTag"), className: "generated" });
-    }
-    if (question.responseType === "number") {
-      tags.push({ text: "Điền số", className: "" });
-    }
-
-    tags.forEach((tag) => {
-      const item = document.createElement("span");
-      item.className = `tag ${tag.className}`.trim();
-      item.textContent = tag.text;
-      els.tagRow.append(item);
-    });
-  }
-
-  function renderChoices(question) {
-    els.choiceList.innerHTML = "";
-    if (!question) return;
-
-    const revealed = isRevealed(question);
-    if (question.responseType === "number") {
-      const label = document.createElement("label");
-      label.className = "numeric-answer";
-      const title = document.createElement("span");
-      title.textContent = "Đáp án";
-      const input = document.createElement("input");
-      input.type = "text";
-      input.inputMode = "text"; // Keep minus and decimal comma accessible on mobile keyboards.
-      input.autocomplete = "off";
-      input.spellcheck = false;
-      input.value = state.answers[question.id] ?? "";
-      input.disabled = isLocked(question);
-      if (revealed) input.classList.add(answerMatches(question) ? "is-correct" : "is-wrong");
-      input.addEventListener("input", () => {
-        if (isLocked(question)) return;
-        if (input.value.trim()) state.answers[question.id] = input.value;
-        else delete state.answers[question.id];
-        input.setAttribute("aria-invalid", String(Boolean(input.value.trim()) && !isAnswered(question)));
-        saveState();
-        const questions = filteredQuestions();
-        renderControls(question, questions);
-        renderStats(questions);
-        renderMap(questions);
-      });
-      input.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" && state.mode === "practice" && !els.submitBtn.disabled) {
-          event.preventDefault();
-          els.submitBtn.click();
-        }
-      });
-      label.append(title, input);
-      els.choiceList.append(label);
-      return;
-    }
-    const selected = selectedAnswers(question);
-    const correct = correctAnswers(question);
-    const isMultiple = Array.isArray(question.answer);
-    const content = localizedQuestion(question);
-    content.choices.forEach((choice, index) => {
-      const option = document.createElement("label");
-      option.className = "choice";
-      if (selected.includes(index)) option.classList.add("is-selected");
-      if (revealed && correct.includes(index)) option.classList.add("is-correct");
-      if (revealed && selected.includes(index) && !correct.includes(index)) option.classList.add("is-wrong");
-      if (isLocked(question)) option.classList.add("is-disabled");
-
-      const control = document.createElement("input");
-      control.className = "choice-control";
-      control.type = isMultiple ? "checkbox" : "radio";
-      control.name = `answer-${question.id}`;
-      control.checked = selected.includes(index);
-      control.disabled = isLocked(question);
-      control.setAttribute("aria-label", `${optionLabel(index)}. ${IT1140Text.plain(choice)}`);
-
-      const letter = document.createElement("span");
-      letter.className = "choice-letter";
-      letter.textContent = optionLabel(index);
-
-      const text = document.createElement("div");
-      text.className = "choice-text";
-      IT1140Text.render(text, choice, { code: question.kind === "code" });
-
-      option.append(control, letter, text);
-      option.addEventListener("click", (event) => {
-        event.preventDefault();
-        if (isLocked(question)) return;
-        if (isMultiple) {
-          const next = selected.includes(index)
-            ? selected.filter((value) => value !== index)
-            : [...selected, index].sort((a, b) => a - b);
-          if (next.length) state.answers[question.id] = next;
-          else delete state.answers[question.id];
-        } else {
-          state.answers[question.id] = index;
-        }
-        saveState();
-        render();
-      });
-      els.choiceList.append(option);
-    });
-  }
-
-  function renderFeedback(question) {
-    els.feedbackBox.hidden = true;
-    els.feedbackBox.className = "feedback";
-    els.feedbackBox.innerHTML = "";
-
-    if (!question || !isRevealed(question)) return;
-
-    const correct = answerMatches(question);
-    const content = localizedQuestion(question);
-    const title = document.createElement("strong");
-    if (correct) {
-      title.textContent = t("feedbackCorrect", answerLabel(question));
-      els.feedbackBox.classList.add("good");
-    } else if (!isAnswered(question)) {
-      title.textContent = t("feedbackUnanswered", answerLabel(question));
-      els.feedbackBox.classList.add("bad");
-    } else {
-      title.textContent = t("feedbackWrong", answerLabel(question));
-      els.feedbackBox.classList.add("bad");
-    }
-
-    IT1140Text.render(title, title.textContent, { inline: true });
-    const detail = document.createElement("div");
-    IT1140Text.render(detail, content.explanation || "");
-    els.feedbackBox.append(title, detail);
-    els.feedbackBox.hidden = false;
-  }
-
-  function renderStats(questions) {
-    let progress = 0;
-    let correct = 0;
-    let wrong = 0;
-
-    if (state.mode === "exam" && isExamRevealed()) {
-      progress = questions.length;
-      correct = questions.filter(answerMatches).length;
-      wrong = questions.length - correct;
-    } else if (state.mode === "exam") {
-      progress = questions.filter(isAnswered).length;
-    } else if (state.mode === "practice") {
-      const checked = questions.filter((question) => state.submitted[question.id]);
-      progress = checked.length;
-      correct = checked.filter(answerMatches).length;
-      wrong = checked.length - correct;
-    }
-
-    const totalScored = correct + wrong;
-    const accuracy = totalScored ? Math.round((correct / totalScored) * 100) : 0;
-    const percent = questions.length ? Math.round((progress / questions.length) * 100) : 0;
-
-    els.progressText.textContent = `${progress}/${questions.length}`;
-    els.progressBar.style.width = `${percent}%`;
-    els.correctText.textContent = String(correct);
-    els.wrongText.textContent = String(wrong);
-    els.accuracyText.textContent = `${accuracy}%`;
-  }
-
-  function renderMap(questions) {
-    els.questionMap.innerHTML = "";
-    questions.forEach((question, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "map-btn";
-      button.textContent = String(index + 1);
-      if (index === state.currentIndex) button.classList.add("is-current");
-      if (isAnswered(question)) button.classList.add("is-answered");
-      if (state.mode === "exam" && isExamRevealed()) {
-        button.classList.toggle("is-correct", answerMatches(question));
-        button.classList.toggle("is-wrong", !answerMatches(question));
-      }
-      if (state.mode === "practice" && state.submitted[question.id]) {
-        button.classList.toggle("is-correct", answerMatches(question));
-        button.classList.toggle("is-wrong", !answerMatches(question));
-      }
-      button.addEventListener("click", () => setCurrentById(question.id));
-      els.questionMap.append(button);
-    });
-  }
-
-  function renderControls(question, questions) {
-    els.prevBtn.disabled = state.currentIndex <= 0 || questions.length === 0;
-    els.nextBtn.disabled = state.currentIndex >= questions.length - 1 || questions.length === 0;
-
-    if (!question) {
-      els.submitBtn.disabled = true;
-      els.submitBtn.textContent = t("submitCheck");
-      return;
-    }
-
-    if (state.mode === "exam") {
-      els.submitBtn.textContent = isExamRevealed() ? t("submitExamDone") : t("submitExam");
-      els.submitBtn.disabled = isExamRevealed();
-      return;
-    }
-
-    if (state.mode === "review") {
-      els.submitBtn.textContent = t("submitAnswer");
-      els.submitBtn.disabled = true;
-      return;
-    }
-
-    els.submitBtn.textContent = state.submitted[question.id] ? t("submitChecked") : t("submitCheck");
-    els.submitBtn.disabled = !isAnswered(question) || Boolean(state.submitted[question.id]);
+  function renderEmpty() {
+    const { state } = App;
+    const filtered = state.query.trim() || state.difficulty !== "all" || state.status !== "all";
+    const message =
+      state.status === "wrong" && !state.query.trim() && state.difficulty === "all"
+        ? "Không có câu nào cần ôn lại ở đây. Câu bạn làm sai sẽ tự vào danh sách này."
+        : state.status === "pinned" && !state.query.trim() && state.difficulty === "all"
+          ? "Bạn chưa ghim câu nào ở đây. Bấm Ghim ở góc câu hỏi để giữ lại câu cần xem sau."
+          : "Không có câu nào khớp bộ lọc.";
+    view.clear(message);
+    $("tagRow").replaceChildren();
+    $("questionCount").textContent = "0 câu";
+    $("clearFiltersBtn").hidden = !filtered;
   }
 
   function render() {
-    const subject = currentSubject();
-    if (!subject) return;
-
-    applyStaticLanguage();
-    populateSubjectSelect();
-    populateFilters(subject);
-
-    const questions = filteredQuestions();
-    const question = activeQuestion();
-    const content = question ? localizedQuestion(question) : null;
-
-    els.subjectCode.textContent = "IT1140";
-    els.subjectTitle.textContent = "Tin học đại cương";
-    els.searchInput.value = state.query;
-    els.bookmarkOnly.checked = state.bookmarkOnly;
-
-    els.filteredCount.textContent = String(questions.length);
-    els.questionCount.textContent = question ? t("questionCount", state.currentIndex + 1, questions.length) : t("questionCountEmpty");
-    IT1140Text.render(els.questionText, content ? content.prompt : t("noQuestion"), { heading: true });
-    els.bookmarkBtn.classList.toggle("is-active", Boolean(question && state.bookmarks[question.id]));
-    els.bookmarkBtn.textContent = question && state.bookmarks[question.id] ? "★" : "☆";
-
-    renderTags(subject, question);
-    renderChoices(question);
-    renderFeedback(question);
-    renderStats(questions);
-    renderMap(questions);
-    renderControls(question, questions);
-
-    saveState();
+    const { bank, state } = App;
+    const item = question();
+    renderFilters();
+    $("clearFiltersBtn").hidden = true;
+    $("bookmarkBtn").hidden = !item;
+    if (!item) renderEmpty();
+    else {
+      state.currentId = item.id;
+      state.positions[state.chapter] = item.id;
+      const pinned = Q.isPinned(state, item);
+      $("questionCount").textContent = `Câu ${Q.formatNumber(index + 1)}/${Q.formatNumber(list.length)}`;
+      $("bookmarkBtn").setAttribute("aria-pressed", String(pinned));
+      $("bookmarkBtn").textContent = pinned ? "★ Đã ghim" : "☆ Ghim";
+      V.tags($("tagRow"), bank, item);
+      const open = revealed(item);
+      view.show(item, { value: state.answers[item.id], revealed: open, locked: open, neutral: state.mode === "review" && !state.submitted[item.id] });
+    }
+    renderActions();
+    renderProgress();
+    renderMap();
+    App.save();
+    if (App.view === "quiz") {
+      App.setAddress(state.chapter === "all" ? "#trac-nghiem" : `#trac-nghiem/${state.chapter}`);
+      const chapter = bank.chapters.find((entry) => entry.id === state.chapter);
+      App.setTitle(chapter ? `Chương ${chapter.number} · ${chapter.name}` : "Luyện câu hỏi");
+    }
   }
 
-  els.subjectSelect.addEventListener("change", (event) => {
-    state.subjectId = event.target.value;
-    state.currentIndex = 0;
-    render();
-  });
+  /* ---------- Events ---------- */
 
-  els.searchInput.addEventListener("input", (event) => {
-    state.query = event.target.value;
-    state.currentIndex = 0;
-    render();
+  $("chapterFilter").addEventListener("change", (event) => setFilter({ chapter: event.target.value }));
+  $("difficultyFilter").addEventListener("change", (event) => setFilter({ difficulty: event.target.value }));
+  $("statusFilter").addEventListener("change", (event) => setFilter({ status: event.target.value }));
+  $("shuffleToggle").addEventListener("change", (event) =>
+    setFilter({ shuffleSeed: event.target.checked ? 1 + Math.floor(Math.random() * 1e9) : 0 }, { keep: !event.target.checked }),
+  );
+  let searchTimer;
+  $("searchInput").addEventListener("input", (event) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => setFilter({ query: event.target.value }), 150);
   });
-
-  els.chapterFilter.addEventListener("change", (event) => {
-    state.chapter = event.target.value;
-    state.currentIndex = 0;
-    render();
+  $("filterToggle").addEventListener("click", () => {
+    const open = $("toolbar").classList.toggle("is-open");
+    $("filterToggle").setAttribute("aria-expanded", String(open));
   });
-
-  els.bookmarkOnly.addEventListener("change", (event) => {
-    state.bookmarkOnly = event.target.checked;
-    state.currentIndex = 0;
-    render();
-  });
-
-  els.modeButtons.forEach((button) => {
+  $("clearFiltersBtn").addEventListener("click", resetFilters);
+  for (const button of document.querySelectorAll("[data-mode]")) {
     button.addEventListener("click", () => {
-      state.mode = button.dataset.mode;
+      App.state.mode = button.dataset.mode;
       render();
     });
-  });
-
-  els.shuffleBtn.addEventListener("click", () => {
-    const subject = currentSubject();
-    const questions = filteredQuestions();
-    state.orders[subject.id] = shuffle(questions.map((question) => question.id));
-    state.currentIndex = 0;
-    render();
-  });
-
-  els.resetBtn.addEventListener("click", () => {
-    const subject = currentSubject();
-    subject.questions.forEach((question) => {
-      delete state.answers[question.id];
-      delete state.submitted[question.id];
-    });
-    Object.keys(state.examRevealed).forEach((key) => {
-      if (key === subject.id || key.startsWith(`${subject.id}:`)) delete state.examRevealed[key];
-    });
-    state.currentIndex = 0;
-    render();
-  });
-
-  els.bookmarkBtn.addEventListener("click", () => {
-    const question = activeQuestion();
-    if (!question) return;
-    if (state.bookmarks[question.id]) {
-      delete state.bookmarks[question.id];
-    } else {
-      state.bookmarks[question.id] = true;
-    }
-    render();
-  });
-
-  els.prevBtn.addEventListener("click", () => {
-    state.currentIndex = Math.max(0, state.currentIndex - 1);
-    render();
-  });
-
-  els.nextBtn.addEventListener("click", () => {
-    const questions = filteredQuestions();
-    state.currentIndex = Math.min(questions.length - 1, state.currentIndex + 1);
-    render();
-  });
-
-  els.submitBtn.addEventListener("click", () => {
-    const question = activeQuestion();
-    if (!question) return;
-
-    if (state.mode === "exam") {
-      state.examRevealed[examScopeKey()] = true;
-    } else if (state.mode === "practice" && isAnswered(question)) {
-      state.submitted[question.id] = true;
-    }
-    render();
-  });
-
-  setupSectionTabs();
-  render();
-
-  if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {
-        // Trang vẫn hoạt động bình thường nếu trình duyệt không cho phép bộ nhớ đệm ngoại tuyến.
-      });
-    });
   }
-})();
+
+  $("prevBtn").addEventListener("click", () => go(index - 1));
+  $("skipBtn").addEventListener("click", () => go(index + 1));
+  $("submitBtn").addEventListener("click", () => {
+    const item = question();
+    if (!item) return;
+    if (revealed(item)) {
+      if (index < list.length - 1) go(index + 1);
+      else finish();
+      return;
+    }
+    if (!Q.recordAttempt(App.state, item, App.state.answers[item.id])) return;
+    render();
+    $("feedbackBox").focus({ preventScroll: true });
+    $("feedbackBox").scrollIntoView({ block: "nearest" });
+  });
+  $("retryBtn").addEventListener("click", () => {
+    Q.retry(App.state, question());
+    render();
+    view.focusAnswer();
+  });
+  $("bookmarkBtn").addEventListener("click", () => {
+    const { id } = question();
+    if (App.state.bookmarks[id]) delete App.state.bookmarks[id];
+    else App.state.bookmarks[id] = true;
+    render();
+  });
+
+  $("questionMap").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-index]");
+    if (button) go(Number(button.dataset.index));
+  });
+  $("mapPrev").addEventListener("click", () => {
+    mapPage -= 1;
+    renderMap();
+  });
+  $("mapNext").addEventListener("click", () => {
+    mapPage += 1;
+    renderMap();
+  });
+
+  $("resetBtn").addEventListener("click", async () => {
+    const { bank, state } = App;
+    const chapter = bank.chapters.find((item) => item.id === state.chapter);
+    const scope = Q.scopeQuestions(bank, state);
+    const { done } = Q.progress(state, scope);
+    const place = chapter ? `chương ${chapter.number}` : "tất cả 12 chương";
+    if (!done) {
+      App.toast(`Chưa có câu nào đã làm trong ${place}.`);
+      return;
+    }
+    const agreed = await App.confirm({
+      title: `Xóa tiến độ ${place}?`,
+      body: `Đáp án của ${Q.formatNumber(done)} câu đã làm sẽ bị xóa. Câu đã ghim${chapter ? ", tiến độ các chương khác" : ""} và lịch sử thi thử vẫn còn.`,
+      confirm: "Xóa tiến độ",
+      danger: true,
+    });
+    if (!agreed) return;
+    const backup = JSON.stringify([App.state.answers, App.state.submitted, App.state.mistakes, App.state.positions]);
+    Q.clearProgress(App.state, scope);
+    delete App.state.positions[App.state.chapter];
+    refreshList();
+    render();
+    App.toast(`Đã xóa tiến độ ${place}.`, {
+      label: "Hoàn tác",
+      run() {
+        [App.state.answers, App.state.submitted, App.state.mistakes, App.state.positions] = JSON.parse(backup);
+        refreshList(App.state.currentId);
+        render();
+      },
+    });
+  });
+
+  // 1–9 or A–D choose, Enter checks and moves on, arrows move between questions.
+  document.addEventListener("keydown", (event) => {
+    if (App.view !== "quiz" || !App.state || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || $("appDialog").open) return;
+    const { target } = event;
+    if (target.matches("textarea, select, input:not([type=radio]):not([type=checkbox])")) return;
+    const choice = /^[1-9]$/.test(event.key) ? Number(event.key) - 1 : /^[a-h]$/i.test(event.key) ? Q.LETTERS.indexOf(event.key.toUpperCase()) : -1;
+    if (choice >= 0) view.pick(choice);
+    else if (event.key === "Enter" && !target.closest("button, a, summary")) {
+      event.preventDefault();
+      if (!$("submitBtn").disabled) $("submitBtn").click();
+    } else if (event.key === "ArrowRight" && !target.matches("input, pre")) go(index + 1);
+    else if (event.key === "ArrowLeft" && !target.matches("input, pre")) go(index - 1);
+  });
+
+  let opened = false;
+  App.register("quiz", {
+    show(param) {
+      if (param === "cau-sai") reviewMistakes();
+      else if (App.bank.byChapter.has(param) && (param !== App.state.chapter || App.state.status === "wrong")) {
+        setFilter({ chapter: param, difficulty: "all", status: "all", query: "" });
+      } else {
+        if (!opened) refreshList(App.state.currentId);
+        render();
+      }
+      opened = true;
+    },
+    sync() {
+      if (!opened) return;
+      render();
+    },
+  });
+})(globalThis);
