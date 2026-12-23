@@ -13,8 +13,10 @@
     return state;
   }
   function analyse(code, stop = code.length) {
+    // Never look past the caret: an auto-inserted closing """ is not typed yet.
+    const complete = stop >= code.length;code = code.slice(0, stop);
     const stack = [], issues = [];let quote = '', triple = false, comment = false, line = 1, column = 0, opened;
-    for (let i = 0; i < Math.min(code.length, stop); i++) {
+    for (let i = 0; i < code.length; i++) {
       const c = code[i];column++;
       if (c === '\n') { if (quote && !triple) { issues.push({line:opened.line,column:opened.column,message:'Chuỗi chưa đóng dấu nháy trước khi xuống dòng.'});quote=''; } line++;column=0;comment=false;continue; }
       if (comment) continue;
@@ -28,7 +30,7 @@
       if (pairs[c]) stack.push({char:c,line,column});
       else if (closers.has(c)) { const before=stack.at(-1);if(!before||pairs[before.char]!==c)issues.push({line,column,message:`Dấu ${c} không khớp với dấu mở.`});else stack.pop(); }
     }
-    if (stop >= code.length) {
+    if (complete) {
       if(quote)issues.push({line:opened.line,column:opened.column,message:triple?'Chuỗi nhiều dòng chưa đóng đủ ba dấu nháy.':'Chuỗi chưa đóng dấu nháy.'});
       for(const p of stack)issues.push({line:p.line,column:p.column,message:`Dấu ${p.char} đang thiếu dấu đóng ${pairs[p.char]}.`});
       code.split('\n').forEach((text,i)=>{const prefix=text.match(/^[ \t]*/)[0];if(prefix.includes('\t'))issues.push({line:i+1,column:1,message:'Đầu dòng có Tab thực. Nên đổi về dấu cách để tránh trộn hai kiểu thụt lề.'});});

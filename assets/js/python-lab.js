@@ -41,6 +41,7 @@
   let errorLine = null;
   let runningCode = "";
   let selectedTestIndex = 0;
+  let extraCharts = [];
   let editHistory = [], historyIndex = -1;
   let state = loadState();
   const P = IT1140PythonPractice;
@@ -217,8 +218,13 @@
   }
 
   function rememberEdit() {
-    const entry = { value:els.editor.value, start:els.editor.selectionStart, end:els.editor.selectionEnd };
-    if (editHistory[historyIndex]?.value === entry.value) {editHistory[historyIndex] = entry;return;}
+    const entry = { value:els.editor.value, start:els.editor.selectionStart, end:els.editor.selectionEnd, at:0 };
+    const last = editHistory[historyIndex];
+    if (last?.value === entry.value) {editHistory[historyIndex] = {...entry, at:last.at};return;}
+    // Undo a burst of typing on one line together, not one character at a time.
+    const typed = last && Math.abs(entry.value.length - last.value.length) === 1 && entry.value.split("\n").length === last.value.split("\n").length;
+    if (typed) entry.at = Date.now();
+    if (typed && last.at && entry.at - last.at < 600 && historyIndex === editHistory.length - 1) {editHistory[historyIndex] = entry;return;}
     editHistory.splice(historyIndex + 1);editHistory.push(entry);
     // Bound memory even when a learner pastes a large program.
     while (editHistory.length > 100 || (editHistory.length > 1 && editHistory.reduce((sum, item) => sum + item.value.length, 0) > 2000000)) editHistory.shift();
@@ -266,10 +272,11 @@
     saveState();
   }
 
+  const fold = text => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+
   function renderList() {
     els.list.innerHTML = "";
     let lastSection = "";
-    const fold = text => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
     const query = fold(document.getElementById("exerciseSearch").value.trim()), sectionFilter = document.getElementById("exerciseSection").value;
     let shown = 0;
     const progressFilter = document.getElementById("exerciseState").value;
@@ -301,7 +308,11 @@
       metadata.textContent = `${exercise.library} · ${exercise.level}${progress === "review" ? " · Cần ôn lại" : ""}`;
       description.append(title, metadata);
       button.append(number, description);
-      button.addEventListener("click", () => selectExercise(exercise.id));
+      button.addEventListener("click", () => {
+        selectExercise(exercise.id);
+        // On narrow screens the list sits below the workspace.
+        if (els.title.getBoundingClientRect().top < 0) els.title.scrollIntoView({ block: "start" });
+      });
       els.list.append(button);
     });
     if (!shown) {const empty = document.createElement("p");empty.textContent = "Không có bài phù hợp.";els.list.append(empty);}
@@ -309,14 +320,16 @@
     els.count.textContent = `${completed}/${exercises.length} đã đạt`;
   }
 
-  function selectExercise(id) {
+  // persist=false renders state that another tab has already saved.
+  function selectExercise(id, persist = true) {
     if (state.practice.session && id !== state.practice.session.exerciseId) return;
-    cancelRun();
+    // An idle worker keeps Python and its libraries loaded for the next exercise.
+    if (busy) cancelRun();
     renderDiagnostic(null);
-    saveCurrentCode();
+    if (persist) saveCurrentCode();
     currentId = id;
     state.currentId = id;
-    saveState();
+    if (persist) saveState();
     const exercise = currentExercise();
     if (!exercise) return;
 
@@ -342,8 +355,7 @@
     document.getElementById("pythonResults").hidden = exercise.browserRunnable !== false;
     document.getElementById("pythonTestPanel").hidden = true;
     els.tests.innerHTML = "";
-    els.chart.hidden = true;
-    els.chart.removeAttribute("src");
+    renderPlots([]);
     els.run.disabled = exercise.browserRunnable === false;
     els.runInput.disabled = exercise.browserRunnable === false;
     if (exercise.browserRunnable === false) {
@@ -384,10 +396,10 @@
 
   function getWorker() {
     if (!worker) {
-      worker = new Worker("./assets/js/python-worker.js?v=7", { type: "module" });
+      worker = new Worker("./assets/js/python-worker.js?v=8", { type: "module" });
       const runningWorker = worker;
       worker.addEventListener("message", event => {if (worker === runningWorker) handleWorkerMessage(event);});
-      worker.addEventListener("error", () => {if (worker !== runningWorker) return;cancelRun();finishWithError("Không khởi động được môi trường Python.");});
+      worker.addEventListener("error", () => {if (worker !== runningWorker) return;cancelRun();finishWithError("Không khởi động được môi trường Python. Hãy kiểm tra mạng rồi bấm chạy lại.");});
     }
     return worker;
   }
@@ -420,6 +432,22 @@
     });
   }
 
+  function renderPlots(plots) {
+    extraCharts.forEach((chart) => chart.remove());
+    extraCharts = [];
+    els.chart.hidden = !plots.length;
+    if (!plots.length) { els.chart.removeAttribute("src"); return; }
+    els.chart.src = `data:image/png;base64,${plots[0]}`;
+    extraCharts = plots.slice(1).map((plot, index) => {
+      const chart = document.createElement("img");
+      chart.className = "python-chart";
+      chart.alt = `Biểu đồ ${index + 2} do mã Python tạo`;
+      chart.src = `data:image/png;base64,${plot}`;
+      return chart;
+    });
+    if (extraCharts.length) els.chart.after(...extraCharts);
+  }
+
   function handleWorkerMessage(event) {
     const message = event.data;
     if (message.runId !== activeRunId) return;
@@ -439,7 +467,11 @@
     els.run.disabled = false;
     els.runInput.disabled = false;
     if (message.type === "fatal") {
-      finishWithError(message.error);
+      // A failed download or a damaged runtime would fail every later run too.
+      cancelRun();
+      finishWithError(/fetch|network|load|import/i.test(message.error)
+        ? `Chưa tải được Python hoặc thư viện. Hãy kiểm tra mạng rồi bấm chạy lại. (${message.error})`
+        : `Môi trường Python gặp sự cố và đã được khởi động lại. Hãy bấm chạy lại. (${message.error})`);
       return;
     }
 
@@ -480,10 +512,7 @@
       renderList();
     }
 
-    if (message.plot) {
-      els.chart.src = `data:image/png;base64,${message.plot}`;
-      els.chart.hidden = false;
-    }
+    renderPlots(message.plots || (message.plot ? [message.plot] : []));
     renderPractice();
   }
 
@@ -515,7 +544,7 @@
     els.tests.innerHTML = "";
     document.getElementById("pythonResults").hidden = false;
     document.getElementById("pythonTestPanel").hidden = mode !== "tests";
-    els.chart.hidden = true;
+    renderPlots([]);
     els.output.textContent = "Đang chuẩn bị…";
     setStatus("Đang chạy", "running");
     activeRunId += 1;
@@ -631,6 +660,20 @@
     cancelRun();els.output.textContent = "Đã dừng chương trình. Mã đang viết được giữ lại.";
     setStatus("Đã dừng", "ready");renderPractice();
   });
+  // Another tab saved: adopt its state instead of overwriting it with this tab's old copy.
+  window.addEventListener("storage", (event) => {
+    if (event.key !== storageKey || !currentId || studyStopped) return;
+    const previous = JSON.stringify(state.practice.session);
+    state = loadState();
+    const target = state.practice.session?.exerciseId || currentId;
+    if (target !== currentId || JSON.stringify(state.practice.session) !== previous) {selectExercise(target, false);return;}
+    state.currentId = currentId;
+    const code = session()?.code ?? state.code[currentId] ?? "";
+    if (code !== els.editor.value) setEditorValue(code);
+    const input = session()?.input ?? state.input[currentId];
+    if (input !== undefined && input !== els.input.value) els.input.value = input;
+    renderList();renderPractice();
+  });
   setInterval(checkDeadline, 500);
   document.addEventListener("visibilitychange", checkDeadline);
   window.addEventListener("pagehide", saveCurrentCode);
@@ -744,9 +787,10 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${currentExercise()?.title.split(" · ")[0] || "bai-python"}.py`;
+    // Plain ASCII name: some systems replace accented download names with "download".
+    link.download = `${fold(currentExercise()?.title.split(" · ")[0] || "bai-python").replace(/[^a-z0-9.]+/g, "-")}.py`;
     link.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
     setStatus("Đã tải file Python", "success");
   });
   els.hint.addEventListener("click", () => {

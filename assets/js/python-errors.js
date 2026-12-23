@@ -71,6 +71,9 @@
       unreadable:Object.prototype.hasOwnProperty.call(files,wrongFile[0]) && typeof files[wrongFile[0]] !== 'string',
       ...outputDifference(files[wrongFile[0]],wrongFile[1],true),
     } : null;
+    if (difference && result.promptlessOutput !== undefined && result.promptlessOutput !== result.output
+      && !outputDifference(result.promptlessOutput, test.output || '', false, test.preserveBlankLines))
+      difference.help = 'Kết quả tính đã đúng, nhưng chương trình còn in lời nhắc viết trong input("..."). Đề không yêu cầu lời nhắc, hãy để input() trống rồi chạy lại.';
     const briefError = result.diagnostic ? explain(result.diagnostic).title : result.error;
     return {label:test.label, passed:!result.error && !result.checkError && (mode === 'single' || (!difference && !wrongFile)),
       error:briefError || result.checkError || (difference ? 'Đầu ra chưa khớp.' : '') || (fileDifference ? `Tệp ${wrongFile[0]} chưa đúng.` : ''),
@@ -91,6 +94,10 @@ class _IT1140Output(_it_io.StringIO):
         return super().write(text)
 
 def _it1140_diagnostic(exc, code):
+    # Drop the runner's own frames so the traceback starts at the learner's file.
+    trace = exc.__traceback__
+    while trace and trace.tb_frame.f_code.co_filename != "main.py":
+        trace = trace.tb_next
     lines = code.splitlines()
     _it_linecache.cache["main.py"] = (len(code), None, [line + "\n" for line in lines], "main.py")
     line = getattr(exc, "lineno", None) if isinstance(exc, SyntaxError) else None
@@ -104,7 +111,7 @@ def _it1140_diagnostic(exc, code):
         column = len(lines[line - 1].encode("utf-8")[:byte_offset].decode("utf-8", "ignore")) + 1 if byte_offset is not None and 0 < line <= len(lines) else None
     return {"type": type(exc).__name__, "message": str(getattr(exc, "msg", exc))[:8000],
             "line": line, "column": column, "source": lines[line - 1][:2000] if isinstance(line, int) and 0 < line <= len(lines) else "",
-            "traceback": "".join(_it_traceback.format_exception(type(exc), exc, exc.__traceback__))[-16000:]}
+            "traceback": "".join(_it_traceback.format_exception(type(exc), exc, trace))[-16000:]}
 `;
   const caseFileNames = tests => [...new Set(tests.flatMap(test => [...Object.keys(test.files || {}), ...Object.keys(test.expectedFiles || {})]))];
   root.IT1140PythonErrors = { explain, outputDifference, compareCase, caseFileNames, pythonHelpers };
