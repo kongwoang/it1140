@@ -6,10 +6,10 @@
 
 - 2.096 câu, thêm 956 câu so với mốc 1.140; giữ nguyên toàn bộ ID cũ.
 - 1.242 câu một đáp án, 758 câu điền số, 96 câu chọn nhiều đáp án.
-- Sau lượt rà soát toàn bộ: **1.388 câu Dễ, 703 câu Vừa, 5 câu Khó**; không ép mỗi chương phải có câu Khó để đủ nhãn. Thống kê 604/1.223/269 của đợt mở rộng trước đó không còn là phân bố hiện tại.
+- Sau lượt phân loại lại ngày 23/12/2026: **1.271 câu Dễ, 762 câu Vừa, 63 câu Khó** (trước đó là 1.388/703/5); không ép mỗi chương phải có câu Khó để đủ nhãn. Thống kê 604/1.223/269 của đợt mở rộng trước đó không còn là phân bố hiện tại.
 - Phân lại nhãn của 699 câu cũ; sửa phương án nhiễu của 87 câu; xử lý các câu thiếu tiền đề hoặc diễn đạt lệch kiểu hỏi. Số đếm sửa phương án nhiễu không gồm các câu sửa riêng cả đề và lựa chọn.
 - Mỗi chương có 8 câu nhiều đáp án: 2–3 lựa chọn đúng trong 4 lựa chọn. Câu hỏi không tiết lộ số đáp án đúng. Chọn đủ, không chọn thừa mới được chấm đúng.
-- Bản công khai hiện có 200 bài thực hành: 70 bài đã có và 130 bài bổ sung. Việc thêm 956 câu ôn tập không có nghĩa là thêm 956 bài lập trình phải nộp.
+- Bản công khai hiện có 208 bài thực hành: 70 bài theo tài liệu giảng viên, 130 bài bổ sung và 8 bài Ôn thi Thực hành. Việc thêm 956 câu ôn tập không có nghĩa là thêm 956 bài lập trình phải nộp.
 
 ## Ma trận nội dung và số lượng hiện tại
 
@@ -48,6 +48,8 @@ Các chủ đề nhỏ vẫn được giữ trong JSON phục vụ biên tập, 
 - **Dễ (1):** nhớ/nhận biết hoặc áp dụng một quy tắc quen thuộc, không có chuỗi suy luận đáng kể.
 - **Vừa (2):** áp dụng kiến thức vào dữ kiện mới, chọn nhánh, xử lý một quy tắc biên, phân biệt hai khái niệm hay nhầm.
 - **Khó (3):** phối hợp các quy tắc, theo dõi nhiều thay đổi trạng thái, vòng lồng/đệ quy, tìm phản ví dụ hoặc tổng hợp nhiều điều kiện.
+
+Các câu cùng khuôn đề phải cùng mức; chỉ hạ một mức khi dữ kiện làm bài suy biến, ví dụ vòng lặp không chạy lần nào hoặc danh sách rỗng.
 
 Độ dài đề, từ lạ, việc chọn nhiều đáp án và việc học thuộc một con số không tự tạo mức Khó. Một câu chỉ có một phép tra/đếm vẫn được gắn Dễ dù thuộc chương cuối. Không ép ba mức phải có cùng số câu hoặc biến mọi câu thành câu khó.
 
