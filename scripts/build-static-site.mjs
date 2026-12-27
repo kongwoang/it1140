@@ -7,6 +7,8 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
+import { copySlides, slides } from "./lecture-slides.mjs";
+
 const root = resolve(import.meta.dirname, "..");
 const out = resolve(root, "_site"); // Generated Pages artifact only, never the source tree.
 const rootFiles = ["index.html", "sw.js", "manifest.webmanifest", "404.html", "robots.txt", "sitemap.xml", "CNAME", ".nojekyll"];
@@ -58,6 +60,7 @@ await rm(out, { recursive: true, force: true });
 await mkdir(resolve(out, "data/subjects"), { recursive: true });
 for (const file of rootFiles) await cp(resolve(root, file), resolve(out, file));
 await cp(resolve(root, "assets"), resolve(out, "assets"), { recursive: true });
+await copySlides(root, out, page);
 
 // Publish data without indentation or the fields only editors use.
 const compact = {
@@ -114,10 +117,10 @@ async function audit(dir, prefix = "") {
     const path = prefix + entry.name;
     assert.ok(!entry.isSymbolicLink(), `Symlink in public artifact: ${path}`);
     if (entry.isDirectory()) {
-      assert.ok(["assets", "assets/js", "assets/css", "assets/img", "data", "data/subjects"].includes(path), `Unexpected directory: ${path}`);
+      assert.ok(["assets", "assets/js", "assets/css", "assets/img", "data", "data/subjects", "slides"].includes(path), `Unexpected directory: ${path}`);
       await audit(resolve(dir, entry.name), path + "/");
     } else {
-      const expected = [...rootFiles, ...runtimeData.map((file) => "data/" + file)];
+      const expected = [...rootFiles, ...slides, ...runtimeData.map((file) => "data/" + file)];
       assert.ok(expected.includes(path) || /^assets\/(?:js\/[^/]+\.js|css\/[^/]+\.css|img\/[^/]+\.(?:svg|png))$/.test(path), `Unexpected public file: ${path}`);
     }
   }
@@ -127,4 +130,4 @@ for (const [path, address] of stamped) {
   assert.ok(address.endsWith(digest(await readFile(resolve(out, path)))), `Stale address: ${path}`);
 }
 
-console.log(`Pages artifact ${version} verified: ${bank.questions.length} questions, ${python.exercises.length} Python exercises; no backend or private authoring files.`);
+console.log(`Pages artifact ${version} verified: ${bank.questions.length} questions, ${python.exercises.length} Python exercises, ${slides.length} lecture PDFs; no backend or private authoring files.`);

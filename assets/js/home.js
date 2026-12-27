@@ -10,7 +10,6 @@
     const question = bank.byId.get(state.currentId);
     const started = Object.keys(state.submitted).length > 0;
     $("resume").hidden = !question || !started;
-    $("firstSteps").hidden = started;
     if (!question) return;
     const chapter = bank.chapters.find((item) => item.id === bank.chapterOf(question));
     const place = bank.byChapter.get(chapter.id).indexOf(question) + 1;
@@ -39,9 +38,8 @@
 
     $("practiceNote").textContent = all.done
       ? `Đã làm ${Q.formatNumber(all.done)}/${Q.formatNumber(all.total)} câu`
-      : `${Q.formatNumber(all.total)} câu, 12 chương`;
+      : `${Q.formatNumber(all.total)} câu`;
     $("mistakesNote").textContent = all.wrong ? `${Q.formatNumber(all.wrong)} câu đang chờ` : "Chưa có câu nào";
-    $("mistakesLink").classList.toggle("is-empty", !all.wrong);
 
     const exam = state.exam;
     const last = state.examHistory.at(-1);

@@ -1,6 +1,6 @@
 # IT1140 · Bản thương mại trên VPS/AWS/Azure
 
-> **Đã dừng bán.** Thư mục này được giữ nguyên để tham khảo và không còn được kiểm tra tự động. Bước dựng của nó lấy giao diện từ `index.html` và `assets/` của commit `7dbac94`; giao diện hiện tại đã khác nên phải dựng từ commit đó, hoặc sửa lại `build.mjs` trước khi dùng tiếp.
+> **Đã dừng bán.** Thư mục này được giữ nguyên để tham khảo và không còn được kiểm tra tự động. Bước dựng của nó lấy giao diện từ `index.html` và `assets/` của commit `3e9e340`; giao diện hiện tại đã khác nên phải dựng từ commit đó, hoặc sửa lại `build.mjs` trước khi dùng tiếp.
 
 Bản chuẩn: **Node.js 24+ + PostgreSQL 17 + SMTP + Caddy HTTPS**. Không cần Supabase. Giá server **20.000đ một lần**, quyền IT1140 không tự hết hạn. **MB + SePay HMAC webhook**; mặc định tắt thanh toán. GitHub Pages vẫn dùng bản tĩnh, không chạy backend này. Theo yêu cầu ngày 20/10/2026, bộ 2.096 câu đã rà soát và 200 bài Python được đồng bộ vào dữ liệu công khai.
 

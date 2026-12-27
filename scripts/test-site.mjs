@@ -7,7 +7,7 @@ import { extname, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
 const root = resolve(import.meta.dirname, "../_site");
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf" };
 const server = createServer(async (request, response) => {
   const path = new URL(request.url, "http://localhost").pathname.replace(/\/$/, "/index.html");
   try {
@@ -50,7 +50,6 @@ try {
   /* From the home page into a chapter. */
   await page.goto(home);
   assert.equal(await page.locator(".chapter-row").count(), 12);
-  assert.ok(await page.locator("#firstSteps").isVisible(), "New learners see how to start");
   await page.click('[data-chapter="chuong-9"]');
   await page.waitForSelector("#choiceList > *");
   await shows("#questionCount", "Câu 1/158");
@@ -128,6 +127,18 @@ try {
   await shows("#exerciseTitle", "1.2.2");
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, "No sideways scrolling on a phone");
 
+  /* Slides: every chapter opens and downloads its own file. */
+  await context.setOffline(false);
+  await page.click('[data-tab="slides"]');
+  await page.waitForSelector(".slide-open");
+  assert.equal(await page.locator(".slide-open:visible").count(), 12);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, "The slide list fits a phone");
+  const slide = await page.evaluate(async () => {
+    const response = await fetch(document.querySelector(".slide-open").href);
+    return [response.status, response.headers.get("content-type")];
+  });
+  assert.deepEqual(slide, [200, "application/pdf"]);
+
   /* A save can hold exercises that were later removed: keep the save, count only what is listed. */
   await page.goto("about:blank");
   await page.goto(home);
@@ -140,7 +151,7 @@ try {
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("it1140-python-lab:v4")).code["py-removed"]), "x = 1");
 
   assert.deepEqual(failures, []);
-  console.log("OK: home, chapter practice by keyboard, review list, mock exam, saved progress, offline use and Python exercises.");
+  console.log("OK: home, chapter practice by keyboard, review list, mock exam, saved progress, offline use, Python exercises and slides.");
 } finally {
   await browser.close();
   server.close();

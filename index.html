@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tin học đại cương – IT1140</title>
-    <meta name="description" content="Ôn Tin học đại cương IT1140 miễn phí: 2.096 câu trắc nghiệm theo 12 chương có giải thích, thi thử tính giờ và 153 bài Python chạy ngay trên trình duyệt." />
+    <meta name="description" content="Ôn Tin học đại cương IT1140 miễn phí: 2.096 câu trắc nghiệm có giải thích, thi thử tính giờ, 153 bài Python chạy ngay trên trình duyệt và slide 12 chương." />
     <meta name="theme-color" content="#0f766e" />
     <link rel="canonical" href="https://it1140.hoangpc.io.vn/" />
     <meta property="og:type" content="website" />
@@ -21,7 +21,7 @@
       // Before first paint: open the view in the address and use the saved theme.
       (function () {
         var page = document.documentElement;
-        var views = { "trac-nghiem": "quiz", "thi-thu": "exam", python: "python" };
+        var views = { "trac-nghiem": "quiz", "thi-thu": "exam", python: "python", slide: "slides" };
         page.dataset.view = views[location.hash.slice(1).split("/")[0]] || "home";
         var theme = null;
         try { theme = localStorage.getItem("it1140-theme"); } catch (error) {}
@@ -37,15 +37,16 @@
     <a class="skip-link" id="skipLink" href="#homeView">Đến nội dung</a>
 
     <header class="topbar">
-      <a class="brand" href="#trang-chu">
+      <a class="brand" href="#trang-chu" title="Về trang chủ">
         <img src="./assets/img/icon.svg" alt="" width="32" height="32" />
         <span class="brand-text"><strong>Tin học đại cương</strong><small>IT1140</small></span>
       </a>
       <nav class="tabs" aria-label="Khu vực học tập">
         <a href="#trang-chu" data-tab="home">Trang chủ</a>
-        <a href="#trac-nghiem" data-tab="quiz">Luyện câu hỏi</a>
+        <a href="#trac-nghiem" data-tab="quiz">Trắc nghiệm</a>
         <a href="#thi-thu" data-tab="exam">Thi thử<span class="tab-clock" id="examTabClock" hidden></span></a>
         <a href="#python" data-tab="python">Python</a>
+        <a href="#slide" data-tab="slides">Slide</a>
       </nav>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Giao diện tối" title="Đổi giao diện sáng hoặc tối">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
@@ -61,8 +62,8 @@
     <!-- Trang chủ -->
     <main class="view home" id="homeView" data-panel="home" tabindex="-1">
       <section class="intro">
-        <h1>Hôm nay bạn muốn học gì?</h1>
-        <p>2.096 câu trắc nghiệm có giải thích và 153 bài Python chạy ngay trên trình duyệt. Miễn phí, không cần đăng nhập, tiến độ tự lưu trên máy này.</p>
+        <h1>Ôn tập Tin học đại cương</h1>
+        <p>2.096 câu trắc nghiệm, 153 bài Python và slide 12 chương.</p>
       </section>
 
       <section class="resume" id="resume" hidden>
@@ -74,36 +75,12 @@
       </section>
 
       <nav class="starts" aria-label="Cách học">
-        <a class="start" href="#trac-nghiem">
-          <strong>Luyện câu hỏi</strong>
-          <span>Chọn đáp án, xem đúng sai và giải thích ngay.</span>
-          <small id="practiceNote">2.096 câu, 12 chương</small>
-        </a>
-        <a class="start" id="mistakesLink" href="#trac-nghiem/cau-sai">
-          <strong>Làm lại câu sai</strong>
-          <span>Câu từng làm sai nằm ở đây cho tới khi bạn làm đúng.</span>
-          <small id="mistakesNote">Chưa có câu nào</small>
-        </a>
-        <a class="start" href="#thi-thu">
-          <strong>Thi thử</strong>
-          <span>Đề ngẫu nhiên, có đồng hồ, nộp bài rồi mới biết điểm.</span>
-          <small id="examNote">Chưa thi lần nào</small>
-        </a>
-        <a class="start" href="#python">
-          <strong>Thực hành Python</strong>
-          <span>Viết mã ngay trên trang, máy chấm từng ca kiểm tra.</span>
-          <small id="pythonNote" data-total="153">153 bài</small>
-        </a>
+        <a class="start" href="#trac-nghiem"><strong>Trắc nghiệm</strong><small id="practiceNote">2.096 câu</small></a>
+        <a class="start" id="mistakesLink" href="#trac-nghiem/cau-sai"><strong>Làm lại câu sai</strong><small id="mistakesNote">Chưa có câu nào</small></a>
+        <a class="start" href="#thi-thu"><strong>Thi thử</strong><small id="examNote">Chưa thi lần nào</small></a>
+        <a class="start" href="#python"><strong>Python</strong><small id="pythonNote" data-total="153">153 bài</small></a>
+        <a class="start" href="#slide"><strong>Slide bài giảng</strong><small>12 chương</small></a>
       </nav>
-
-      <section class="steps" id="firstSteps">
-        <h2>Lần đầu vào đây?</h2>
-        <ol>
-          <li><strong>Chọn một chương bên dưới</strong> và làm lần lượt. Sai thì đọc giải thích rồi đi tiếp.</li>
-          <li><strong>Cuối buổi, mở Làm lại câu sai</strong> và làm tới khi danh sách trống.</li>
-          <li><strong>Gần ngày thi, làm Thi thử</strong> để quen áp lực thời gian và biết chương nào còn yếu.</li>
-        </ol>
-      </section>
 
       <section aria-labelledby="chapterHeading">
         <h2 id="chapterHeading">Luyện theo chương</h2>
@@ -207,38 +184,23 @@
         </ol>
       </section>
 
-      <section class="help" aria-labelledby="helpHeading">
-        <h2 id="helpHeading">Câu hỏi thường gặp</h2>
-        <details>
-          <summary>Tiến độ được lưu ở đâu? Đổi sang máy khác thì sao?</summary>
-          <p>Tiến độ nằm trong trình duyệt của máy này, không gửi đi đâu. Xóa dữ liệu trình duyệt là mất. Để chuyển sang máy khác hoặc giữ một bản dự phòng, tải tệp tiến độ về rồi nhập lại ở máy kia.</p>
-          <div class="button-row">
-            <button type="button" class="btn" id="exportBtn">Tải tệp tiến độ</button>
-            <button type="button" class="btn" id="importBtn">Nhập tiến độ</button>
-            <input type="file" id="importFile" accept=".json,application/json" hidden />
-          </div>
-        </details>
-        <details>
-          <summary>Mất mạng có học được không?</summary>
-          <p>Có. Sau lần mở đầu tiên, phần câu hỏi và thi thử dùng được khi không có mạng. Phần Python cần mạng ở lần chạy đầu để tải bộ chạy mã, các lần sau dùng lại bản đã tải.</p>
-        </details>
-        <details>
-          <summary>Có phím tắt không?</summary>
-          <p>Khi làm câu hỏi: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn, <kbd>Enter</kbd> để kiểm tra rồi sang câu tiếp, <kbd>←</kbd> <kbd>→</kbd> để đổi câu. Khi viết Python: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> để chạy và chấm.</p>
-        </details>
+      <section class="backup" aria-label="Tiến độ">
+        <span>Tiến độ tự lưu trên máy này.</span>
+        <button type="button" class="text-btn" id="exportBtn">Tải tệp tiến độ</button>
+        <button type="button" class="text-btn" id="importBtn">Nhập tiến độ</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
       </section>
     </main>
 
-    <!-- Luyện câu hỏi -->
+    <!-- Trắc nghiệm -->
     <main class="view study" id="quizView" data-panel="quiz" tabindex="-1">
-      <h1 class="sr-only">Luyện câu hỏi</h1>
+      <h1 class="sr-only">Trắc nghiệm</h1>
       <section class="toolbar" id="toolbar" aria-label="Chọn câu hỏi">
         <div class="mode-row">
           <div class="segmented" role="group" aria-label="Cách học">
             <button type="button" data-mode="practice" aria-pressed="true">Luyện tập</button>
             <button type="button" data-mode="review" aria-pressed="false">Xem đáp án</button>
           </div>
-          <p id="modeHelp">Chọn đáp án rồi bấm Kiểm tra để xem giải thích ngay.</p>
         </div>
         <div class="filters">
           <label class="field chapter-field"><span>Chương</span><select id="chapterFilter" aria-label="Chương"></select></label>
@@ -269,11 +231,10 @@
             <button type="button" class="text-btn" id="retryBtn" hidden>Làm lại câu này</button>
           </article>
           <div class="action-bar" id="quizActions">
-            <button type="button" class="btn" id="prevBtn">Trước</button>
-            <button type="button" class="btn primary" id="submitBtn" disabled>Kiểm tra</button>
-            <button type="button" class="btn" id="skipBtn">Bỏ qua</button>
+            <button type="button" class="btn" id="prevBtn" title="Phím ←">Trước</button>
+            <button type="button" class="btn primary" id="submitBtn" title="Phím Enter" disabled>Kiểm tra</button>
+            <button type="button" class="btn" id="skipBtn" title="Phím →">Bỏ qua</button>
           </div>
-          <p class="key-hint">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> chọn, <kbd>Enter</kbd> kiểm tra và sang câu, <kbd>←</kbd> <kbd>→</kbd> đổi câu</p>
         </section>
 
         <aside class="rail" aria-label="Tiến độ">
@@ -307,7 +268,7 @@
     <main class="view exam" id="examView" data-panel="exam" data-stage="setup" tabindex="-1">
       <section class="exam-setup" data-exam="setup">
         <h1>Thi thử</h1>
-        <p class="lead">Câu hỏi được chọn ngẫu nhiên, chia theo số câu của từng chương. Nộp bài rồi mới hiện điểm và đáp án. Đóng trang vẫn giữ bài làm, nhưng đồng hồ vẫn chạy.</p>
+        <p class="lead">Nộp bài rồi mới hiện điểm và đáp án. Đóng trang thì đồng hồ vẫn chạy.</p>
         <form class="card exam-form" id="examForm">
           <label class="field"><span>Phạm vi</span><select id="examChapter" name="chapter"></select></label>
           <fieldset class="options">
@@ -491,7 +452,6 @@
               </div>
               <ul id="pythonWarnings" class="python-warnings" aria-live="polite" hidden></ul>
               <div class="editor-actions">
-                <span class="editor-shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> để kiểm tra</span>
                 <button type="button" class="btn" id="stopPythonBtn" hidden>Dừng chạy</button>
                 <button type="button" class="btn" id="runPythonInputBtn" title="Chạy với dữ liệu nhập bên dưới, không chấm">Chạy thử</button>
                 <button type="button" class="btn primary" id="runPythonBtn" title="Ctrl + Enter">Chạy và kiểm tra</button>
@@ -532,6 +492,109 @@
           </div>
         </div>
       </section>
+    </main>
+
+    <!-- Slide bài giảng -->
+    <main class="view slides" id="slidesView" data-panel="slides" tabindex="-1">
+      <h1>Slide bài giảng</h1>
+      <ol class="slide-list">
+        <li>
+          <a class="slide-open" href="./slides/chuong-1.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">1</span>
+            <strong>Thông tin và dữ liệu</strong>
+            <small>85 trang · 2,6 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-1.pdf" download="IT1140-Chuong-1.pdf" aria-label="Tải về slide chương 1">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-2.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">2</span>
+            <strong>Hệ thống máy tính</strong>
+            <small>86 trang · 8,4 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-2.pdf" download="IT1140-Chuong-2.pdf" aria-label="Tải về slide chương 2">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-3.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">3</span>
+            <strong>Internet và an toàn thông tin</strong>
+            <small>165 trang · 17,8 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-3.pdf" download="IT1140-Chuong-3.pdf" aria-label="Tải về slide chương 3">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-4.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">4</span>
+            <strong>Thuật toán</strong>
+            <small>77 trang · 1,3 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-4.pdf" download="IT1140-Chuong-4.pdf" aria-label="Tải về slide chương 4">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-5.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">5</span>
+            <strong>Giới thiệu Python</strong>
+            <small>76 trang · 3,1 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-5.pdf" download="IT1140-Chuong-5.pdf" aria-label="Tải về slide chương 5">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-6.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">6</span>
+            <strong>Luồng điều khiển</strong>
+            <small>64 trang · 3,1 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-6.pdf" download="IT1140-Chuong-6.pdf" aria-label="Tải về slide chương 6">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-7.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">7</span>
+            <strong>Hàm</strong>
+            <small>80 trang · 3,4 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-7.pdf" download="IT1140-Chuong-7.pdf" aria-label="Tải về slide chương 7">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-8.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">8</span>
+            <strong>Chuỗi ký tự</strong>
+            <small>27 trang · 1,7 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-8.pdf" download="IT1140-Chuong-8.pdf" aria-label="Tải về slide chương 8">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-9.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">9</span>
+            <strong>List và tuple</strong>
+            <small>64 trang · 2,5 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-9.pdf" download="IT1140-Chuong-9.pdf" aria-label="Tải về slide chương 9">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-10.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">10</span>
+            <strong>Mô-đun và tệp</strong>
+            <small>84 trang · 2,3 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-10.pdf" download="IT1140-Chuong-10.pdf" aria-label="Tải về slide chương 10">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-11.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">11</span>
+            <strong>Đồ họa trong Python</strong>
+            <small>65 trang · 2,9 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-11.pdf" download="IT1140-Chuong-11.pdf" aria-label="Tải về slide chương 11">Tải về</a>
+        </li>
+        <li>
+          <a class="slide-open" href="./slides/chuong-12.pdf" target="_blank" rel="noopener">
+            <span class="chapter-no">12</span>
+            <strong>Các xu hướng công nghệ mới</strong>
+            <small>63 trang · 4,9 MB</small>
+          </a>
+          <a class="btn" href="./slides/chuong-12.pdf" download="IT1140-Chuong-12.pdf" aria-label="Tải về slide chương 12">Tải về</a>
+        </li>
+      </ol>
     </main>
 
     <footer class="site-footer">

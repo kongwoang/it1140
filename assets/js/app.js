@@ -4,8 +4,8 @@
   const Q = root.IT1140Quiz;
   const PYTHON_KEY = "it1140-python-lab:v4";
   const THEME_KEY = "it1140-theme";
-  const ROUTES = { "trang-chu": "home", "trac-nghiem": "quiz", "thi-thu": "exam", python: "python" };
-  const TITLES = { home: "", quiz: "Luyện câu hỏi", exam: "Thi thử", python: "Thực hành Python" };
+  const ROUTES = { "trang-chu": "home", "trac-nghiem": "quiz", "thi-thu": "exam", python: "python", slide: "slides" };
+  const TITLES = { home: "", quiz: "Trắc nghiệm", exam: "Thi thử", python: "Thực hành Python", slides: "Slide bài giảng" };
   // Where this tab is looking. Another tab must not move it.
   const LOCAL_FIELDS = ["mode", "chapter", "difficulty", "status", "query", "currentId", "shuffleSeed"];
 

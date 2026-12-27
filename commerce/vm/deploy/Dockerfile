@@ -6,6 +6,8 @@ COPY commerce/vm ./commerce/vm
 COPY commerce/public ./commerce/public
 COPY commerce/payments.mjs ./commerce/payments.mjs
 COPY assets ./assets
+COPY slides ./slides
+COPY scripts/lecture-slides.mjs ./scripts/lecture-slides.mjs
 COPY index.html ./index.html
 RUN node commerce/vm/build.mjs
 

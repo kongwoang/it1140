@@ -6,10 +6,6 @@
   const V = root.IT1140QuestionView;
   const $ = (id) => document.getElementById(id);
   const MAP_PAGE = 60;
-  const MODE_HELP = {
-    practice: "Chọn đáp án rồi bấm Kiểm tra để xem giải thích ngay.",
-    review: "Đáp án và giải thích hiện sẵn. Dùng để đọc nhanh trước khi thi.",
-  };
   const STATUS_LABELS = { all: "Tất cả", new: "Chưa làm", wrong: "Cần ôn lại", pinned: "Đã ghim" };
 
   // The questions being gone through. It is fixed when a filter changes, so answering
@@ -129,7 +125,6 @@
     const active = [state.mode === "review", state.difficulty !== "all", state.status !== "all", Boolean(state.query.trim()), Boolean(state.shuffleSeed)].filter(Boolean).length;
     $("filterToggle").textContent = active ? `Tùy chọn (${active})` : "Tùy chọn";
     for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
-    $("modeHelp").textContent = MODE_HELP[state.mode];
   }
 
   function renderActions() {
@@ -224,7 +219,7 @@
     if (App.view === "quiz") {
       App.setAddress(state.chapter === "all" ? "#trac-nghiem" : `#trac-nghiem/${state.chapter}`);
       const chapter = bank.chapters.find((entry) => entry.id === state.chapter);
-      App.setTitle(chapter ? `Chương ${chapter.number} · ${chapter.name}` : "Luyện câu hỏi");
+      App.setTitle(chapter ? `Chương ${chapter.number} · ${chapter.name}` : "Trắc nghiệm");
     }
   }
 
