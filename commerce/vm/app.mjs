@@ -9,7 +9,7 @@ import { previewRoute,previewSummary } from './preview.mjs';
 import { emailAddress } from './identity.mjs';
 export { emailAddress } from './identity.mjs';
 
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
+const mime={'.pdf':'application/pdf','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8'}});
 function secure(response,origin){
   const h=new Headers(response.headers);
@@ -187,7 +187,7 @@ export function createApp({pool,cfg,sendMail,botVerifier=verifyBot,publicRoot=re
       try{await guard(pool,jar[names.session],{browserToken:jar[names.browser],paid:true});}catch(e){if(e instanceof Fault)return Response.redirect(cfg.origin+'/',303);throw e;}file='learn.html';
     }
     const allowed=['index.html','preview.html','account.js','account.css','commerce-sw.js','commerce-access.js','study-client.js','legal.html','python-sandbox.html','python-sandbox.js','python-sandbox-frame.js'];
-    if(file!=='learn.html'&&!allowed.includes(file)&&!/^assets\/(css|js)\/[a-z0-9-]+\.(css|js)$/.test(file))throw new Fault(404,'not_found');
+    if(file!=='learn.html'&&!allowed.includes(file)&&!/^slides\/chuong-(?:[1-9]|1[0-2])\.pdf$/.test(file)&&!/^assets\/(css|js)\/[a-z0-9-]+\.(css|js)$/.test(file))throw new Fault(404,'not_found');
     // Never expose the original client-side grading code through a spare URL.
     if(file==='assets/js/quiz-app.js'||file==='assets/js/python-worker.js')throw new Fault(404,'not_found');
     let content;try{content=await readFile(resolve(publicRoot,file));}catch(e){if(e.code==='ENOENT')throw new Fault(404,'not_found');throw e;}

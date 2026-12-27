@@ -124,8 +124,9 @@
     document.querySelectorAll('#questionMap button[data-question-id]').forEach(button=>button.classList.toggle('is-answered',hasAnswer(answers()[button.dataset.questionId],cache.get(button.dataset.questionId))));
   }
   function tabs(){
-    function activate(view){state.view=view;document.querySelectorAll('[data-section-view]').forEach(v=>v.hidden=v.id!==view);document.querySelectorAll('.section-tab').forEach(t=>{t.classList.toggle('is-active',t.dataset.view===view);t.setAttribute('aria-pressed',String(t.dataset.view===view));});document.querySelector('.top-actions').hidden=view!=='quizView';$('skipStudy').href=view==='pythonLabView'?'#pythonEditor':'#questionText';save();if(view==='pythonLabView')window.dispatchEvent(new CustomEvent('python-lab:visible'));}
-    document.querySelectorAll('.section-tab').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.view)));activate(state.view==='pythonLabView'?'pythonLabView':'quizView');
+    const destinations={quizView:'#questionText',pythonLabView:'#pythonEditor',lectureSlidesView:'#lectureSlidesTitle'};
+    function activate(view){state.view=view;document.querySelectorAll('[data-section-view]').forEach(v=>v.hidden=v.id!==view);document.querySelectorAll('.section-tab').forEach(t=>{t.classList.toggle('is-active',t.dataset.view===view);t.setAttribute('aria-pressed',String(t.dataset.view===view));});document.querySelector('.top-actions').hidden=view!=='quizView';$('skipStudy').href=destinations[view];save();if(view==='pythonLabView')window.dispatchEvent(new CustomEvent('python-lab:visible'));}
+    document.querySelectorAll('.section-tab').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.view)));activate(Object.hasOwn(destinations,state.view)?state.view:'quizView');
   }
   try{
     await window.IT1140Study.ready;catalogue=await api('/api/course/catalog');key='it1140-commerce-quiz:v3:'+catalogue.userScope;

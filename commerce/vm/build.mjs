@@ -1,3 +1,4 @@
+import { copySlides, slides } from '../../scripts/lecture-slides.mjs';
 import { mkdir,readFile,writeFile,cp,readdir,rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
@@ -26,9 +27,10 @@ const style=await readFile(resolve(root,'assets/css/app.css'),'utf8');
 await writeFile(resolve(out,'assets/css/app.css'),style+`\n.study-block{position:fixed;inset:0;z-index:9999;background:#edf5f2f5;display:grid;place-items:center;padding:24px}.study-block section{max-width:480px;background:white;border:1px solid #b8d4c8;border-radius:16px;padding:28px}.study-block p{line-height:1.7}.choice input{accent-color:#0f766e}.question-map select{grid-column:1/-1;max-width:100%}\n`);
 await writeFile(resolve(out,'assets/css/app.css'),(await readFile(resolve(out,'assets/css/app.css'),'utf8'))+`\n.preview-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px;border:1px solid #bbd9cb;border-radius:12px;background:#e7f3ed;color:#173f32}.preview-banner a{font-weight:700;color:#075e50;text-decoration:underline}\n`);
 let html=await readFile(resolve(root,'index.html'),'utf8');
+await copySlides(root, out, html);
 html=html.replace('<script src="./assets/js/question-content.js','<script src="/commerce-access.js" defer></script>\n    <script src="/study-client.js" defer></script>\n    <script src="/python-sandbox.js" defer></script>\n    <script src="./assets/js/question-content.js');
-assert.equal(html.split('./assets/js/quiz-app.js?v=11').length,2);
-html=html.replace('./assets/js/quiz-app.js?v=11','/assets/js/commerce-quiz.js');
+assert.equal(html.split('./assets/js/quiz-app.js?v=12').length,2);
+html=html.replace('./assets/js/quiz-app.js?v=12','/assets/js/commerce-quiz.js');
 html=html.replace('<div class="top-actions">','<div class="top-actions"><a class="ghost-btn" href="/">Tài khoản</a>');
 // The brand remains a route back to the account when quiz actions are hidden.
 html=html.replace('<h1 id="subjectTitle">Tin học đại cương</h1>','<h1><a id="subjectTitle" href="/" title="Về tài khoản">Tin học đại cương</a></h1>');
@@ -85,8 +87,8 @@ for(const name of ['index.html','learn.html','preview.html','python-sandbox.html
 async function audit(dir,prefix=''){
   for(const entry of await readdir(dir,{withFileTypes:true})){
     const p=prefix+entry.name;
-    if(entry.isDirectory()){assert.ok(['assets','assets/js','assets/css'].includes(p),`Unexpected public directory ${p}`);await audit(resolve(dir,entry.name),p+'/');}
-    else assert.ok(new Set(['index.html','learn.html','preview.html','account.js','account.css','commerce-sw.js','commerce-access.js','study-client.js','legal.html','python-sandbox.js','python-sandbox.html','python-sandbox-frame.js','assets/js/question-content.js','assets/js/commerce-quiz.js','assets/js/python-lab.js','assets/js/python-errors.js','assets/js/python-editor.js','assets/js/python-practice.js','assets/css/app.css']).has(p),`Unexpected public file ${p}`);
+    if(entry.isDirectory()){assert.ok(['assets','assets/css','assets/js','slides'].includes(p),`Unexpected public directory ${p}`);await audit(resolve(dir,entry.name),p+'/');}
+    else assert.ok(new Set([...slides,'index.html','learn.html','preview.html','account.js','account.css','commerce-sw.js','commerce-access.js','study-client.js','legal.html','python-sandbox.js','python-sandbox.html','python-sandbox-frame.js','assets/js/question-content.js','assets/js/commerce-quiz.js','assets/js/python-lab.js','assets/js/python-errors.js','assets/js/python-editor.js','assets/js/python-practice.js','assets/css/app.css']).has(p),`Unexpected public file ${p}`);
   }
 }
 await audit(out);console.log('VM public build ready; private bank, keys and SQL excluded.');

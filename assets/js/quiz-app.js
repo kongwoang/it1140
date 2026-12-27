@@ -133,7 +133,11 @@ async function loadQuizData() {
       });
       const quizActions = document.querySelector(".top-actions");
       if (quizActions) quizActions.hidden = viewId !== "quizView";
-      document.getElementById("skipStudy").href = viewId === "pythonLabView" ? "#pythonEditor" : "#questionText";
+      document.getElementById("skipStudy").href = {
+        quizView: "#questionText",
+        pythonLabView: "#pythonEditor",
+        lectureSlidesView: "#lectureSlidesTitle",
+      }[viewId];
       try {
         localStorage.setItem("it1140-active-view", viewId);
       } catch (_error) {

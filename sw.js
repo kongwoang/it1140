@@ -1,10 +1,10 @@
-const CACHE_NAME = "it1140-static-v32";
+const CACHE_NAME = "it1140-static-v33";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./assets/css/app.css?v=21",
+  "./assets/css/app.css?v=22",
   "./assets/js/question-content.js?v=2",
-  "./assets/js/quiz-app.js?v=11",
+  "./assets/js/quiz-app.js?v=12",
   "./assets/js/python-lab.js?v=15",
   "./assets/js/python-practice.js?v=1",
   "./assets/js/python-worker.js?v=7",
@@ -32,7 +32,8 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  if (new URL(event.request.url).origin !== self.location.origin) return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || url.pathname.endsWith(".pdf")) return;
 
   if (event.request.mode === "navigate") {
     event.respondWith(

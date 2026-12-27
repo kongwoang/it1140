@@ -187,6 +187,77 @@ button {
   color: #fff;
 }
 
+.slides-layout {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 28px clamp(14px, 2vw, 24px) 32px;
+}
+
+.slides-heading {
+  margin-bottom: 24px;
+}
+
+.slides-heading h2 {
+  margin: 8px 0;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.slides-heading p,
+.slide-meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.slides-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.slides-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.slides-list a {
+  text-decoration: none;
+}
+
+.slide-open {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  padding-block: 16px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.slide-open .eyebrow,
+.slide-open:hover strong {
+  color: var(--teal-dark);
+}
+
+.slide-open:hover strong {
+  text-decoration: underline;
+}
+
+.slide-meta {
+  font-size: 0.875rem;
+}
+
+.slides-list .secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: 0.875rem;
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(190px, 240px) minmax(0, 1fr) minmax(190px, 236px);
@@ -1263,6 +1334,7 @@ button {
 
   .section-tab {
     flex: 1;
+    min-width: 0;
     padding-inline: 10px;
   }
 

@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
+import { copySlides, slides } from "./lecture-slides.mjs";
+
 const root = resolve(import.meta.dirname, "..");
 const out = resolve(root, "_site"); // Generated Pages artifact only, never the source tree.
 const rootFiles = ["index.html", "sw.js", "CNAME", ".nojekyll"];
@@ -37,22 +39,24 @@ for (const file of pdfFiles) {
 await cp(resolve(root, "assets"), resolve(out, "assets"), { recursive: true });
 for (const file of runtimeData) await cp(resolve(root, "data", file), resolve(out, "data", file));
 
+const indexPath = resolve(out, "index.html");
+const html = await readFile(indexPath, "utf8");
+await copySlides(root, out, html);
+
 async function audit(dir, prefix = "") {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = prefix + entry.name;
     assert.ok(!entry.isSymbolicLink(), `Symlink in public artifact: ${path}`);
     if (entry.isDirectory()) {
-      assert.ok(["assets", "assets/js", "assets/css", "data", "data/subjects"].includes(path), `Unexpected directory: ${path}`);
+      assert.ok(["assets", "assets/js", "assets/css", "data", "data/subjects", "slides"].includes(path), `Unexpected directory: ${path}`);
       await audit(resolve(dir, entry.name), path + "/");
     } else {
-      const expected = [...rootFiles, ...pdfFiles, ...runtimeData.map(file => "data/" + file)];
+      const expected = [...rootFiles, ...pdfFiles, ...slides, ...runtimeData.map(file => "data/" + file)];
       assert.ok(expected.includes(path) || /^assets\/(?:js\/[^/]+\.js|css\/[^/]+\.css)$/.test(path), `Unexpected public file: ${path}`);
     }
   }
 }
 await audit(out);
-const indexPath = resolve(out, "index.html");
-const html = await readFile(indexPath, "utf8");
 for (const file of pdfFiles) {
   assert.ok(!html.includes(file), `${file} must be accessible by direct link only`);
   assert.ok((await readFile(resolve(out, file))).equals(pdf), `${file} must match the supplied PDF byte for byte`);
@@ -66,4 +70,4 @@ const analytics = `<script type="module" src="https://static.cloudflareinsights.
 assert.equal(html.split("</body>").length, 2, "Expected one closing body tag for Web Analytics");
 await writeFile(indexPath, html.replace(/^(\s*)<\/body>/m, (_, indent) => `${indent}  ${analytics}\n${indent}</body>`));
 
-console.log(`Pages artifact verified: ${bank.questions.length} questions, ${python.exercises.length} Python exercises; no backend or private authoring files.`);
+console.log(`Pages artifact verified: ${bank.questions.length} questions, ${python.exercises.length} Python exercises, ${slides.length} lecture PDFs; no backend or private authoring files.`);

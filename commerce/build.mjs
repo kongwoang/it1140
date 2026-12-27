@@ -1,3 +1,4 @@
+import { copySlides, slides } from '../scripts/lecture-slides.mjs';
 import { mkdir, readFile, writeFile, cp, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
@@ -10,6 +11,7 @@ for (const name of ['index.html','account.js','account.css','commerce-sw.js']) {
 }
 await cp(resolve(root, 'assets'), resolve(output, 'assets'), { recursive: true });
 let html = await readFile(resolve(root, 'index.html'), 'utf8');
+await copySlides(root, output, html);
 html = html.replace('<script src="./assets/js/question-content.js', '<script src="./commerce-access.js?v=1" defer></script>\n    <script src="./assets/js/question-content.js');
 html = html.replace('<div class="top-actions">', '<div class="top-actions"><a class="ghost-btn" href="/">Tài khoản</a>');
 await writeFile(resolve(output, 'learn.html'), html);
@@ -34,9 +36,9 @@ async function check(dir, prefix = '') {
   for (const file of await readdir(dir, { withFileTypes: true })) {
     const path = `${prefix}${file.name}`;
     if (file.isDirectory()) {
-      assert.ok(['assets','assets/css','assets/js'].includes(path), `Unexpected public directory: ${path}`);
+      assert.ok(['assets','assets/css','assets/js','slides'].includes(path), `Unexpected public directory: ${path}`);
       await check(resolve(dir, file.name), path + '/');
-    } else assert.ok(/\.(html|css|js)$/.test(path) && !path.includes('..'), `Unexpected public asset: ${path}`);
+    } else assert.ok(slides.includes(path) || /\.(html|css|js)$/.test(path) && !path.includes('..'), `Unexpected public asset: ${path}`);
   }
 }
 await check(output);

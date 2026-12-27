@@ -1,6 +1,6 @@
 # Tin học đại cương – IT1140
 
-Website ôn tập tĩnh, giao diện và ngân hàng câu hỏi tiếng Việt dành cho môn Tin học đại cương (IT1140). Trang gồm hai khu vực: ôn câu hỏi trắc nghiệm và thực hành Python trực tiếp trên trình duyệt.
+Website ôn tập tĩnh, giao diện và ngân hàng câu hỏi tiếng Việt dành cho môn Tin học đại cương (IT1140). Trang gồm ba khu vực: ôn câu hỏi trắc nghiệm, thực hành Python trực tiếp trên trình duyệt và slide bài giảng. Mục slide cho phép mở hoặc tải từng PDF trong `slides/chuong-1.pdf` đến `slides/chuong-12.pdf`. Thứ tự theo tên tệp và đề cương IT1140. Bìa gốc của chương 4 (Thuật toán) và chương 12 (Các xu hướng công nghệ mới) lần lượt ghi chương 5 và 4.
 
 ## Tổ chức nội dung
 
